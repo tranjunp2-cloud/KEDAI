@@ -1,0 +1,40 @@
+{
+	"$schema": "https://v2-9-16.turborepo.dev/schema.json",
+	"ui": "tui",
+	"concurrency": "15",
+	"tasks": {
+		"build": {
+			"dependsOn": ["^build"],
+			"inputs": ["$TURBO_DEFAULT$", ".env*"],
+			"outputs": ["dist/**", "node_modules/.cache/tsconfig.tsbuildinfo"]
+		},
+		"@cos/tenant-portal#build": {
+			"dependsOn": ["^build"],
+			"outputs": ["dist/**"],
+			"env": ["VITE_API_BASE_URL"]
+		},
+		"lint": {
+			"dependsOn": ["^lint"]
+		},
+		"lint:fix": {
+			"dependsOn": ["^lint:fix"],
+			"cache": false
+		},
+		"format": {
+			"dependsOn": ["^format"],
+			"cache": false
+		},
+		"check-types": {
+			"dependsOn": ["^build", "^check-types"]
+		},
+		"dev": {
+			"cache": false,
+			"persistent": true
+		},
+		"start": {
+			"cache": false,
+			"persistent": true
+		}
+	},
+	"globalPassThroughEnv": ["APP_ENV", "CONFIRM_PRODUCTION", "DEPLOY_ENVIRONMENT", "GITHUB_ACTIONS"]
+}

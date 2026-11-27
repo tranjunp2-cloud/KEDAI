@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="width:100%;height:100vh;background:#ffffff">
+  <iframe ref="{{ frameRef }}" src="landing-v2/kedai-landing.html" title="Kedai E-Commerce Hub" allow="fullscreen; autoplay" allowFullScreen="{{ true }}" onLoad="{{ hook }}" style="display:block;width:100%;height:100%;border:0"></iframe>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  frameRef = React.createRef();
+  // Landing v2 is the user's own HTML, shown as-is. Its auth buttons and /templates link would navigate the frame,
+  // so clicks are caught before the page's own handler and routed to the prototype's Auth screen instead.
+  hook = () => {
+    const f = this.frameRef.current;
+    let w, doc;
+    try { w = f && f.contentWindow; doc = f && f.contentDocument; } catch (e) { return; }
+    if (!w || !doc || doc.__pwHooked || !/kedai-landing/.test(w.location.href)) return;
+    doc.__pwHooked = true;
+    doc.addEventListener('click', (e) => {
+      const el = e.target && e.target.closest && e.target.closest('[data-act="auth"], a[href="/login"], a[href="/templates"]');
+      if (!el) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const login = el.getAttribute('href') === '/login' || /^\s*(log\s?in|sign\s?in|đăng nhập)\s*$/i.test(el.textContent || '');
+      (this.props.go || (() => {}))('auth', login ? 'login' : 'signup');
+    }, true);
+  };
+  componentDidMount() { this.iv = setInterval(this.hook, 150); }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() { return { frameRef: this.frameRef, hook: this.hook }; }
+}
+</script>
+</body>
+</html>

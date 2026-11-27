@@ -1,0 +1,101 @@
+/* LEGACY — superseded by design-system/tokens/*.css (2026-11-13). Kept for reference only; not imported. */
+/* Commerce Hub DS — design tokens (CSS custom properties)
+   Original palette inspired by a B2B e-commerce style: vibrant orange actions,
+   midnight-navy brand surfaces, airy neutrals. Swap in official brand values if you have a brand kit. */
+
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  /* Primary · orange (actions, links, focus) */
+  --color-primary-50: #fff5ed;
+  --color-primary-100: #ffe8d5;
+  --color-primary-200: #ffcca8;
+  --color-primary-300: #ffa970;
+  --color-primary-400: #ff8a3d;
+  --color-primary-500: #f26a1b; /* brand orange: icons, highlights, large CTA text ≥ 24px */
+  --color-primary-600: #c94a0b; /* DEFAULT button bg + link (white text 4.7:1) */
+  --color-primary-700: #a93c09; /* hover / pressed */
+  --color-primary-800: #85300b;
+  --color-primary-900: #6b290d;
+
+  /* Secondary · midnight navy (header, footer, badges, headings on light) */
+  --color-secondary-50: #eef3fb;
+  --color-secondary-100: #dce6f6;
+  --color-secondary-200: #b9ccec;
+  --color-secondary-300: #8ea9db;
+  --color-secondary-400: #5f80c3;
+  --color-secondary-500: #3b5ba5;
+  --color-secondary-600: #2a4384;
+  --color-secondary-700: #1e3266;
+  --color-secondary-800: #15244b;
+  --color-secondary-900: #0e1a36; /* DEFAULT header / footer */
+  --color-secondary-950: #0a1226;
+
+  /* Neutrals · cool slate */
+  --color-neutral-0: #ffffff;
+  --color-neutral-25: #fcfcfd;
+  --color-neutral-50: #f7f8fa;  /* page background */
+  --color-neutral-100: #f1f3f6; /* subtle surface, table header */
+  --color-neutral-200: #e4e7ec; /* card border, divider */
+  --color-neutral-300: #d0d5dd; /* input border */
+  --color-neutral-400: #98a2b3; /* placeholder, disabled icon */
+  --color-neutral-500: #667085; /* muted text */
+  --color-neutral-600: #475467; /* body text */
+  --color-neutral-700: #344054; /* strong body, labels */
+  --color-neutral-800: #1d2939;
+  --color-neutral-900: #101828; /* headings */
+
+  /* Functional */
+  --color-success-50: #ecfdf3; --color-success-500: #12b76a; --color-success-700: #027a48;
+  --color-warning-50: #fffaeb; --color-warning-500: #f79009; --color-warning-700: #b54708;
+  --color-danger-50: #fef3f2;  --color-danger-500: #f04438;  --color-danger-700: #b42318;
+  --color-info-50: #eff8ff;    --color-info-500: #2e90fa;    --color-info-700: #175cd3;
+
+  /* Semantic aliases */
+  --bg-page: var(--color-neutral-50);
+  --bg-surface: var(--color-neutral-0);
+  --bg-subtle: var(--color-neutral-100);
+  --bg-brand: var(--color-secondary-900);
+  --border-default: var(--color-neutral-200);
+  --border-strong: var(--color-neutral-300);
+  --text-heading: var(--color-neutral-900);
+  --text-body: var(--color-neutral-600);
+  --text-muted: var(--color-neutral-500);
+  --text-on-brand: var(--color-neutral-0);
+  --action-primary: var(--color-primary-600);
+  --action-primary-hover: var(--color-primary-700);
+  --link: var(--color-primary-600);
+  --focus-ring: 0 0 0 4px rgba(201, 74, 11, 0.18);
+
+  /* Typography */
+  --font-sans: "Be Vietnam Pro", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-display: 600 3rem/3.5rem var(--font-sans);    /* 48/56 */
+  --text-h1: 700 2.25rem/2.75rem var(--font-sans);     /* 36/44 */
+  --text-h2: 700 1.875rem/2.375rem var(--font-sans);   /* 30/38 */
+  --text-h3: 600 1.5rem/2rem var(--font-sans);         /* 24/32 */
+  --text-h4: 600 1.25rem/1.75rem var(--font-sans);     /* 20/28 */
+  --text-h5: 600 1.125rem/1.625rem var(--font-sans);   /* 18/26 */
+  --text-body-lg: 400 1.125rem/1.75rem var(--font-sans); /* 18/28 */
+  --text-body: 400 1rem/1.5rem var(--font-sans);       /* 16/24 */
+  --text-body-sm: 400 0.875rem/1.25rem var(--font-sans); /* 14/20 */
+  --text-caption: 500 0.75rem/1rem var(--font-sans);   /* 12/16 */
+
+  /* Spacing · 4px base */
+  --space-0: 0; --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
+
+  /* Radius */
+  --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-2xl: 24px; --radius-full: 9999px;
+
+  /* Elevation · soft */
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 4px 12px -2px rgba(16, 24, 40, 0.08), 0 2px 4px -2px rgba(16, 24, 40, 0.04);
+  --shadow-lg: 0 12px 24px -4px rgba(16, 24, 40, 0.1), 0 4px 8px -4px rgba(16, 24, 40, 0.04);
+  --shadow-xl: 0 20px 40px -8px rgba(16, 24, 40, 0.14);
+}
+
+body { margin: 0; background: var(--bg-page); color: var(--text-body); font: var(--text-body); }
+a { color: var(--link); text-underline-offset: 3px; }
+a:hover { color: var(--action-primary-hover); }

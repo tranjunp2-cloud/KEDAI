@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="position:relative;font-family:Inter,ui-sans-serif,system-ui,sans-serif">
+  <button type="button" ref="{{ bellRef }}" data-notif-bell="" aria-label="{{ ariaLabel }}" aria-expanded="{{ open }}" onClick="{{ toggle }}" style="position:relative;display:flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:16px;border:0;background:transparent;cursor:pointer;color:var(--dash-text-muted,#9CA3AF);transition:background-color .15s" style-hover="background:var(--dash-secondary-bg,#1F2937)">
+    <dc-import name="Icon" n="bell" s="20" hint-size="20px,20px"></dc-import>
+    <sc-if value="{{ hasUnread }}"><span aria-label="{{ ariaLabel }}" style="{{ badgeSt }}">{{ badge }}</span></sc-if>
+  </button>
+  <sc-if value="{{ open }}">
+    <div ref="{{ dropRef }}" style="{{ dropSt }}">
+      <div style="display:flex;flex:none;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.1);padding:16px 20px 12px">
+        <h3 style="margin:0;font-size:18px;line-height:1.625;font-weight:700;color:#fff">Notifications</h3>
+        <button type="button" onClick="{{ markAll }}" disabled="{{ noUnread }}" style="{{ markSt }}" style-hover="{{ markHov }}">Mark all as read</button>
+      </div>
+      <div class="pw-noscroll" style="{{ listSt }}">
+        <sc-if value="{{ loading }}"><div style="display:flex;align-items:center;justify-content:center;padding:40px 0;background:#1E293B"><span style="display:flex;color:#3B82F6;animation:nb-spin 1s linear infinite"><dc-import name="Icon" n="loader-circle" s="24" hint-size="24px,24px"></dc-import></span></div></sc-if>
+        <sc-if value="{{ empty }}"><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 16px;text-align:center"><span style="display:flex;margin-bottom:12px;color:rgba(255,255,255,.2)"><dc-import name="Icon" n="bell-off" s="40" hint-size="40px,40px"></dc-import></span><p style="margin:0;font-size:14px;color:#94A3B8">You have no new notifications right now.</p></div></sc-if>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ items }}" as="n" hint-placeholder-count="4">
+            <div role="button" tabIndex="0" onClick="{{ n.onClick }}" onKeyDown="{{ n.onKey }}" style="{{ n.st }}" style-hover="background:rgba(255,255,255,.05)">
+              <sc-if value="{{ n.unread }}"><span style="position:absolute;left:6px;top:33px;width:8px;height:8px;border-radius:9999px;background:#3B82F6"></span></sc-if>
+              <span style="{{ n.iconSt }}"><dc-import name="Icon" n="{{ n.icon }}" s="20" hint-size="20px,20px"></dc-import></span>
+              <div style="flex:1;display:flex;flex-direction:column;padding:2px 10px 0 0;min-width:0">
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><h4 style="{{ n.titleSt }}">{{ n.title }}</h4><sc-if value="{{ n.system }}"><span style="display:inline-flex;align-items:center;border-radius:9999px;background:rgba(124,58,237,.15);padding:1px 6px;font-size:10px;font-weight:500;line-height:14px;color:#A78BFA;white-space:nowrap">System</span></sc-if></div>
+                <p style="margin:0;font-size:12px;font-weight:500;line-height:16px;color:#94A3B8">{{ n.message }}</p>
+                <p style="margin:4px 0 0;font-size:12px;font-weight:500;line-height:16px;color:#64748B">{{ n.ago }}</p>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex:none;border-top:1px solid rgba(255,255,255,.1);padding:13px 20px">
+        <button type="button" onClick="{{ footAction }}" style="display:flex;width:100%;height:42px;align-items:center;justify-content:center;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:transparent;color:#fff;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;transition:background-color .15s" style-hover="background:rgba(255,255,255,.05)">{{ footLabel }}</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+<helmet><style>@keyframes nb-spin{to{transform:rotate(360deg)}}.pw-noscroll{scrollbar-width:none}.pw-noscroll::-webkit-scrollbar{display:none}</style></helmet>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;420px&quot;,&quot;height&quot;:&quot;640px&quot;},&quot;placement&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;down&quot;,&quot;up&quot;],&quot;default&quot;:&quot;down&quot;,&quot;tsType&quot;:&quot;'down' | 'up'&quot;},&quot;onOpen&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(target: string) =&gt; void&quot;}}">
+/* Build-WebStore- src/components/dashboard/NotificationBell.tsx + src/components/notifications/{NotificationDropdown,NotificationItem,UnreadBadge,NotificationEmptyState}.tsx + en.json notifications.
+   Prototype-only: notifications are mock data in memory (no /api/notifications, no mark-read API). */
+const MIN = 60000, HR = 36e5, DAY = 864e5;
+const MOCK = () => {
+  const now = Date.now(), out = [];
+  const ord = [['1016', 'RM', '46.50', 'Aisyah Rahman'], ['1015', 'RM', '31.00', 'Daniel Lim'], ['1014', 'RM', '88.00', 'Priya Nair'], ['1013', 'RM', '22.00', 'Hafiz Musa'], ['1012', 'RM', '57.50', 'Mei Ling Chan'], ['1011', 'RM', '19.50', 'Siti Nurhaliza'], ['1010', 'RM', '64.00', 'Jason Tan'], ['1009', 'RM', '40.00', 'Nurul Ain'], ['1008', 'RM', '27.50', 'Ahmad Kamal'], ['1007', 'RM', '73.00', 'Lily Chong']];
+  const at = [3, 12, 38, 70, 140, 260, 420, 600, 900, 1500];
+  ord.forEach(([orderNumber, currency, total, customerName], i) => out.push({ id: 'o' + orderNumber, type: 'ORDER_NEW', metadata: { orderNumber, currency, total, customerName }, isRead: false, createdAt: now - at[i] * MIN, actionUrl: 'orders' }));
+  [['Vdvd Chocolate Lava Cake', 4, 25], ['Fresh Fruit Smoothie', 6, 95], ['Spicy Vdvd Chicken Wings', 3, 200]].forEach(([productName, quantity, m], i) => out.push({ id: 'ls' + i, type: 'PRODUCT_LOW_STOCK', metadata: { productName, quantity: String(quantity) }, isRead: false, createdAt: now - m * MIN, actionUrl: 'products' }));
+  [["The Story Behind vdvd's Popular dvf Creations", 50], ["How vdvd's dvf Elevates Your Dining Experience", 1800]].forEach(([blogTitle, m], i) => out.push({ id: 'bp' + i, type: 'BLOG_PUBLISHED', metadata: { blogTitle }, isRead: false, createdAt: now - m * MIN, actionUrl: 'blog' }));
+  out.push({ id: 'sa0', type: 'SYSTEM_ALERT', metadata: { orderNumber: '1006' }, isRead: false, createdAt: now - 2 * DAY, actionUrl: 'orders' });
+  return out.sort((a, b) => b.createdAt - a.createdAt);
+};
+const TYPES = { BLOG_PUBLISHED: ['Blog published', '{blogTitle} is now published', 'file-text', 'rgba(255,255,255,.1)', '#fff'], PRODUCT_LOW_STOCK: ['Low stock alert', '{productName} is running low ({quantity} units left)', 'circle-alert', 'rgba(255,105,0,.1)', '#FF8904'], ORDER_NEW: ['New order #{orderNumber} - {currency} {total}', '{customerName} placed an order', 'shopping-cart', 'rgba(0,188,125,.1)', '#00BC7D'], SYSTEM_ALERT: ['Payment failed - order #{orderNumber}', 'Payment for order #{orderNumber} failed. Ask the customer to try again.', 'megaphone', 'rgba(43,127,255,.1)', '#51A2FF'] };
+const fill = (t, m) => t.replace(/\{(\w+)\}/g, (_, k) => m[k] ?? '{' + k + '}');
+/* date-fns formatDistanceToNow(…, { addSuffix: true }) */
+const ago = (ts) => { const s = (Date.now() - ts) / 1000, mi = Math.round(s / 60);
+  if (s < 30) return 'less than a minute ago'; if (mi < 2) return '1 minute ago'; if (mi < 45) return mi + ' minutes ago'; if (mi < 90) return 'about 1 hour ago';
+  const h = Math.round(mi / 60); if (mi < 1440) return 'about ' + h + ' hours ago'; if (mi < 2520) return '1 day ago'; const d = Math.round(mi / 1440); if (d < 30) return d + ' days ago'; return 'about 1 month ago'; };
+let STORE = null;
+class Component extends DCLogic {
+  state = { open: false, loading: false, expanded: false, items: STORE || (STORE = MOCK()) };
+  dropRef = React.createRef(); bellRef = React.createRef();
+  /* placement 'up' (Editor drawer): keep the box inside the viewport — max height = space above the bell, list scrolls (prototype-only) */
+  roomUp() { const r = this.bellRef.current && this.bellRef.current.getBoundingClientRect(); return this.props.placement === 'up' && r ? Math.max(180, Math.floor(r.top - 16 - 8)) : null; }
+  componentDidMount() { this.onDown = (e) => { const d = this.dropRef.current; if (this.state.open && d && !d.contains(e.target) && !(e.target.closest && e.target.closest('[data-notif-bell]'))) this.setState({ open: false, expanded: false }); }; document.addEventListener('mousedown', this.onDown); this.onRs = () => { if (this.state.open) this.setState({ maxH: this.roomUp() }); }; window.addEventListener('resize', this.onRs); }
+  componentWillUnmount() { document.removeEventListener('mousedown', this.onDown); window.removeEventListener('resize', this.onRs); clearTimeout(this.t); }
+  save(items) { STORE = items; this.setState({ items }); }
+  renderVals() {
+    const s = this.state, unread = s.items.filter(n => !n.isRead).length, up = this.props.placement === 'up', vw = window.innerWidth, sm = vw >= 640;
+    const list = s.expanded ? s.items : s.items.slice(0, 4), more = s.items.length > 4;
+    const open = () => { this.setState({ open: true, loading: true, expanded: false, maxH: this.roomUp() }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ loading: false }), 400); };
+    const close = () => this.setState({ open: false, expanded: false });
+    return {
+      open: s.open, toggle: () => s.open ? close() : open(),
+      hasUnread: unread > 0, badge: unread > 99 ? '99+' : String(unread), ariaLabel: unread > 0 ? (unread > 99 ? '99+' : unread) + ' unread notifications' : 'Notifications',
+      badgeSt: { position: 'absolute', top: -2, right: -2, minWidth: unread > 9 ? 20 : 18, height: 18, boxSizing: 'border-box', borderRadius: 999, background: '#EF4444', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, padding: '0 4px', pointerEvents: 'none', userSelect: 'none', zIndex: 10 },
+      dropRef: this.dropRef, bellRef: this.bellRef,
+      dropSt: { position: sm ? 'absolute' : 'fixed', ...(sm ? (up ? { bottom: 'calc(100% + 16px)', left: 0 } : { top: 56, right: 0 }) : { top: 60, left: '50%', transform: 'translateX(-50%)' }), width: sm ? 380 : 'calc(100vw - 32px)', maxWidth: sm ? 'none' : 340, maxHeight: sm ? (up && s.maxH ? s.maxH : 'none') : 'calc(100dvh - 76px)', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', zIndex: 100, overflow: 'hidden', borderRadius: 16, background: '#1E293B', border: '1px solid rgba(255,255,255,.1)', boxShadow: '0 25px 50px -12px rgba(0,0,0,.25)', textAlign: 'left' },
+      noUnread: !unread || s.loading, markAll: () => this.save(s.items.map(n => ({ ...n, isRead: true }))),
+      markSt: { border: 0, background: 'transparent', padding: 0, fontSize: 14, fontWeight: 500, fontFamily: 'inherit', color: !unread || s.loading ? 'rgba(255,255,255,.2)' : '#3B82F6', cursor: !unread || s.loading ? 'not-allowed' : 'pointer', pointerEvents: !unread || s.loading ? 'none' : 'auto', transition: 'color .15s' }, markHov: 'color:#60A5FA',
+      listSt: { flex: 1, minHeight: 0, maxHeight: s.expanded ? 460 : 'none', overflowY: s.expanded || (up && sm) ? 'auto' : 'visible', background: '#1E293B', transition: 'all .3s' },
+      loading: s.loading, empty: !s.loading && !s.items.length,
+      items: s.loading ? [] : list.map(n => { const T = TYPES[n.type] || TYPES.ORDER_NEW, un = !n.isRead;
+        const click = () => { if (un) this.save(s.items.map(x => x.id === n.id ? { ...x, isRead: true } : x)); close(); if (n.actionUrl && this.props.onOpen) this.props.onOpen(n.actionUrl); };
+        return { unread: un, system: n.type === 'SYSTEM_ALERT', icon: T[2], title: fill(T[0], n.metadata), message: fill(T[1], n.metadata), ago: ago(n.createdAt), onClick: click, onKey: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); click(); } },
+          iconSt: { display: 'flex', width: 40, height: 40, flex: 'none', alignItems: 'center', justifyContent: 'center', borderRadius: 16, background: T[3], color: T[4] },
+          titleSt: { margin: 0, fontSize: 14, lineHeight: '20px', fontWeight: un ? 600 : 400, color: un ? '#fff' : '#CBD5E1' },
+          st: { position: 'relative', display: 'flex', alignItems: 'flex-start', gap: 12, padding: '16px 20px', minHeight: 44, boxSizing: 'border-box', cursor: 'pointer', transition: 'background-color .15s', borderBottom: '1px solid rgba(255,255,255,.05)', borderLeft: '2px solid ' + (un ? '#3B82F6' : 'transparent'), background: un ? 'rgba(255,255,255,.02)' : 'transparent' } }; }),
+      footLabel: !s.expanded && more ? 'View all notifications' : 'Close notifications', footAction: () => !s.expanded && more ? this.setState({ expanded: true }) : close()
+    };
+  }
+}
+</script>
+</body>
+</html>

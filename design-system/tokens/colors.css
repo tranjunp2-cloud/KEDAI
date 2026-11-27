@@ -1,0 +1,40 @@
+/* Kedai Hub DS — colours. Values = DisWeb Prototype :root / [data-theme] (the running app). */
+:root, [data-theme="light"] {
+  /* brand */
+  --kd-orange-500: #FF5F00; /* fills, icons, CTA background */
+  --kd-orange-400: #FF7726; /* CTA hover (light) */
+  --kd-orange-700: #C2410C; /* orange text on light (5.2:1) */
+  --kd-navy-900: #002D62;   /* headings + body ink */
+  /* neutrals */
+  --kd-white: #FFFFFF; --kd-gray-25: #F7F8FA; --kd-gray-50: #F1F5F9; --kd-gray-100: #E9EDF3; --kd-gray-200: #DDE3EC;
+  --kd-gray-300: #CBD5E1; --kd-gray-400: #94A3B8; --kd-gray-500: #64748B; --kd-gray-700: #334155;
+  /* semantic surfaces */
+  --bg: #F7F8FA; --side: #FFFFFF; --surface: #FFFFFF; --surface2: #F1F5F9; --input: #FFFFFF;
+  --line: #DDE3EC; --line2: #E9EDF3; --track: #CBD5E1; --track2: #94A3B8;
+  --header: rgba(255,255,255,.92); --bar: rgba(255,255,255,.97); --scrim: rgba(2,6,23,.72);
+  /* text */
+  --text: #002D62; --text2: #334155; --muted: #64748B; --faint: #94A3B8; --on-acc: #FFFFFF;
+  /* accent */
+  --acc: #FF5F00; --acc-text: #C2410C; --cta: #FF5F00; --cta-hover: #FF7726;
+  --acc-tint: rgba(255,95,0,.08); --acc-tint-hover: rgba(255,95,0,.14); --acc-line: rgba(255,95,0,.28);
+  /* status */
+  --ok: #027A48; --warn: #B54708; --bad: #B42318; --info: #175CD3; --vip: #6D28D9;
+  --ok-tint: rgba(18,183,106,.12); --warn-tint: rgba(247,144,9,.14); --bad-tint: rgba(240,68,56,.1); --info-tint: rgba(46,144,250,.12); --vip-tint: rgba(109,40,217,.1);
+  /* sales channels */
+  --ch-web: #002D62; --ch-shopee: #C2410C; --ch-lazada: #175CD3; --ch-tiktok: #BE185D; --ch-wa: #027A48;
+  /* prototype strip (demo chrome only) */
+  --strip-bg: #0A0A0C; --strip-line: #2A2A33; --strip-chip: #17171D; --strip-text: #F4F4F5; --strip-text2: #A1A1AA;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0A1226; --side: #0E1A36; --surface: #13203F; --surface2: #1A2A4F; --input: #0C1730;
+  --line: #24365E; --line2: #1C2C50; --track: #2F4470; --track2: #4B5E88;
+  --header: rgba(10,18,38,.92); --bar: rgba(10,18,38,.97);
+  --text: #F7F8FA; --text2: #C7D2E6; --muted: #97A3BD; --faint: #6B7A99;
+  --acc: #FF8A3D; --acc-text: #FFA970; --cta: #C94A0B; --cta-hover: #DD5B17;
+  --acc-tint: rgba(255,138,61,.12); --acc-tint-hover: rgba(255,138,61,.2); --acc-line: rgba(255,138,61,.35);
+  --ok: #34D399; --warn: #FBBF24; --bad: #F87171; --info: #60A5FA; --vip: #C4B5FD;
+  --ok-tint: rgba(52,211,153,.12); --warn-tint: rgba(251,191,36,.14); --bad-tint: rgba(248,113,113,.14); --info-tint: rgba(96,165,250,.14); --vip-tint: rgba(196,181,253,.14);
+  --ch-web: #8EA9DB; --ch-shopee: #FB923C; --ch-lazada: #60A5FA; --ch-tiktok: #F472B6; --ch-wa: #4ADE80;
+  color-scheme: dark;
+}

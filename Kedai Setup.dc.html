@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>@keyframes ksSpin{to{transform:rotate(360deg)}}a{color:#C2410C}a:hover{color:#9A3412}</style>
+</helmet>
+<div data-theme="light" style="min-height:100vh;background:#F7F8FA;color:#334155;font-family:'Be Vietnam Pro',Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;padding:24px 24px 96px">
+<div style="max-width:1120px;margin:0 auto">
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<img src="assets/kedai-logo.png" alt="Kedai E-Commerce Hub" style="height:34px;width:auto;display:block">
+<ol aria-label="Setup progress" style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px">
+<sc-for list="{{ steps }}" as="p" hint-placeholder-count="3"><li style="display:flex;align-items:center;gap:8px"><span style="{{ p.dotSt }}">{{ p.mark }}</span><span style="{{ p.lSt }}">{{ p.l }}</span><sc-if value="{{ p.line }}" hint-placeholder-val="{{ true }}"><span style="width:28px;height:2px;border-radius:2px;background:#E4E7EC"></span></sc-if></li></sc-for>
+</ol>
+</header>
+
+<sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:28px">
+<h1 style="margin:0;font:700 30px/1.2 'Be Vietnam Pro',Inter,sans-serif;letter-spacing:-0.01em;color:#002D62">Set up how you sell</h1>
+<p style="margin:8px 0 0;max-width:620px;color:#64748B;text-wrap:pretty">Your website is ready. Every step below is optional: set up what you want now, or skip and finish the rest from your dashboard.</p>
+</div>
+<div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:1 1 560px;min-width:0;display:grid;gap:16px">
+
+<section style="background:#FFFFFF;border:1px solid #E4E7EC;border-radius:16px;padding:20px 22px">
+<div style="display:flex;align-items:baseline;gap:10px"><span style="font:700 12px/1 'Be Vietnam Pro',Inter,sans-serif;color:#C2410C">1</span><h2 id="ks-lang-h" style="margin:0;font:600 17px/1.3 'Be Vietnam Pro',Inter,sans-serif;color:#002D62">System language</h2></div>
+<p style="margin:4px 0 0 22px;font-size:13px;color:#64748B;text-wrap:pretty">The language of your dashboard. Your website and product names don’t change.</p>
+<div role="radiogroup" aria-labelledby="ks-lang-h" style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px"><sc-for list="{{ langs }}" as="l" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{ l.on }}" lang="{{ l.code }}" onClick="{{ l.pick }}" style="{{ l.st }}" style-hover="border-color:rgba(255,95,0,.55)"><img src="{{ l.flag }}" alt="" aria-hidden="true" width="24" height="16" style="display:block;width:24px;height:16px;flex:none;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(16,24,40,.12)"><span data-no-i18n="1" style="flex:1;min-width:0;font-weight:600;color:#002D62">{{ l.l }}</span><span style="{{ l.dotSt }}"></span></button></sc-for></div>
+</section>
+
+
+<section style="background:#FFFFFF;border:1px solid #E4E7EC;border-radius:16px;padding:20px 22px">
+<div style="display:flex;align-items:baseline;gap:10px"><span style="font:700 12px/1 'Be Vietnam Pro',Inter,sans-serif;color:#C2410C">2</span><h2 style="margin:0;font:600 17px/1.3 'Be Vietnam Pro',Inter,sans-serif;color:#002D62">Where you sell</h2><span style="margin-left:auto;padding:2px 8px;border-radius:99px;background:#F2F4F7;color:#64748B;font-size:11.5px;font-weight:500">Optional</span></div>
+<p style="margin:4px 0 0 22px;font-size:13px;color:#64748B;text-wrap:pretty">Your website is always on. Already selling on a marketplace? Tap it to link your shop, now or later.</p>
+<div style="margin-top:14px;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #E4E7EC;border-radius:12px;background:#F9FAFB">
+<span style="width:30px;height:30px;flex:none;border-radius:9px;background:#002D62;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><dc-import name="Icon" n="globe" s="15" hint-size="15px,15px"></dc-import></span>
+<div style="flex:1;min-width:0"><div style="font-weight:600;color:#002D62">Your website</div><div style="font-size:12px;color:#64748B">{{ siteDomain }} · built by AI</div></div>
+<span style="padding:3px 10px;border-radius:99px;background:#ECFDF3;color:#067647;font-size:12px;font-weight:600">Ready</span>
+</div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+<div style="margin-top:16px">
+<div style="font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B">{{ g.l }}</div>
+<div style="margin-top:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:8px">
+<sc-for list="{{ g.items }}" as="c" hint-placeholder-count="3">
+<button onClick="{{ c.toggleOpen }}" aria-expanded="{{ c.open }}" style="{{ c.tileSt }}" style-hover="border-color:rgba(255,95,0,.55)"><span style="{{ c.icoSt }}"><img src="{{ c.logo }}" alt="" style="width:22px;height:22px;object-fit:contain;display:block"><sc-if value="{{ c.hasLogo2 }}" hint-placeholder-val="{{ false }}"><img src="{{ c.logo2 }}" alt="" style="position:absolute;right:-5px;bottom:-5px;width:16px;height:16px;border-radius:5px;box-shadow:0 0 0 2px #FFFFFF;object-fit:cover;display:block"></sc-if></span><span style="flex:1;min-width:0;text-align:left"><span style="display:block;font-weight:600;color:#002D62;line-height:1.3;overflow-wrap:anywhere">{{ c.l }}</span><span style="{{ c.subSt }}">{{ c.sub }}</span></span><span style="{{ c.chevSt }}"><dc-import name="Icon" n="chevron-down" s="16" hint-size="16px,16px"></dc-import></span></button>
+</sc-for>
+</div>
+<sc-if value="{{ g.hasOpen }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:8px;padding:14px 16px;border:1px solid rgba(255,95,0,.45);border-radius:12px;background:#FFF7F2">
+<div style="display:flex;align-items:flex-start;gap:12px"><span style="{{ g.cur.icoSt }}"><img src="{{ g.cur.logo }}" alt="" style="width:22px;height:22px;object-fit:contain;display:block"><sc-if value="{{ g.cur.hasLogo2 }}" hint-placeholder-val="{{ false }}"><img src="{{ g.cur.logo2 }}" alt="" style="position:absolute;right:-5px;bottom:-5px;width:16px;height:16px;border-radius:5px;box-shadow:0 0 0 2px #FFFFFF;object-fit:cover;display:block"></sc-if></span><div style="flex:1;min-width:0"><div style="font-weight:600;color:#002D62">{{ g.cur.l }}</div><div style="font-size:12.5px;color:#475467;text-wrap:pretty">{{ g.cur.d }}</div></div><button onClick="{{ g.cur.toggleOpen }}" aria-label="Close" style="flex:none;width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:#64748B;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:rgba(255,95,0,.1)"><dc-import name="Icon" n="x" s="16" hint-size="16px,16px"></dc-import></button></div>
+<sc-if value="{{ g.cur.notLinked }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:12px;font-size:12px;font-weight:500;color:#344054">What to sync</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ g.cur.chips }}" as="w" hint-placeholder-count="3"><button onClick="{{ w.toggle }}" aria-pressed="{{ w.on }}" style="{{ w.st }}">{{ w.mark }} {{ w.l }}</button></sc-for></div>
+<sc-if value="{{ g.cur.hasNote }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;font-size:12px;color:#475467">{{ g.cur.note }}</div></sc-if>
+<sc-if value="{{ g.cur.syncErr }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;font-size:12px;color:#B42318">Choose at least one thing to sync.</div></sc-if>
+<div style="margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px"><button onClick="{{ g.cur.link }}" style="height:38px;padding:0 16px;display:flex;align-items:center;gap:8px;border:0;border-radius:10px;background:#FF5F00;color:#FFFFFF;font:600 13.5px/1 'Be Vietnam Pro',Inter,sans-serif;cursor:pointer;white-space:nowrap"><dc-import name="Icon" n="link" s="14" hint-size="14px,14px"></dc-import>{{ g.cur.linkL }}</button><span style="font-size:12px;color:#64748B">{{ g.cur.signL }}</span></div>
+</sc-if>
+<sc-if value="{{ g.cur.isLinked }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 12px;border-radius:10px;background:#ECFDF3;color:#067647;font-size:13px"><span style="font-weight:700">✓</span><span style="flex:1 1 200px;min-width:0">{{ g.cur.linkedL }}</span><button onClick="{{ g.cur.unlink }}" style="border:0;background:transparent;padding:0;color:#067647;font:500 12.5px/1.4 'Be Vietnam Pro',Inter,sans-serif;text-decoration:underline;cursor:pointer">Unlink</button></div>
+</sc-if>
+<sc-if value="{{ g.cur.isWa }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ waOff }}" hint-placeholder-val="{{ true }}">
+<label for="ks-wa" style="display:block;margin-top:12px;font-size:12px;font-weight:500;color:#344054">WhatsApp number</label>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px"><div style="{{ waBoxSt }}"><span style="padding:0 10px;color:#64748B;border-right:1px solid #E4E7EC;font-size:13px">+60</span><input id="ks-wa" value="{{ wa }}" onChange="{{ onWa }}" inputMode="tel" placeholder="12-345 6789" style="flex:1;min-width:0;height:36px;padding:0 10px;border:0;outline:0;background:transparent;font:500 13.5px/1 'Be Vietnam Pro',Inter,sans-serif;color:#002D62"></div><button onClick="{{ waOn }}" style="height:38px;padding:0 16px;border:0;border-radius:10px;background:#FF5F00;color:#FFFFFF;font:600 13.5px/1 'Be Vietnam Pro',Inter,sans-serif;cursor:pointer;white-space:nowrap">Turn on WhatsApp</button></div>
+<sc-if value="{{ waErr }}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px;font-size:12px;color:#B42318">Enter a Malaysian mobile number, e.g. 12-345 6789</div></sc-if>
+</sc-if>
+<sc-if value="{{ waIsOn }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 12px;border-radius:10px;background:#ECFDF3;color:#067647;font-size:13px"><span style="font-weight:700">✓</span><span style="flex:1 1 200px;min-width:0">On · +60 {{ wa }} · chat orders land in your Orders inbox</span><button onClick="{{ waOffFn }}" style="border:0;background:transparent;padding:0;color:#067647;font:500 12.5px/1.4 'Be Vietnam Pro',Inter,sans-serif;text-decoration:underline;cursor:pointer">Turn off</button></div>
+</sc-if>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ g.hasSoon }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ g.toggleMore }}" aria-expanded="{{ g.moreOpen }}" style="margin-top:10px;display:flex;align-items:center;gap:6px;padding:0;border:0;background:transparent;color:#475467;font:500 12.5px/1.4 'Be Vietnam Pro',Inter,sans-serif;cursor:pointer" style-hover="color:#C2410C">More marketplaces<span style="padding:0 7px;border-radius:99px;background:#F2F4F7;color:#475467;font-size:11px;font-weight:600;line-height:18px">Coming soon</span><span style="{{ g.moreChevSt }}"><dc-import name="Icon" n="chevron-down" s="14" hint-size="14px,14px"></dc-import></span></button>
+<sc-if value="{{ g.moreOpen }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:8px">
+<sc-for list="{{ g.soon }}" as="c" hint-placeholder-count="3"><div aria-disabled="true" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px dashed #D0D5DD;background:#F9FAFB"><span style="flex:none;width:32px;height:32px;border-radius:9px;background:#FFFFFF;border:1px solid #E4E7EC;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><img src="{{ c.logo }}" alt="" style="width:22px;height:22px;object-fit:contain;display:block;filter:grayscale(1);opacity:.6"></span><span style="flex:1;min-width:0"><span style="display:block;font-weight:600;color:#475467;line-height:1.3">{{ c.l }}</span><span style="display:block;font-size:12px;color:#64748B">Coming soon</span></span></div></sc-for>
+</div>
+<div style="margin-top:8px;font-size:12px;color:#64748B">We’ll add these once the integrations are ready. Keep selling there as usual until then.</div>
+</sc-if>
+</sc-if>
+</div>
+</sc-for>
+<div style="margin-top:12px;font-size:12.5px;color:#64748B">Not ready? You can link any of these later in Sales channels.</div>
+</section>
+
+
+
+<section style="background:#FFFFFF;border:1px solid #E4E7EC;border-radius:16px;padding:20px 22px">
+<div style="display:flex;align-items:baseline;gap:10px"><span style="font:700 12px/1 'Be Vietnam Pro',Inter,sans-serif;color:#C2410C">3</span><h2 style="margin:0;font:600 17px/1.3 'Be Vietnam Pro',Inter,sans-serif;color:#002D62">How orders reach customers</h2><span style="margin-left:auto;padding:2px 8px;border-radius:99px;background:#F2F4F7;color:#64748B;font-size:11.5px;font-weight:500">Optional</span></div>
+<p style="margin:4px 0 0 22px;font-size:13px;color:#64748B;text-wrap:pretty">Pick all that apply. Customers choose at checkout.</p>
+<div style="margin-top:14px;border:1px solid #E4E7EC;border-radius:12px;overflow:hidden">
+<div style="padding:6px 8px;display:grid;gap:2px">
+<sc-for list="{{ dels }}" as="o" hint-placeholder-count="3"><div>
+<button onClick="{{ o.toggle }}" aria-pressed="{{ o.on }}" style="width:100%;display:flex;align-items:flex-start;gap:10px;padding:8px 6px;border:0;border-radius:10px;background:transparent;text-align:left;cursor:pointer;font:inherit;color:inherit" style-hover="background:#F9FAFB"><span style="{{ o.boxSt }}">{{ o.mark }}</span><span style="flex:none;display:flex;padding-top:1px;color:#64748B"><dc-import name="Icon" n="{{ o.ic }}" s="16" hint-size="16px,16px"></dc-import></span><span style="flex:1;min-width:0"><span style="display:block;font-weight:500;color:#002D62">{{ o.l }}</span><span style="display:block;font-size:12px;color:#64748B;text-wrap:pretty">{{ o.d }}</span></span></button>
+<sc-if value="{{ o.showOwn }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:10px 12px;padding:2px 6px 10px 60px">
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:500;color:#344054">Delivery fee<span style="{{ feeBoxSt }}"><span style="color:#64748B;font-size:13px">RM</span><input value="{{ fee }}" onChange="{{ onFee }}" inputMode="decimal" aria-label="Delivery fee in RM" style="width:64px;border:0;outline:0;background:transparent;font:500 13.5px/1 'Be Vietnam Pro',Inter,sans-serif;color:#002D62"></span></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:500;color:#344054">Deliver up to<span style="display:flex;align-items:center;gap:6px;height:38px;padding:0 10px;border:1px solid #D0D5DD;border-radius:10px;background:#FFFFFF"><input value="{{ km }}" onChange="{{ onKm }}" inputMode="numeric" aria-label="Delivery distance in km" style="width:48px;border:0;outline:0;background:transparent;font:500 13.5px/1 'Be Vietnam Pro',Inter,sans-serif;color:#002D62"><span style="color:#64748B;font-size:13px">km</span></span></label>
+</div>
+<sc-if value="{{ feeErr }}" hint-placeholder-val="{{ false }}"><div style="padding:0 6px 10px 60px;margin-top:-4px;font-size:12px;color:#B42318">Add your delivery fee (RM 0 for free delivery).</div></sc-if>
+</sc-if>
+</div></sc-for>
+</div>
+<sc-if value="{{ needAddr }}" hint-placeholder-val="{{ false }}"><div style="padding:12px 14px 14px;border-top:1px solid #E4E7EC;background:#F9FAFB">
+<label for="ks-addr" style="display:block;font-size:12.5px;font-weight:500;color:#344054">{{ addrL }}</label>
+<textarea id="ks-addr" value="{{ addr }}" onChange="{{ onAddr }}" rows="2" style="{{ addrSt }}"></textarea>
+<div style="margin-top:6px;font-size:12px;color:#64748B">{{ addrHint }}</div>
+<sc-if value="{{ addrErr }}" hint-placeholder-val="{{ false }}"><div style="margin-top:4px;font-size:12px;color:#B42318">Add the full address, including postcode.</div></sc-if>
+</div></sc-if>
+</div>
+<sc-if value="{{ delErr }}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;font-size:12.5px;color:#B42318">Choose at least one delivery option.</div></sc-if>
+</section>
+
+<section id="ks-stock" style="background:#FFFFFF;border:1px solid #E4E7EC;border-radius:16px;padding:20px 22px">
+<div style="display:flex;align-items:baseline;gap:10px"><span style="font:700 12px/1 'Be Vietnam Pro',Inter,sans-serif;color:#C2410C">4</span><h2 style="margin:0;font:600 17px/1.3 'Be Vietnam Pro',Inter,sans-serif;color:#002D62">Where you keep your stock</h2><span style="margin-left:auto;padding:2px 8px;border-radius:99px;background:#F2F4F7;color:#64748B;font-size:11.5px;font-weight:500">Optional</span></div>
+<p style="margin:4px 0 0 22px;font-size:13px;color:#64748B;text-wrap:pretty">Add your own place, like your home or a shop store room. Each order takes stock from here, so your website and marketplaces never sell more than you have.</p>
+<div style="margin-top:16px;display:grid;gap:14px">
+<label for="ks-wh-name" style="display:grid;gap:6px;font-size:12.5px;font-weight:500;color:#344054">Name of this place<input id="ks-wh-name" value="{{ whName }}" onChange="{{ onWhName }}" placeholder="e.g. Home kitchen, Shop store room" style="{{ whNameSt }}"></label>
+<sc-if value="{{ whNameErr }}" hint-placeholder-val="{{ false }}"><div style="margin-top:-8px;font-size:12px;color:#B42318">Give this place a name.</div></sc-if>
+<div><sc-if value="{{ whCanSame }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ toggleWhSame }}" aria-pressed="{{ whSame }}" style="display:flex;align-items:center;gap:10px;padding:4px 0;border:0;background:transparent;font:inherit;color:#344054;cursor:pointer;text-align:left"><span style="{{ whSameBoxSt }}">{{ whSameMark }}</span><span>Same address as your pickup address above</span></button></sc-if>
+<sc-if value="{{ whShowAddr }}" hint-placeholder-val="{{ true }}"><label for="ks-wh-addr" style="display:block;margin-top:6px;font-size:12.5px;font-weight:500;color:#344054">Address</label><textarea id="ks-wh-addr" value="{{ whAddr }}" onChange="{{ onWhAddr }}" rows="2" style="{{ whAddrSt }}"></textarea><sc-if value="{{ whAddrErr }}" hint-placeholder-val="{{ false }}"><div style="margin-top:4px;font-size:12px;color:#B42318">Add the full address, including postcode.</div></sc-if></sc-if></div>
+<div style="display:flex;gap:10px;padding:10px 12px;border-radius:10px;background:#F9FAFB;font-size:12.5px;line-height:1.5;color:#475467"><span style="flex:none;color:#C2410C;font-weight:700">i</span><span>You count what’s on the shelf after your shop opens, in Warehouses. A partner or a fulfilment company keeps your stock? Add it there later.</span></div>
+</div>
+</section>
+<section style="background:#FFFFFF;border:1px solid #E4E7EC;border-radius:16px;padding:16px 22px">
+<button type="button" onClick="{{ toggleAdv }}" aria-expanded="{{ advOpen }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:4px 0;border:0;background:transparent;font:inherit;text-align:left;cursor:pointer"><span style="width:34px;height:34px;flex:none;border-radius:10px;background:#F2F4F7;color:#475467;display:flex;align-items:center;justify-content:center"><dc-import name="Icon" n="wallet" s="16" hint-size="16px,16px"></dc-import></span><span style="flex:1;min-width:0"><span style="display:flex;align-items:center;gap:8px;font:600 15px/1.3 'Be Vietnam Pro',Inter,sans-serif;color:#002D62">Advanced · Payments</span><span style="display:block;margin-top:2px;font-size:12.5px;color:#64748B">{{ advSub }}</span></span><span style="{{ advChevSt }}"><dc-import name="Icon" n="chevron-down" s="16" hint-size="16px,16px"></dc-import></span></button>
+<sc-if value="{{ advOpen }}" hint-placeholder-val="{{ false }}"><div style="margin-top:12px">
+<p style="margin:0 0 0 2px;font-size:13px;color:#64748B;text-wrap:pretty">For orders on your website. Shopee, Lazada and TikTok Shop collect payment for their own orders.</p>
+<div style="margin-top:14px;border:1px solid #E4E7EC;border-radius:12px;overflow:hidden">
+<div style="padding:12px 14px 10px">
+<div style="padding:0 6px"><div style="font-weight:600;color:#002D62">Online payments</div><div style="font-size:12.5px;color:#64748B">Tick the ways customers can pay online.</div></div>
+<div style="margin-top:4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:0 12px">
+<sc-for list="{{ onlinePays }}" as="g" hint-placeholder-count="4"><div style="{{ g.cellSt }}"><button onClick="{{ g.toggle }}" aria-pressed="{{ g.on }}" style="width:100%;display:flex;align-items:flex-start;gap:10px;padding:8px 6px;border:0;border-radius:10px;background:transparent;text-align:left;cursor:pointer;font:inherit;color:inherit" style-hover="background:#F9FAFB"><span style="{{ g.boxSt }}">{{ g.mark }}</span><span style="flex:none;display:flex;padding-top:1px;color:#64748B"><dc-import name="Icon" n="{{ g.ic }}" s="16" hint-size="16px,16px"></dc-import></span><span style="flex:1;min-width:0"><span style="display:block;font-weight:500;color:#002D62">{{ g.l }}</span><span style="display:block;font-size:12px;color:#64748B;text-wrap:pretty">{{ g.d }}</span></span></button>
+<sc-if value="{{ g.hasSubs }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:6px;padding:0 6px 8px 60px"><sc-for list="{{ g.subs }}" as="w" hint-placeholder-count="4"><button onClick="{{ w.toggle }}" aria-pressed="{{ w.on }}" style="{{ w.st }}">{{ w.mark }} {{ w.l }}</button></sc-for></div></sc-if></div></sc-for>
+</div>
+</div>
+<sc-if value="{{ showActivate }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 14px;background:#FFFAEB;border-top:1px solid #FEDF89"><span style="width:34px;height:34px;flex:none;border-radius:10px;background:#FEF0C7;color:#B54708;display:flex;align-items:center;justify-content:center"><dc-import name="Icon" n="shield-check" s="17" hint-size="17px,17px"></dc-import></span><div style="flex:1 1 240px;min-width:0"><div style="font-weight:600;color:#002D62">One more step to get paid online</div><div style="margin-top:2px;font-size:12.5px;color:#475467;text-wrap:pretty">Verify your MyKad or SSM and add a payout bank account, about 5 minutes. You can also do it later from Home.</div></div><button onClick="{{ openAct }}" style="height:36px;padding:0 14px;display:flex;align-items:center;gap:8px;border:1px solid #D0D5DD;border-radius:10px;background:#FFFFFF;color:#002D62;font:600 13px/1 'Be Vietnam Pro',Inter,sans-serif;cursor:pointer;white-space:nowrap" style-hover="border-color:#FF5F00;color:#C2410C">Activate now</button></div></sc-if>
+<sc-if value="{{ payReview }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:#F9FAFB;border-top:1px solid #E4E7EC"><span style="width:34px;height:34px;flex:none;border-radius:10px;background:#EFF8FF;color:#175CD3;display:flex;align-items:center;justify-content:center"><dc-import name="Icon" n="clock" s="17" hint-size="17px,17px"></dc-import></span><div style="flex:1;min-width:0"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span style="font-weight:600;color:#002D62">Online payments</span><span style="padding:0 8px;border-radius:99px;background:#FEF0C7;color:#B54708;font-size:11px;font-weight:600;line-height:18px">Under review</span></div><div style="margin-top:2px;font-size:12.5px;color:#475467;text-wrap:pretty">{{ reviewL }}</div></div></div></sc-if>
+</div>
+<div style="margin-top:16px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B">Works right away</div>
+<div style="margin-top:4px;display:grid">
+<sc-for list="{{ offlinePays }}" as="g" hint-placeholder-count="2"><div><button onClick="{{ g.toggle }}" aria-pressed="{{ g.on }}" style="width:100%;display:flex;align-items:flex-start;gap:10px;padding:8px 6px;border:0;border-radius:10px;background:transparent;text-align:left;cursor:pointer;font:inherit;color:inherit" style-hover="background:#F9FAFB"><span style="{{ g.boxSt }}">{{ g.mark }}</span><span style="flex:none;display:flex;padding-top:1px;color:#64748B"><dc-import name="Icon" n="{{ g.ic }}" s="16" hint-size="16px,16px"></dc-import></span><span style="flex:1;min-width:0"><span style="display:block;font-weight:500;color:#002D62">{{ g.l }}</span><span style="display:block;font-size:12px;color:#64748B;text-wrap:pretty">{{ g.d }}</span></span></button>
+<sc-if value="{{ g.hasSubs }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:6px;padding:0 6px 8px 60px"><sc-for list="{{ g.subs }}" as="w" hint-placeholder-count="4"><button onClick="{{ w.toggle }}" aria-pressed="{{ w.on }}" style="{{ w.st }}">{{ w.mark }} {{ w.l }}</button></sc-for></div></sc-if>
+<sc-if value="{{ g.isQrNeedAcct }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 6px 10px 60px"><select value="{{ manBank }}" onChange="{{ onManBank }}" aria-label="Bank" style="height:38px;padding:0 10px;border:1px solid #D0D5DD;border-radius:10px;background:#FFFFFF;color:#002D62;font:500 13px/1 'Be Vietnam Pro',Inter,sans-serif;cursor:pointer"><sc-for list="{{ banks }}" as="b" hint-placeholder-count="6"><option value="{{ b }}">{{ b }}</option></sc-for></select><input value="{{ manAcc }}" onChange="{{ onManAcc }}" inputMode="numeric" placeholder="Account number" aria-label="Account number" style="{{ manAccSt }}"></div><sc-if value="{{ manErr }}" hint-placeholder-val="{{ false }}"><div style="padding:0 6px 10px 60px;margin-top:-4px;font-size:12px;color:#B42318">Add the account number for bank transfers.</div></sc-if></sc-if>
+<sc-if value="{{ g.hasQrAcct }}" hint-placeholder-val="{{ false }}"><div style="padding:0 6px 10px 60px;font-size:12px;color:#067647">{{ g.qrAcctL }}</div></sc-if>
+</div></sc-for>
+</div>
+</div></sc-if>
+</section>
+
+</div>
+
+<aside style="flex:1 1 300px;max-width:380px;min-width:0;position:sticky;top:24px;background:#FFFFFF;border:1px solid #E4E7EC;border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 28px -16px rgba(16,24,40,.14)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div style="font:600 15px/1.3 'Be Vietnam Pro',Inter,sans-serif;color:#002D62">Your shop setup</div><span style="font-size:12px;font-weight:600;color:#C2410C">{{ readyL }}</span></div>
+<div style="margin-top:10px;display:flex;gap:4px"><sc-for list="{{ segs }}" as="g" hint-placeholder-count="4"><span style="{{ g.st }}"></span></sc-for></div>
+<div style="margin-top:16px;display:grid;gap:12px">
+<sc-for list="{{ sums }}" as="r" hint-placeholder-count="4"><div style="display:flex;gap:10px"><span style="{{ r.dotSt }}">{{ r.mark }}</span><div style="min-width:0"><div style="font-size:12px;color:#64748B">{{ r.k }}</div><div style="{{ r.vSt }}">{{ r.v }}</div><sc-if value="{{ r.hasV2 }}" hint-placeholder-val="{{ false }}"><div style="{{ r.v2St }}">{{ r.v2 }}</div></sc-if></div></div></sc-for>
+</div>
+<sc-if value="{{ showErrs }}" hint-placeholder-val="{{ false }}"><ul style="margin:16px 0 0;padding:10px 12px 10px 28px;border-radius:10px;background:#FEF3F2;color:#B42318;font-size:12.5px;display:grid;gap:2px"><sc-for list="{{ errList }}" as="e" hint-placeholder-count="1"><li>{{ e }}</li></sc-for></ul></sc-if>
+<button onClick="{{ submit }}" style="{{ ctaSt }}">Open my shop<dc-import name="Icon" n="arrow-right" s="16" hint-size="16px,16px"></dc-import></button>
+<button type="button" onClick="{{ skip }}" style="margin-top:8px;width:100%;height:40px;border:1px solid #D0D5DD;border-radius:12px;background:#FFFFFF;color:#344054;font:600 13.5px/1 'Be Vietnam Pro',Inter,sans-serif;cursor:pointer" style-hover="background:#F9FAFB">Skip for now, go to dashboard</button>
+<div style="margin-top:10px;text-align:center;font-size:12px;color:#64748B">{{ ctaNote }}</div>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPrep }}" hint-placeholder-val="{{ false }}">
+<div style="min-height:calc(100vh - 180px);display:flex;align-items:center;justify-content:center;padding-top:24px">
+<div role="status" aria-live="polite" style="width:100%;max-width:480px;background:#FFFFFF;border:1px solid #E4E7EC;border-radius:20px;padding:28px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 16px 32px -16px rgba(16,24,40,.16)">
+<div style="display:flex;align-items:center;gap:14px"><img src="assets/dan-bot-flat-v2.png" alt="" style="width:52px;height:52px;flex:none;border-radius:50%;display:block"><div style="min-width:0"><div style="font:700 20px/1.25 'Be Vietnam Pro',Inter,sans-serif;color:#002D62">{{ prepTitle }}</div><div style="margin-top:2px;font-size:13px;color:#64748B">{{ prepSub }}</div></div></div>
+<div style="margin-top:18px;height:6px;border-radius:99px;background:#F2F4F7;overflow:hidden"><div style="{{ prepBar }}"></div></div>
+<div style="margin-top:18px;display:grid;gap:8px"><sc-for list="{{ tasks }}" as="t" hint-placeholder-count="5"><div style="{{ t.st }}"><span style="{{ t.icSt }}">{{ t.mark }}</span><span style="flex:1;min-width:0">{{ t.l }}</span></div></sc-for></div>
+<sc-if value="{{ hasLater }}" hint-placeholder-val="{{ false }}"><div style="margin-top:14px;padding:10px 12px;border-radius:10px;background:#F2F4F7;font-size:12.5px;color:#475467;display:grid;gap:2px"><div style="font-weight:600;color:#344054">Finish later from Home</div><sc-for list="{{ later }}" as="x" hint-placeholder-count="1"><div>{{ x }}</div></sc-for></div></sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:60;background:rgba(16,24,40,.45);display:flex;align-items:center;justify-content:center;padding:24px 24px 76px">
+<div onClick="{{ stop }}" role="dialog" aria-modal="true" aria-label="{{ mTitle }}" style="width:100%;max-width:420px;max-height:calc(100vh - 110px);overflow:auto;box-sizing:border-box;background:#FFFFFF;border-radius:18px;padding:24px;box-shadow:0 24px 48px -12px rgba(16,24,40,.25)">
+<div style="display:flex;align-items:center;gap:12px"><span style="{{ mTileSt }}"><img src="{{ mLogo }}" alt="" style="width:26px;height:26px;object-fit:contain;display:block"><sc-if value="{{ mHasLogo2 }}" hint-placeholder-val="{{ false }}"><img src="{{ mLogo2 }}" alt="" style="position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:5px;box-shadow:0 0 0 2px #FFFFFF;object-fit:cover;display:block"></sc-if></span><div style="flex:1;min-width:0;font:700 18px/1.3 'Be Vietnam Pro',Inter,sans-serif;color:#002D62">{{ mTitle }}</div><button onClick="{{ closeModal }}" aria-label="Close" style="flex:none;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#64748B;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F2F4F7"><dc-import name="Icon" n="x" s="18" hint-size="18px,18px"></dc-import></button></div>
+<p style="margin:14px 0 0;color:#475467;font-size:13.5px;text-wrap:pretty">{{ mText }}</p>
+<div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:#F2F4F7;font-size:13px"><span style="color:#64748B">Region</span><span style="font-weight:600;color:#002D62">Malaysia</span></div>
+<div style="margin-top:14px;font-size:12.5px;font-weight:500;color:#344054">Kedai will be able to</div>
+<div style="margin-top:8px;display:grid;gap:8px"><sc-for list="{{ perms }}" as="p" hint-placeholder-count="3"><div style="display:flex;gap:10px;font-size:13px;color:#344054"><span style="color:#16A34A;font-weight:700">✓</span><span>{{ p }}</span></div></sc-for></div>
+<div style="margin-top:20px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px">
+<sc-if value="{{ mShowCancel }}" hint-placeholder-val="{{ true }}"><button onClick="{{ closeModal }}" style="height:40px;padding:0 16px;border:1px solid #D0D5DD;border-radius:10px;background:#FFFFFF;color:#344054;font:600 13.5px/1 'Be Vietnam Pro',Inter,sans-serif;cursor:pointer">Cancel</button></sc-if>
+<button onClick="{{ confirmLink }}" style="height:40px;padding:0 16px;display:flex;align-items:center;gap:8px;border:0;border-radius:10px;background:#FF5F00;color:#FFFFFF;font:600 13.5px/1 'Be Vietnam Pro',Inter,sans-serif;cursor:pointer"><sc-if value="{{ mBusy }}" hint-placeholder-val="{{ false }}"><span style="width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#FFFFFF;animation:ksSpin .8s linear infinite"></span></sc-if>{{ mBtnL }}</button>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ actOpen }}" hint-placeholder-val="{{ false }}"><dc-import name="Kedai Pay Activation" email="aina@kakaina.my" on-close="{{ closeAct }}" on-submit="{{ submitAct }}" hint-size="1px,1px"></dc-import></sc-if>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div role="status" style="position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:70;padding:10px 16px;border-radius:12px;background:#002D62;color:#FFFFFF;font-size:13px;font-weight:500;box-shadow:0 12px 24px -8px rgba(16,24,40,.3)">{{ toast }}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;initial&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{ sellOn?: object; pay?: object; delivery?: object; importShopee?: boolean; wa?: string }&quot;},&quot;done&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(result: object) =&gt; void&quot;}}">
+const CH = {
+  shopee: { l: 'Shopee', c: '#EE4D2D', ini: 'S', mkt: true, n: 8, d: 'Malaysia’s biggest marketplace. Sync products, stock and orders with your Shopee shop.', center: 'Shopee Seller Centre', shop: 'Kak Aina Official', act: 'Link Shopee shop', prodDone: '8 products importing', sync: [['products', 'Import 8 products'], ['stock', 'Stock'], ['orders', 'Orders']] },
+  tiktok: { l: 'TikTok Shop', c: '#DB2777', ini: 'T', mkt: true, n: 8, d: 'Sell in videos and LIVE, with stock and orders in sync.', center: 'TikTok Shop Seller Center', shop: 'kakaina.my', act: 'Link TikTok Shop', prodDone: '8 products matched', sync: [['products', 'Match 8 products'], ['stock', 'Stock'], ['orders', 'Orders']] },
+  lazada: { l: 'Lazada', c: '#1D4ED8', ini: 'L', mkt: true, n: 8, d: 'List your website products on Lazada, with stock shared.', center: 'Lazada Seller Center', shop: 'Kak Aina (Lazada)', act: 'Link Lazada shop', prodDone: '8 products going live', note: 'Lazada categories are matched by AI. You confirm only when it is not sure.', sync: [['products', 'List 8 products'], ['stock', 'Stock'], ['orders', 'Orders']] },
+  pgmall: { l: 'PG Mall', c: '#9F1239', ini: 'P', mkt: true, n: 8, d: 'Homegrown Malaysian marketplace, often with lower fees.', center: 'PG Mall Seller Centre', shop: 'Kak Aina (PG Mall)', act: 'Link PG Mall shop', prodDone: '8 products going live', sync: [['products', 'List 8 products'], ['stock', 'Stock'], ['orders', 'Orders']] },
+  zalora: { l: 'Zalora', c: '#1F2937', ini: 'Z', mkt: true, n: 8, d: 'Curated fashion and beauty marketplace, best for established brands.', center: 'Zalora Seller Center', shop: 'Kak Aina (Zalora)', act: 'Link Zalora store', prodDone: '8 products going live', sync: [['products', 'List 8 products'], ['stock', 'Stock'], ['orders', 'Orders']] },
+  lelong: { l: 'Lelong.my', c: '#0E7490', ini: 'L', mkt: true, n: 8, d: 'Long-running Malaysian marketplace for new and pre-loved items.', center: 'Lelong.my Seller Center', shop: 'Kak Aina (Lelong)', act: 'Link Lelong.my shop', prodDone: '8 products going live', sync: [['products', 'List 8 products'], ['stock', 'Stock'], ['orders', 'Orders']] },
+  meta: { l: 'Facebook & Instagram', c: '#4338CA', ini: 'F', mkt: true, n: 8, d: 'Show your products on your Facebook Page and Instagram. Customers check out on your website.', center: 'Meta Commerce Manager', shop: 'Kak Aina Kitchen', act: 'Connect Facebook & Instagram', prodDone: '8 products shown', stockDone: 'sold-out items hidden', sync: [['products', 'Show 8 products'], ['stock', 'Hide sold-out items']] },
+  wa: { l: 'WhatsApp', c: '#16A34A', ini: 'W', d: 'Take orders in chat and send a payment link. Chat orders land in your Orders inbox.' },
+};
+const LOGO = { shopee: 'assets/channels/shopee.svg', tiktok: 'assets/channels/tiktok.svg', lazada: 'assets/channels/lazada.png', pgmall: 'assets/channels/pgmall.png', zalora: 'assets/channels/zalora.png', lelong: 'assets/channels/lelong.png', meta: 'assets/channels/facebook.svg', wa: 'assets/channels/whatsapp.svg' };
+const LOGO2 = { meta: 'assets/channels/instagram.png' };
+const GROUPS = [['Marketplaces', ['shopee', 'tiktok', 'lazada'], ['pgmall', 'zalora', 'lelong']]];
+const selIn = (st, id) => ({ products: true, stock: true, orders: true, ...(((st && st.syncSel) || {})[id] || {}) });
+const PAYG = [['fpx', 'Online banking (FPX)', 'All Malaysian banks', 'landmark', ['fpx']], ['duitnow', 'DuitNow QR', 'Scan with any banking or e-wallet app', 'qr-code', ['duitnow']], ['ewallet', 'E-wallets', 'Pick the wallets you accept', 'wallet', ['tng', 'grab', 'shopeepay', 'boost']], ['card', 'Debit / credit card', 'Visa and Mastercard', 'credit-card', ['card']], ['qr', 'Bank transfer or DuitNow QR to my account', 'Customers pay to your bank account and upload proof; you tap “Payment received”.', 'receipt', ['qr']], ['cod', 'Cash on delivery', 'The courier collects cash when the parcel arrives.', 'banknote', ['cod']]];
+const SHORT = { fpx: 'FPX', duitnow: 'DuitNow QR', ewallet: 'E-wallets', card: 'Card', cod: 'Cash on delivery', qr: 'Bank transfer' };
+const ONL = ['fpx', 'duitnow', 'ewallet', 'card'];
+const BANKS_S = ['Maybank', 'CIMB Bank', 'Public Bank', 'RHB Bank', 'Hong Leong Bank', 'AmBank', 'Bank Islam', 'Bank Rakyat', 'BSN', 'GXBank'];
+const WAL = [['tng', 'TNG eWallet'], ['grab', 'GrabPay'], ['shopeepay', 'ShopeePay'], ['boost', 'Boost']];
+const DEL = [['easyparcel', 'Courier pickup', 'EasyParcel books the cheapest of J&T, Pos Laju, Ninja Van… for each order', 'truck'], ['own', 'I deliver myself', 'Nearby orders, with your own fee', 'bike'], ['pickup', 'Customer pickup', 'Customers collect from your shop', 'store']];
+const PERMS = ['Read and update products and stock', 'Read orders and update their status', 'Read your shop name and address'];
+const CHS = ['shopee', 'lazada', 'tiktok', 'wa'];
+const WH_T = [['Own warehouse', 'My own place', 'Your home, shop or store room'], ['Partner', 'A partner', 'A reseller or partner keeps it for you'], ['3PL', 'A fulfilment company', 'A logistics company stores and ships for you']];
+const MKT = Object.keys(CH).filter((c) => CH[c].mkt);
+const IND_L = { fnb: 'food and drink shops', retail: 'online shops', service: 'service businesses' };
+const REC_PAY = ['fpx', 'duitnow', 'ewallet', 'card'];
+
+class Component extends DCLogic {
+  siteDomain() { const i = (this.props && this.props.initial) || {}; return (i.sub || 'kakaina') + '.kedai.my'; }
+  constructor(...a) {
+    super(...a);
+    const i = (this.props && this.props.initial) || {}, ind = IND_L[i.industry] ? i.industry : 'retail';
+    this.state = {
+      ind, sellOn: { shopee: false, lazada: false, tiktok: false, wa: false }, linked: {}, importShopee: true,
+      pay: { fpx: false, duitnow: false, tng: false, grab: false, shopeepay: false, boost: false, card: false, cod: true, qr: false }, manBank: 'Maybank', manAcc: '',
+      delivery: { easyparcel: false, own: false, pickup: false },
+      wa: i.wa || '', addr: 'No. 12, Jalan SS 2/24, 47300 Petaling Jaya, Selangor', fee: '5', km: '10',
+      wh: { name: 'Home store room', type: 'Own warehouse', same: true, addr: 'No. 12, Jalan SS 2/24, 47300 Petaling Jaya, Selangor' },
+      tried: false, advOpen: false, lang: (() => { try { return window.KedaiI18n ? window.KedaiI18n.get() : 'en'; } catch (e) { return 'en'; } })(), phase: 'form', n: 0, modal: '', open: '', syncSel: {}, syncTried: {}, waTried: false, busy: false, toast: '', payAct: null, actOpen: false,
+    };
+  }
+  componentDidMount() { this._onLang = (e) => { const l = e && e.detail === 'bm' ? 'bm' : 'en'; if (this.state.lang !== l) this.setState({ lang: l }); }; try { window.addEventListener('kedai-lang', this._onLang); } catch (e) {} this._key = (e) => { if (e.key !== 'Escape') return; if (this.state.modal) { if (!this.state.busy) this.setState({ modal: '' }); } else if (this.state.open && !this.state.actOpen) this.setState({ open: '' }); }; window.addEventListener('keydown', this._key); }
+  componentWillUnmount() { window.removeEventListener('keydown', this._key); try { window.removeEventListener('kedai-lang', this._onLang); } catch (e) {} clearInterval(this._iv); clearTimeout(this._t); clearTimeout(this._tt); }
+  flash(m) { clearTimeout(this._tt); this.setState({ toast: m }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  errors() { return []; }
+  addrOk() { return String(this.state.addr || '').trim().length >= 10; }
+  feeOk() { const f = String(this.state.fee || '').trim(); return f !== '' && !isNaN(+f) && +f >= 0; }
+  delOk() { const s = this.state, d = {}; if (s.delivery.easyparcel && this.addrOk()) d.easyparcel = true; if (s.delivery.pickup && this.addrOk()) d.pickup = true; if (s.delivery.own && this.feeOk()) d.own = true; return d; }
+  payOk() { const s = this.state, p = { ...s.pay }; if (p.qr && !s.payAct && String(s.manAcc || '').replace(/\D/g, '').length < 8) p.qr = false; return p; }
+  whOk() { const s = this.state; return String(s.wh.name || '').trim().length >= 2 && String(this.whAddr() || '').trim().length >= 10; }
+  whSame() { const s = this.state; return !!s.wh.same && !!(s.delivery.easyparcel || s.delivery.pickup); }
+  whAddr() { return this.whSame() ? this.state.addr : this.state.wh.addr; }
+  tasks() {
+    const s = this.state, linked = MKT.filter((c) => s.linked[c]).map((c) => CH[c].l), t = ['Publishing your website'];
+    if (linked.length) t.push('Linking ' + (linked.length > 1 ? linked.slice(0, -1).join(', ') + ' and ' + linked[linked.length - 1] : linked[0]));
+    if (s.linked.shopee && s.importShopee) t.push('Importing ' + CH.shopee.n + ' products from Shopee');
+    const listing = ['lazada', 'pgmall', 'zalora', 'lelong'].filter((c) => s.linked[c] && selIn(s, c).products).map((c) => CH[c].l);
+    if (listing.length) t.push('Listing 8 products on ' + listing.join(', '));
+    if (s.linked.meta && selIn(s, 'meta').products) t.push('Showing your products on Facebook and Instagram');
+    const onl = ['fpx', 'duitnow', 'tng', 'grab', 'shopeepay', 'boost', 'card'].some((x) => s.pay[x]);
+    if (s.payAct) t.push('Sending your payment details for review'); else if (onl) t.push('Saving your online payment choices');
+    const pk = this.payOk(), dk = this.delOk();
+    if (pk.qr) t.push('Turning on bank transfer to ' + (s.payAct ? s.payAct.bank + ' •••• ' + s.payAct.last4 : s.manBank + ' •••• ' + String(s.manAcc || '').replace(/\D/g, '').slice(-4)));
+    if (pk.cod) t.push('Turning on cash on delivery');
+    if (dk.easyparcel) t.push('Setting up courier pickup with EasyParcel'); else if (Object.keys(dk).length) t.push('Saving your delivery options');
+    if (s.sellOn.wa) t.push('Connecting WhatsApp +60 ' + s.wa.trim());
+    if (this.whOk()) t.push('Creating your warehouse ' + String(s.wh.name || '').trim());
+    t.push('Opening your dashboard');
+    return t;
+  }
+  submit() {
+    const total = this.tasks().length;
+    clearInterval(this._iv);
+    this.setState({ phase: 'prep', n: 0 });
+    if (typeof window !== 'undefined') window.scrollTo(0, 0);
+    this._iv = setInterval(() => {
+      const n = this.state.n + 1;
+      this.setState({ n });
+      if (n >= total) { clearInterval(this._iv); this._t = setTimeout(() => this.finish(), 700); }
+    }, 750);
+  }
+  finish(skipped) {
+    const s = this.state, d = this.props.done, wok = !skipped && this.whOk();
+    if (typeof d === 'function') d({ skipped: !!skipped, payStatus: !skipped && s.payAct ? 'review' : 'none', payAcct: skipped ? null : s.payAct, sellOn: skipped ? {} : { ...s.sellOn, wa: false, ...Object.fromEntries(MKT.map((c) => [c, !!s.linked[c]])) }, pay: skipped ? { cod: true } : this.payOk(), delivery: skipped ? {} : this.delOk(), importShopee: !skipped && !!(s.importShopee && s.linked.shopee), linked: skipped ? {} : s.linked, wa: '', addr: s.addr, fee: s.fee, km: s.km, warehouse: wok ? { name: String(s.wh.name || '').trim(), type: 'Own warehouse', addr: String(this.whAddr() || '').trim() } : null });
+  }
+  confirmLink() {
+    const s = this.state, ch = s.modal;
+    if (!ch || s.busy) return;
+    this.setState({ busy: true });
+    this._t = setTimeout(() => {
+      this.setState((x) => ({ busy: false, modal: '', linked: { ...x.linked, [ch]: true }, importShopee: ch === 'shopee' ? !!selIn(x, 'shopee').products : x.importShopee }));
+      this.flash(CH[ch].l + ' linked');
+    }, 1400);
+  }
+  renderVals() {
+    const s = this.state, errs = this.errors(), ek = new Set(errs.map((e) => e[0])), bad = (k) => s.tried && ek.has(k);
+    const font = "'Be Vietnam Pro',Inter,sans-serif";
+    const sw = (on) => ({ flex: 'none', width: 40, height: 24, borderRadius: 99, border: 0, padding: 2, cursor: 'pointer', background: on ? '#FF5F00' : '#D0D5DD', transition: 'background .2s', display: 'flex', justifyContent: on ? 'flex-end' : 'flex-start' });
+    const knob = { width: 20, height: 20, borderRadius: '50%', background: '#FFFFFF', boxShadow: '0 1px 2px rgba(16,24,40,.2)' };
+    const card = (on, err) => ({ border: '1px solid ' + (err ? '#F04438' : on ? 'rgba(255,95,0,.5)' : '#E4E7EC'), borderRadius: 12, background: on ? '#FFF7F2' : '#FFFFFF', boxShadow: on ? '0 0 0 3px rgba(255,95,0,.07)' : 'none', transition: 'border-color .15s, background .15s, box-shadow .15s' });
+    const box = (on) => ({ flex: 'none', width: 18, height: 18, borderRadius: 5, border: on ? '0' : '1.5px solid #D0D5DD', background: on ? '#FF5F00' : '#FFFFFF', color: '#FFFFFF', fontSize: 12, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' });
+    const icTile = (on) => ({ flex: 'none', width: 34, height: 34, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', background: on ? 'rgba(255,95,0,.12)' : '#F2F4F7', color: on ? '#C2410C' : '#64748B' });
+    const field = (err) => ({ display: 'flex', alignItems: 'center', gap: 6, height: 38, padding: '0 10px', border: '1px solid ' + (err ? '#F04438' : '#D0D5DD'), borderRadius: 10, background: '#FFFFFF' });
+    const waValid = /^1\d{8,9}$/.test(String(s.wa || '').replace(/\D/g, '').replace(/^0/, ''));
+    const groups = GROUPS.map(([gl, ids, soonIds]) => {
+      const items = ids.map((id) => {
+        const c = CH[id], mkt = !!c.mkt, on = mkt ? !!s.linked[id] : !!s.sellOn[id], open = s.open === id, y = selIn(s, id), sync = c.sync || [];
+        const parts = sync.filter(([key]) => y[key]).map(([key]) => (key === 'products' ? c.prodDone : key === 'stock' ? c.stockDone || 'stock shared' : 'orders in your inbox'));
+        return {
+          id, l: c.l, d: c.d, ini: c.ini, open, isWa: id === 'wa', notLinked: mkt && !on, isLinked: mkt && on,
+          sub: mkt ? (on ? '✓ Linked' : 'Not linked') : on ? '✓ On' : 'Off',
+          toggleOpen: () => this.setState((x) => ({ open: x.open === id ? '' : id })),
+          tileSt: { width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '8px 10px', borderRadius: 12, border: '1px solid ' + (open ? 'rgba(255,95,0,.55)' : on ? 'rgba(22,163,74,.35)' : '#E4E7EC'), background: open ? '#FFF7F2' : on ? '#F6FEF9' : '#FFFFFF', boxShadow: open ? '0 0 0 3px rgba(255,95,0,.07)' : 'none', cursor: 'pointer', font: 'inherit', color: 'inherit', textAlign: 'left', transition: 'border-color .15s, background .15s, box-shadow .15s' },
+          logo: LOGO[id], logo2: LOGO2[id] || '', hasLogo2: !!LOGO2[id],
+          icoSt: { position: 'relative', flex: 'none', width: 32, height: 32, borderRadius: 9, background: '#FFFFFF', border: '1px solid #E4E7EC', boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center' },
+          subSt: { display: 'block', fontSize: 12, color: on ? '#067647' : '#64748B', fontWeight: on ? 600 : 400, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
+          chevSt: { flex: 'none', display: 'flex', color: open ? '#C2410C' : '#94A3B8', transform: open ? 'rotate(180deg)' : 'none', transition: 'transform .2s, color .2s' },
+          chips: sync.map(([key, cl]) => ({ l: cl, on: !!y[key], mark: y[key] ? '✓' : '+', st: { height: 30, padding: '0 12px', borderRadius: 99, border: '1px solid ' + (y[key] ? 'rgba(255,95,0,.5)' : '#D0D5DD'), background: '#FFFFFF', color: y[key] ? '#C2410C' : '#475467', font: '500 12.5px/1 ' + font, cursor: 'pointer' }, toggle: () => this.setState((x) => { const cur = selIn(x, id); return { syncTried: { ...x.syncTried, [id]: false }, syncSel: { ...x.syncSel, [id]: { ...cur, [key]: !cur[key] } } }; }) })),
+          hasNote: !!c.note, note: c.note || '', syncErr: !!s.syncTried[id] && !sync.some(([key]) => y[key]),
+          linkL: c.act || '', signL: c.center ? 'You’ll sign in on ' + c.center + '. Unlink any time.' : '',
+          link: () => { if (!sync.some(([key]) => y[key])) return this.setState((x) => ({ syncTried: { ...x.syncTried, [id]: true } })); this.setState({ modal: id, busy: false }); },
+          linkedL: 'Linked · ' + (c.shop || '') + (parts.length ? ' · ' + parts.join(' · ') : ''),
+          unlink: () => this.setState((x) => ({ linked: { ...x.linked, [id]: false } })),
+        };
+      });
+      const cur = items.find((it) => it.open);
+      return { l: gl, items, hasOpen: !!cur, cur: cur || items[0], hasSoon: !!(soonIds && soonIds.length), soon: (soonIds || []).map((id) => ({ l: CH[id].l, logo: LOGO[id] })), moreOpen: !!s.moreOpen, toggleMore: () => this.setState((x) => ({ moreOpen: !x.moreOpen })), moreChevSt: { display: 'flex', transform: s.moreOpen ? 'rotate(180deg)' : 'none', transition: 'transform .2s' } };
+    });
+    const hasOnline = PAYG.some((g) => ONL.includes(g[0]) && g[4].some((x) => s.pay[x]));
+    const chk = (on) => ({ flex: 'none', marginTop: 1, width: 18, height: 18, borderRadius: 5, boxSizing: 'border-box', border: on ? '0' : '1.5px solid #D0D5DD', background: on ? (s.payAct ? '#FF5F00' : '#002D62') : '#FFFFFF', transition: 'background .25s', color: '#FFFFFF', fontSize: 12, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' });
+    const payRow = ([id, l, d, ic, keys]) => {
+      const on = keys.some((x) => s.pay[x]);
+      return {
+        id, l, d, ic, on, mark: on ? '✓' : '', boxSt: chk(on),
+        toggle: () => this.setState((x) => { const p = { ...x.pay }, was = keys.some((y) => x.pay[y]); (was ? keys : id === 'ewallet' ? ['tng', 'grab'] : keys).forEach((y) => { p[y] = !was; }); return { pay: p }; }),
+        hasSubs: id === 'ewallet' && on,
+        subs: WAL.map(([wk, wl]) => ({ l: wl, on: !!s.pay[wk], mark: s.pay[wk] ? '✓' : '+', st: { height: 28, padding: '0 10px', borderRadius: 99, border: '1px solid ' + (s.pay[wk] ? (s.payAct ? 'rgba(255,95,0,.5)' : '#98A2B3') : '#D0D5DD'), background: s.pay[wk] ? (s.payAct ? '#FFF7F2' : '#F2F4F7') : '#FFFFFF', color: s.pay[wk] ? (s.payAct ? '#C2410C' : '#002D62') : '#475467', font: '500 12px/1 ' + font, cursor: 'pointer' }, toggle: () => this.setState((x) => ({ pay: { ...x.pay, [wk]: !x.pay[wk] } })) })),
+        isQrNeedAcct: id === 'qr' && on && !s.payAct, hasQrAcct: id === 'qr' && on && !!s.payAct,
+        qrAcctL: s.payAct ? 'To ' + s.payAct.bank + ' •••• ' + s.payAct.last4 + ', from your activation' : '',
+      };
+    };
+    const onlinePays = ['fpx', 'duitnow', 'card', 'ewallet'].map((id) => PAYG.find((g) => g[0] === id)).map(payRow).map((r) => ({ ...r, cellSt: { gridColumn: r.id === 'ewallet' ? '1 / -1' : 'auto', minWidth: 0 } }));
+    const offlinePays = PAYG.filter((g) => !ONL.includes(g[0])).map(payRow);
+    const addrOk = s.addr.trim().length >= 10, feeOk = s.fee.trim() !== '' && !isNaN(+s.fee) && +s.fee >= 0;
+    const dels = DEL.map(([id, l, d, ic]) => { const on = !!s.delivery[id], ready = on && (id === 'own' ? feeOk : addrOk); return { l, d, ic, on, mark: on ? '✓' : '', boxSt: { flex: 'none', marginTop: 1, width: 18, height: 18, borderRadius: 5, boxSizing: 'border-box', border: on ? '0' : '1.5px solid #D0D5DD', background: on ? (ready ? '#FF5F00' : '#002D62') : '#FFFFFF', transition: 'background .25s', color: '#FFFFFF', fontSize: 12, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }, showOwn: id === 'own' && on, toggle: () => this.setState((x) => ({ delivery: { ...x.delivery, [id]: !x.delivery[id] } })) }; });
+    const chOn = CHS.filter((c) => s.sellOn[c]);
+    const payOn = PAYG.filter((g) => g[4].some((k) => s.pay[k]));
+    const delOn = DEL.filter(([k]) => s.delivery[k]);
+    const chText = ['Website'].concat(MKT.filter((c) => s.linked[c]).map((c) => CH[c].l), s.sellOn.wa ? ['WhatsApp'] : []).join(', ');
+    const dk = this.delOk(), pk = this.payOk(), wok = this.whOk(), payL = PAYG.filter((g) => g[4].some((k) => pk[k])).map((g) => SHORT[g[0]]);
+    const sumDefs = [
+      ['Language', s.lang === 'bm' ? 'Bahasa Melayu' : 'English', true],
+      ['Selling on', chText, true],
+      ['Delivery', Object.keys(dk).length ? DEL.filter(([k]) => dk[k]).map((d) => d[1]).join(', ') : 'Not set yet', Object.keys(dk).length > 0, Object.keys(dk).length ? '' : 'Finish it on your dashboard'],
+      ['Stock kept at', wok ? String(s.wh.name).trim() : 'Not set yet', wok, wok ? 'Count your stock after opening' : 'Finish it on your dashboard'],
+      ['Payments', payL.length ? payL.join(', ') : 'Not set yet', payL.length > 0, hasOnline && !s.payAct ? 'Online payments not active yet' : s.payAct ? 'Online: under review' : ''],
+    ];
+    const okN = sumDefs.filter((r) => r[2]).length, valid = true;
+    const sums = sumDefs.map(([k, v, ok, v2]) => ({ k, v, v2: v2 || '', hasV2: !!v2, v2St: { fontSize: 12, color: s.payAct ? '#475467' : '#B54708' }, mark: ok ? '✓' : '–', dotSt: { flex: 'none', marginTop: 2, width: 20, height: 20, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, background: ok ? '#ECFDF3' : v2 ? '#FFFAEB' : s.tried ? '#FEF3F2' : '#F2F4F7', color: ok ? '#067647' : v2 ? '#B54708' : s.tried ? '#B42318' : '#64748B' }, vSt: { fontWeight: 500, color: ok || v2 ? '#002D62' : s.tried ? '#B42318' : '#475467', textWrap: 'pretty' } }));
+    const T = this.tasks(), nn = Math.min(s.n, T.length), pct = Math.round((nn / T.length) * 100);
+    const tasks = T.map((l, i) => {
+      const done = s.n > i, doing = s.n === i;
+      return { l, mark: done ? '✓' : '', st: { display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', borderRadius: 12, border: '1px solid ' + (doing ? 'rgba(255,95,0,.4)' : '#EEF1F5'), background: doing ? '#FFF7F2' : '#FFFFFF', color: done || doing ? '#002D62' : '#94A3B8', fontWeight: doing ? 600 : 500, fontSize: 13.5, transition: 'all .2s' },
+        icSt: done ? { flex: 'none', width: 20, height: 20, borderRadius: '50%', background: '#16A34A', color: '#FFFFFF', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' } : doing ? { flex: 'none', width: 16, height: 16, margin: 2, borderRadius: '50%', border: '2px solid rgba(255,95,0,.25)', borderTopColor: '#FF5F00', animation: 'ksSpin .8s linear infinite' } : { flex: 'none', width: 16, height: 16, margin: 2, borderRadius: '50%', border: '2px solid #E4E7EC' } };
+    });
+    const later = [].concat(Object.keys(dk).length ? [] : ['Delivery: choose couriers or pickup in Settings › Shipping'], wok ? ['Stock: count what’s on the shelf in Warehouses › ' + String(s.wh.name || '').trim()] : ['Stock: add the place you keep stock in Warehouses'], s.payAct ? [] : ['Online payments: verify your MyKad or SSM'], ['shopee', 'tiktok', 'lazada'].some((c) => s.linked[c]) ? [] : ['Marketplaces: link Shopee, TikTok Shop or Lazada any time in Sales channels']);
+    const m = s.modal ? CH[s.modal] : null, ph = s.phase;
+    const steps = [['Website', 'done'], ['How you sell', ph === 'form' ? 'cur' : 'done'], ['Open shop', ph === 'prep' ? (nn >= T.length ? 'done' : 'cur') : 'todo']].map(([l, st], i) => ({ l, line: i < 2, mark: st === 'done' ? '✓' : String(i + 1), dotSt: { width: 22, height: 22, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11.5, fontWeight: 700, background: st === 'done' ? '#16A34A' : st === 'cur' ? '#FF5F00' : '#FFFFFF', color: st === 'todo' ? '#64748B' : '#FFFFFF', border: st === 'todo' ? '1px solid #D0D5DD' : '0', boxSizing: 'border-box' }, lSt: { fontWeight: st === 'cur' ? 600 : 500, color: st === 'todo' ? '#64748B' : '#002D62' } }));
+    return { siteDomain: this.siteDomain(), 
+      indL: IND_L[s.ind] || 'online shops', steps, groups, onlinePays, offlinePays, dels, sums, isForm: ph === 'form', isPrep: ph === 'prep',
+      importShopee: s.importShopee, toggleImport: () => this.setState((x) => ({ importShopee: !x.importShopee })),
+      wa: s.wa, onWa: (e) => this.setState({ wa: e.target.value, waTried: false }), waErr: s.waTried && !waValid, waBoxSt: Object.assign(field(s.waTried && !waValid), { flex: '1 1 200px', padding: 0, overflow: 'hidden' }),
+      waOff: !s.sellOn.wa, waIsOn: !!s.sellOn.wa, waOn: () => { if (!waValid) return this.setState({ waTried: true }); this.setState((x) => ({ sellOn: { ...x.sellOn, wa: true } })); this.flash('WhatsApp is on'); }, waOffFn: () => this.setState((x) => ({ sellOn: { ...x.sellOn, wa: false } })),
+      fee: s.fee, onFee: (e) => this.setState({ fee: e.target.value }), km: s.km, onKm: (e) => this.setState({ km: e.target.value }), feeErr: bad('fee'), feeBoxSt: field(bad('fee')),
+      payErr: bad('pay'), delErr: bad('del'),
+      needAddr: !!(s.delivery.easyparcel || s.delivery.pickup), addrL: s.delivery.easyparcel ? 'Pickup address' : 'Shop address',
+      addrHint: s.delivery.easyparcel && s.delivery.pickup ? 'Couriers collect parcels here and customers pick up orders here.' : s.delivery.easyparcel ? 'Couriers collect parcels here.' : 'Customers pick up orders here.',
+      addr: s.addr, onAddr: (e) => this.setState({ addr: e.target.value }), addrErr: bad('addr'),
+      addrSt: { display: 'block', width: '100%', boxSizing: 'border-box', marginTop: 6, padding: '10px 12px', border: '1px solid ' + (bad('addr') ? '#F04438' : '#D0D5DD'), borderRadius: 10, background: '#FFFFFF', color: '#002D62', font: '500 13.5px/1.5 ' + font, resize: 'vertical', outline: 'none' },
+      readyL: okN + ' of ' + sumDefs.length + ' set', segs: sumDefs.map((r) => ({ st: { flex: 1, height: 4, borderRadius: 99, background: r[2] ? '#FF5F00' : '#E4E7EC', transition: 'background .2s' } })),
+      showErrs: s.tried && errs.length > 0, errList: errs.map((e) => e[1]),
+      ctaSt: { marginTop: 18, width: '100%', height: 46, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, border: 0, borderRadius: 12, cursor: 'pointer', font: '600 15px/1 ' + font, background: valid ? '#FF5F00' : '#E4E7EC', color: valid ? '#FFFFFF' : '#64748B', boxShadow: valid ? '0 8px 20px -8px rgba(255,95,0,.55)' : 'none', transition: 'background .2s, color .2s, box-shadow .2s' },
+      ctaNote: okN < sumDefs.length ? 'Anything not set yet shows as a step on your dashboard.' : 'You can change all of this later in Settings.',
+      submit: () => this.submit(), skip: () => this.finish(true),
+      advOpen: !!s.advOpen, toggleAdv: () => this.setState((x) => ({ advOpen: !x.advOpen })), advSub: (payL.length ? payL.join(', ') + ' on' : 'Nothing on') + ' · ' + (s.payAct ? 'online payments under review' : 'add FPX, DuitNow QR, cards, e-wallets or bank transfer'), advChevSt: { flex: 'none', display: 'flex', color: s.advOpen ? '#C2410C' : '#94A3B8', transform: s.advOpen ? 'rotate(180deg)' : 'none', transition: 'transform .2s' },
+      langs: [['en', 'English', 'gb'], ['bm', 'Bahasa Melayu', 'my']].map(([id, l, fl]) => { const on = (s.lang || 'en') === id; return { l, on: on ? 'true' : 'false', code: id === 'bm' ? 'ms' : 'en', flag: 'assets/flags/' + fl + '.svg', pick: () => { if (on) return; this.setState({ lang: id }); try { window.KedaiI18n && window.KedaiI18n.set(id); } catch (e) {} },
+        st: { display: 'flex', alignItems: 'center', gap: 12, minHeight: 48, padding: '8px 14px', borderRadius: 12, border: '1px solid ' + (on ? 'rgba(255,95,0,.55)' : '#E4E7EC'), background: on ? '#FFF7F2' : '#FFFFFF', boxShadow: on ? '0 0 0 3px rgba(255,95,0,.07)' : 'none', font: '500 14px/1.3 ' + font, textAlign: 'left', cursor: on ? 'default' : 'pointer' },
+        dotSt: { flex: 'none', width: 18, height: 18, borderRadius: '50%', boxSizing: 'border-box', border: on ? '5px solid #FF5F00' : '1.5px solid #D0D5DD', background: '#FFFFFF' } }; }),
+      tasks, prepBar: { width: pct + '%', height: '100%', borderRadius: 99, background: '#FF5F00', transition: 'width .5s ease' },
+      prepTitle: nn >= T.length ? 'Your shop is open' : 'Opening your shop…', prepSub: nn >= T.length ? 'Taking you to your dashboard' : pct + '% · ' + T[nn],
+      later, hasLater: later.length > 0,
+      modalOpen: !!m, mTitle: m ? 'Sign in to ' + m.center : '', mIni: m ? m.ini : '',
+      mText: m ? 'Kedai is asking to connect your ' + m.l + ' account. You can unlink any time.' : '',
+      mTileSt: { position: 'relative', flex: 'none', width: 40, height: 40, borderRadius: 11, background: '#FFFFFF', border: '1px solid #E4E7EC', boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center' },
+      mLogo: s.modal ? LOGO[s.modal] || '' : '', mLogo2: (s.modal && LOGO2[s.modal]) || '', mHasLogo2: !!(s.modal && LOGO2[s.modal]),
+      perms: m ? (() => { const y = selIn(s, s.modal), r = []; if (y.products) r.push(s.modal === 'meta' ? 'Add your products to your Facebook and Instagram catalogue' : 'Read and update your products'); if (y.stock) r.push('Update stock levels'); if (y.orders && (m.sync || []).some((x) => x[0] === 'orders')) r.push('Read orders and update their status'); r.push('Read your shop or Page name'); return r; })() : [],
+      mBusy: s.busy, mShowCancel: !s.busy, mBtnL: s.busy ? 'Linking…' : 'Allow and link',
+      closeModal: () => { if (!this.state.busy) this.setState({ modal: '' }); }, stop: (e) => e.stopPropagation(), confirmLink: () => this.confirmLink(),
+      hasToast: !!s.toast, toast: s.toast,
+      whWhy: [['No overselling.', 'Sell the last jar on Shopee and your website and other shops show it as sold out too.'], ['Orders reserve stock here.', 'Each new order sets its items aside from this place until you ship.'], ['Low-stock alerts.', 'Kedai tells you before an item runs out.']].map(([tt, d], i) => ({ n: i + 1, t: tt, d })),
+      whName: s.wh.name, onWhName: (e) => { const v0 = e.target.value; this.setState((x) => ({ wh: { ...x.wh, name: v0 } })); }, whNameErr: bad('whname'),
+      whNameSt: { height: 40, padding: '0 12px', border: '1px solid ' + (bad('whname') ? '#F04438' : '#D0D5DD'), borderRadius: 10, background: '#FFFFFF', color: '#002D62', font: '500 13.5px/1 ' + font, outline: 'none' },
+      whTypes: WH_T.map(([k, l, d]) => { const on = s.wh.type === k; return { l, d, on: on ? 'true' : 'false', pick: () => this.setState((x) => ({ wh: { ...x.wh, type: k } })), st: { display: 'flex', alignItems: 'flex-start', gap: 10, padding: '10px 12px', borderRadius: 12, border: '1px solid ' + (on ? 'rgba(255,95,0,.55)' : '#E4E7EC'), background: on ? '#FFF7F2' : '#FFFFFF', boxShadow: on ? '0 0 0 3px rgba(255,95,0,.07)' : 'none', cursor: 'pointer', font: 'inherit', textAlign: 'left' }, dotSt: { flex: 'none', marginTop: 3, width: 14, height: 14, borderRadius: '50%', boxSizing: 'border-box', border: on ? '4px solid #FF5F00' : '1.5px solid #D0D5DD', background: '#FFFFFF' } }; }),
+      whCanSame: !!(s.delivery.easyparcel || s.delivery.pickup), whSame: this.whSame() ? 'true' : 'false', whSameMark: this.whSame() ? '✓' : '', toggleWhSame: () => this.setState((x) => ({ wh: { ...x.wh, same: !x.wh.same, addr: x.wh.addr || (x.wh.same ? x.addr : x.wh.addr) } })),
+      whSameBoxSt: { flex: 'none', width: 18, height: 18, borderRadius: 5, boxSizing: 'border-box', border: this.whSame() ? '0' : '1.5px solid #D0D5DD', background: this.whSame() ? '#FF5F00' : '#FFFFFF', color: '#FFFFFF', fontSize: 12, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' },
+      whShowAddr: !this.whSame(), whAddr: s.wh.addr, onWhAddr: (e) => { const v0 = e.target.value; this.setState((x) => ({ wh: { ...x.wh, addr: v0 } })); }, whAddrErr: bad('whaddr'),
+      whAddrSt: { display: 'block', width: '100%', boxSizing: 'border-box', marginTop: 6, padding: '10px 12px', border: '1px solid ' + (bad('whaddr') ? '#F04438' : '#D0D5DD'), borderRadius: 10, background: '#FFFFFF', color: '#002D62', font: '500 13.5px/1.5 ' + font, resize: 'vertical', outline: 'none' },
+      showActivate: hasOnline && !s.payAct, banks: BANKS_S, manBank: s.manBank, onManBank: (e) => this.setState({ manBank: e.target.value }), manAcc: s.manAcc, onManAcc: (e) => this.setState({ manAcc: e.target.value }), manErr: bad('man'),
+      manAccSt: { flex: '1 1 160px', minWidth: 0, boxSizing: 'border-box', height: 38, padding: '0 10px', border: '1px solid ' + (bad('man') ? '#F04438' : '#D0D5DD'), borderRadius: 10, background: '#FFFFFF', color: '#002D62', font: '500 13.5px/1 ' + font, outline: 'none' },
+      payNone: !s.payAct, payReview: !!s.payAct, reviewL: s.payAct ? 'Payouts to ' + s.payAct.bank + ' •••• ' + s.payAct.last4 + '. Usually approved within 1–2 working days.' + (s.payAct.manual ? ' Meanwhile customers can pay by bank transfer or DuitNow QR.' : '') : '',
+      actOpen: s.actOpen, openAct: () => this.setState({ actOpen: true }), closeAct: () => this.setState({ actOpen: false }), submitAct: (r) => this.setState((x) => ({ payAct: r, pay: r.manual ? { ...x.pay, qr: true } : x.pay })),
+    };
+  }
+}
+</script>
+</body>
+</html>

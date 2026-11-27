@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kedai Hub Design System</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans)}
+a{color:var(--acc-text);font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}
+</style>
+</helmet>
+
+<div data-screen-label="Design system" style="min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--font-sans)">
+
+<nav data-ds-nav="" aria-label="Sections" style="position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;padding:10px 24px;background:var(--header);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)">
+<a href="#overview" style="display:flex;align-items:center;gap:10px;margin-right:12px;flex:none;text-decoration:none"><img src="assets/kedai-logo.png" alt="Kedai" style="height:26px;display:block"><span style="font:700 14px/1.2 var(--font-sans);color:var(--text)">Design System</span></a>
+<a href="#colors" style="height:30px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;color:var(--text2);font-size:13px;font-weight:500" style-hover="background:var(--surface2);text-decoration:none">Colors</a>
+<a href="#type" style="height:30px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;color:var(--text2);font-size:13px;font-weight:500" style-hover="background:var(--surface2);text-decoration:none">Typography</a>
+<a href="#spacing" style="height:30px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;color:var(--text2);font-size:13px;font-weight:500" style-hover="background:var(--surface2);text-decoration:none">Spacing</a>
+<a href="#shape" style="height:30px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;color:var(--text2);font-size:13px;font-weight:500" style-hover="background:var(--surface2);text-decoration:none">Radius &amp; elevation</a>
+<a href="#brand" style="height:30px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;color:var(--text2);font-size:13px;font-weight:500" style-hover="background:var(--surface2);text-decoration:none">Brand &amp; icons</a>
+<a href="#components" style="height:30px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;color:var(--text2);font-size:13px;font-weight:500" style-hover="background:var(--surface2);text-decoration:none">Components</a>
+<a href="#agent" style="height:30px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;color:var(--text2);font-size:13px;font-weight:500" style-hover="background:var(--surface2);text-decoration:none">Kedai AI</a>
+<a href="#kit" style="height:30px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;color:var(--text2);font-size:13px;font-weight:500" style-hover="background:var(--surface2);text-decoration:none">UI kit</a>
+<a href="#writing" style="height:30px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;color:var(--text2);font-size:13px;font-weight:500" style-hover="background:var(--surface2);text-decoration:none">Writing</a>
+<a href="#status" style="height:30px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;color:var(--text2);font-size:13px;font-weight:500" style-hover="background:var(--surface2);text-decoration:none">Status</a>
+</nav>
+
+<main style="max-width:1120px;margin:0 auto;padding:32px 24px 80px;display:grid;gap:48px">
+
+<section id="overview" style="display:grid;gap:20px">
+<div style="display:grid;gap:8px;max-width:760px">
+<span style="font:700 11px/1.3 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--acc-text)">Kedai E-Commerce Hub · Dis+Web</span>
+<h1 style="margin:0;font:700 32px/1.2 var(--font-sans);letter-spacing:-0.01em;color:var(--text)">Kedai Hub Design System</h1>
+<p style="margin:0;font-size:15px;line-height:1.6;color:var(--text2);text-wrap:pretty">One set of colours, type, spacing and components for the back office and Kedai AI. Every value is taken from what DisWeb Prototype renders today (13 Nov 2026), so new screens and fixes should use these and nothing else.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px">
+<div style="display:grid;gap:6px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)"><b style="font-size:13.5px;color:var(--text)">One action colour</b><span style="font-size:12.5px;line-height:1.5;color:var(--muted)">Orange #FF5F00 for buttons, switches and the agent. Orange text is #C2410C.</span></div>
+<div style="display:grid;gap:6px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)"><b style="font-size:13.5px;color:var(--text)">Navy ink, 13px body</b><span style="font-size:12.5px;line-height:1.5;color:var(--muted)">Text is navy #002D62, never black. Be Vietnam Pro everywhere, mono only for ids.</span></div>
+<div style="display:grid;gap:6px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)"><b style="font-size:13.5px;color:var(--text)">Flat cards</b><span style="font-size:12.5px;line-height:1.5;color:var(--muted)">White, 1px #DDE3EC border, no shadow. Shadows only on things that float.</span></div>
+<div style="display:grid;gap:6px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)"><b style="font-size:13.5px;color:var(--text)">Agent asks first</b><span style="font-size:12.5px;line-height:1.5;color:var(--muted)">Every change is a card with before → after. Nothing applies without Approve.</span></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 16px;border-radius:12px;background:var(--surface2);font-size:12.5px;color:var(--text2)">
+<span>Use it: link <code style="font:500 12px var(--font-mono);color:var(--text)">styles.css</code> and use the CSS variables (<code style="font:500 12px var(--font-mono);color:var(--text)">--bg --surface --line --text --muted --acc --acc-text --ok --bad</code>…)</span>
+<a href="README.md" target="_blank">Full guide</a>
+<a href="design-system/AUDIT.md" target="_blank">Audit &amp; migration plan</a>
+</div>
+</section>
+
+<section id="colors" style="display:grid;gap:14px">
+<div><h2 style="margin:0;font:700 22px/1.25 var(--font-sans);color:var(--text)">Colors</h2><p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">Light theme is the default; dark theme swaps the same variable names.</p></div>
+<div style="display:grid;gap:12px">
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Brand</b><span style="flex:1;font-size:12px;color:var(--muted)">Orange for action, navy for ink</span><a href="design-system/guidelines/colors-brand.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/guidelines/colors-brand.html" title="Brand colours" data-ds-auto="" style="display:block;width:100%;height:150px;border:0"></iframe></div>
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Surfaces &amp; lines</b><span style="flex:1;font-size:12px;color:var(--muted)">Page, cards, wells, dividers</span><a href="design-system/guidelines/colors-neutrals.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/guidelines/colors-neutrals.html" title="Surfaces and lines" data-ds-auto="" style="display:block;width:100%;height:150px;border:0"></iframe></div>
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Text</b><span style="flex:1;font-size:12px;color:var(--muted)">Ink ramp on white</span><a href="design-system/guidelines/colors-text.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/guidelines/colors-text.html" title="Text colours" data-ds-auto="" style="display:block;width:100%;height:150px;border:0"></iframe></div>
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Status</b><span style="flex:1;font-size:12px;color:var(--muted)">Dark text on an 8–14% tint</span><a href="design-system/guidelines/colors-status.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/guidelines/colors-status.html" title="Status colours" data-ds-auto="" style="display:block;width:100%;height:150px;border:0"></iframe></div>
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Sales channels</b><span style="flex:1;font-size:12px;color:var(--muted)">One colour per channel, for dots, bars and charts</span><a href="design-system/guidelines/colors-channels.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/guidelines/colors-channels.html" title="Channel colours" data-ds-auto="" style="display:block;width:100%;height:130px;border:0"></iframe></div>
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Dark theme</b><span style="flex:1;font-size:12px;color:var(--muted)">data-theme="dark": navy surfaces, lighter orange</span><a href="design-system/guidelines/colors-dark.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/guidelines/colors-dark.html" title="Dark theme" data-ds-auto="" style="display:block;width:100%;height:150px;border:0"></iframe></div>
+</div>
+</section>
+
+<section id="type" style="display:grid;gap:14px">
+<div><h2 style="margin:0;font:700 22px/1.25 var(--font-sans);color:var(--text)">Typography</h2><p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">Be Vietnam Pro 400–800 (with Vietnamese glyphs), JetBrains Mono for order ids, SKUs and tracking numbers.</p></div>
+<div style="display:grid;gap:12px">
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Titles &amp; numbers</b><span style="flex:1;font-size:12px;color:var(--muted)">Page 24 · section 18 · card 15 · stat 26, all 700</span><a href="design-system/guidelines/type-display.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/guidelines/type-display.html" title="Titles and numbers" data-ds-auto="" style="display:block;width:100%;height:210px;border:0"></iframe></div>
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Body &amp; labels</b><span style="flex:1;font-size:12px;color:var(--muted)">Body 13 · label 12.5 · caption 12 · overline 11</span><a href="design-system/guidelines/type-body.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/guidelines/type-body.html" title="Body and labels" data-ds-auto="" style="display:block;width:100%;height:190px;border:0"></iframe></div>
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Mono</b><span style="flex:1;font-size:12px;color:var(--muted)">Ids, SKUs, codes</span><a href="design-system/guidelines/type-mono.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/guidelines/type-mono.html" title="Mono" data-ds-auto="" style="display:block;width:100%;height:110px;border:0"></iframe></div>
+</div>
+</section>
+
+<section id="spacing" style="display:grid;gap:14px">
+<div><h2 style="margin:0;font:700 22px/1.25 var(--font-sans);color:var(--text)">Spacing &amp; layout</h2><p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">Blocks 20 apart, card grid 16, KPI grid 12, card padding 18 / 20. Header 52px, sidebar 200px (60 collapsed), content max 1240px.</p></div>
+<div style="display:grid;gap:12px">
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Spacing scale</b><span style="flex:1;font-size:12px;color:var(--muted)">2 → 32px</span><a href="design-system/guidelines/spacing-scale.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/guidelines/spacing-scale.html" title="Spacing scale" data-ds-auto="" style="display:block;width:100%;height:190px;border:0"></iframe></div>
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Control heights</b><span style="flex:1;font-size:12px;color:var(--muted)">28 · 30 · 32 (default) · 40 · 48</span><a href="design-system/guidelines/spacing-controls.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/guidelines/spacing-controls.html" title="Control heights" data-ds-auto="" style="display:block;width:100%;height:120px;border:0"></iframe></div>
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Layout rhythm</b><span style="flex:1;font-size:12px;color:var(--muted)">How the Home page is spaced</span><a href="design-system/guidelines/spacing-layout.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/guidelines/spacing-layout.html" title="Layout rhythm" data-ds-auto="" style="display:block;width:100%;height:190px;border:0"></iframe></div>
+</div>
+</section>
+
+<section id="shape" style="display:grid;gap:14px">
+<div><h2 style="margin:0;font:700 22px/1.25 var(--font-sans);color:var(--text)">Radius &amp; elevation</h2><p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">8 for controls, 10 icon tiles, 14 KPI tiles and popovers, 16 section cards and modals, 99 pills.</p></div>
+<div style="display:grid;gap:12px">
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Corner radius</b><span style="flex:1;font-size:12px;color:var(--muted)">--radius-*</span><a href="design-system/guidelines/radius.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/guidelines/radius.html" title="Corner radius" data-ds-auto="" style="display:block;width:100%;height:130px;border:0"></iframe></div>
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Shadows</b><span style="flex:1;font-size:12px;color:var(--muted)">Only on floating layers</span><a href="design-system/guidelines/elevation.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/guidelines/elevation.html" title="Shadows" data-ds-auto="" style="display:block;width:100%;height:170px;border:0"></iframe></div>
+</div>
+</section>
+
+<section id="brand" style="display:grid;gap:14px">
+<div><h2 style="margin:0;font:700 22px/1.25 var(--font-sans);color:var(--text)">Brand &amp; icons</h2><p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">Icons are Lucide (lucide-static 0.460.0) in currentColor, 12 / 14 / 16 / 18px. No emoji in the UI. Channel marks are images.</p></div>
+<div style="display:grid;gap:12px">
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Logo</b><span style="flex:1;font-size:12px;color:var(--muted)">Light and dark lockups</span><a href="design-system/guidelines/brand-logo.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/guidelines/brand-logo.html" title="Logo" data-ds-auto="" style="display:block;width:100%;height:130px;border:0"></iframe></div>
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Dần Bot</b><span style="flex:1;font-size:12px;color:var(--muted)">One character: flat avatar for UI, 3D render for illustrations; moods are motion</span><a href="design-system/guidelines/brand-mascot.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/guidelines/brand-mascot.html" title="Mascot" data-ds-auto="" style="display:block;width:100%;height:140px;border:0"></iframe></div>
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Channel logos</b><span style="flex:1;font-size:12px;color:var(--muted)">assets/channels</span><a href="design-system/guidelines/brand-channels.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/guidelines/brand-channels.html" title="Channel logos" data-ds-auto="" style="display:block;width:100%;height:110px;border:0"></iframe></div>
+</div>
+</section>
+
+<section id="components" style="display:grid;gap:14px">
+<div><h2 style="margin:0;font:700 22px/1.25 var(--font-sans);color:var(--text)">Components</h2><p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">React primitives in design-system/components. Each has props (.d.ts) and usage notes (.prompt.md). Previews take a second to load.</p></div>
+<div style="display:grid;gap:12px">
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Actions</b><span style="flex:1;font-size:12px;color:var(--muted)">Button, IconButton, SegmentedControl, Tabs</span><a href="design-system/components/actions/actions.card.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/components/actions/actions.card.html" title="Actions" data-ds-auto="" style="display:block;width:100%;height:300px;border:0"></iframe></div>
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Forms</b><span style="flex:1;font-size:12px;color:var(--muted)">TextField, Select, Switch, Checkbox</span><a href="design-system/components/forms/forms.card.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/components/forms/forms.card.html" title="Forms" data-ds-auto="" style="display:block;width:100%;height:280px;border:0"></iframe></div>
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Data display</b><span style="flex:1;font-size:12px;color:var(--muted)">Badge, DeltaChip, ChannelDot, StatCard, Card, ChannelBar</span><a href="design-system/components/display/display.card.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/components/display/display.card.html" title="Data display" data-ds-auto="" style="display:block;width:100%;height:440px;border:0"></iframe></div>
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Overlays &amp; feedback</b><span style="flex:1;font-size:12px;color:var(--muted)">Modal, Toast, Drawer</span><a href="design-system/components/feedback/feedback.card.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/components/feedback/feedback.card.html" title="Overlays and feedback" data-ds-auto="" style="display:block;width:100%;height:400px;border:0"></iframe></div>
+</div>
+</section>
+
+<section id="agent" style="display:grid;gap:14px">
+<div><h2 style="margin:0;font:700 22px/1.25 var(--font-sans);color:var(--text)">Kedai AI</h2><p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">The header button counts urgent work only. The agent raises one item at a time, lists tasks as rows, and every change is an approval card.</p></div>
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)"><div style="display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line2)"><b style="font-size:13px">Agent components</b><span style="flex:1;font-size:12px;color:var(--muted)">AgentButton, AgentNudge, TaskRow, ApprovalCard</span><a href="design-system/components/agent/agent.card.html" target="_blank" style="font-size:12px">Open</a></div><iframe src="design-system/components/agent/agent.card.html" title="Kedai AI components" data-ds-auto="" style="display:block;width:100%;height:600px;border:0"></iframe></div>
+</section>
+
+<section id="kit" style="display:grid;gap:14px">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px"><div><h2 style="margin:0;font:700 22px/1.25 var(--font-sans);color:var(--text)">UI kit · back office</h2><p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">Built only from the components above: Home, Orders (select rows → Create labels) and the Kedai AI drawer.</p></div><a href="design-system/ui_kits/back-office/index.html" target="_blank" style="display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;background:var(--cta);color:#FFFFFF;font-size:13px;font-weight:600;text-decoration:none" style-hover="background:var(--cta-hover);text-decoration:none">Open full screen</a></div>
+<div style="border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)"><iframe src="design-system/ui_kits/back-office/index.html" title="Back office UI kit" loading="lazy" style="display:block;width:100%;height:760px;border:0"></iframe></div>
+</section>
+
+<section id="writing" style="display:grid;gap:14px">
+<div><h2 style="margin:0;font:700 22px/1.25 var(--font-sans);color:var(--text)">Writing</h2><p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">A helpful shop assistant talking to a busy owner.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px">
+<div style="display:grid;gap:8px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)"><b style="font-size:13.5px">Name the work</b><span style="font-size:12.5px;line-height:1.5;color:var(--muted)">Tabs and titles say the job: To confirm, To ship, Needs label, On the way.</span><span style="display:flex;flex-wrap:wrap;gap:6px;font-size:12px"><span style="padding:2px 8px;border-radius:99px;background:var(--ok-tint);color:var(--ok);font-weight:600">To ship</span><span style="padding:2px 8px;border-radius:99px;background:var(--bad-tint);color:var(--bad);font-weight:600;text-decoration:line-through">Fulfillment pending</span></span></div>
+<div style="display:grid;gap:8px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)"><b style="font-size:13.5px">Numbers first, concrete</b><span style="font-size:12.5px;line-height:1.5;color:var(--muted)">RM 1,171.18 from 23 orders, 18% more than this time yesterday. Money is “RM 1,171.18”, with two decimals.</span></div>
+<div style="display:grid;gap:8px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)"><b style="font-size:13.5px">You and I</b><span style="font-size:12.5px;line-height:1.5;color:var(--muted)">The app says “you”. Kedai AI says “I”: “I can do 4 of them for you. I’ll ask before I change anything.”</span></div>
+<div style="display:grid;gap:8px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)"><b style="font-size:13.5px">Sentence case, EN / BM</b><span style="font-size:12.5px;line-height:1.5;color:var(--muted)">Buttons and titles in sentence case. Only overlines are uppercase. Every string exists in English and Bahasa Melayu.</span></div>
+</div>
+</section>
+
+<section id="status" style="display:grid;gap:14px">
+<div><h2 style="margin:0;font:700 22px/1.25 var(--font-sans);color:var(--text)">Status of the screens</h2><p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">Which screens already follow the system. Details in design-system/AUDIT.md.</p></div>
+<div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)">
+<div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) auto;gap:12px;align-items:center;padding:10px 16px;background:var(--surface2);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)"><span>Screen</span><span>What differs</span><span>State</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line2);font-size:13px"><b>DisWeb shell, Home, Orders shell, Stock, Settings</b><span style="color:var(--muted)">Source of the system</span><span style="height:20px;padding:0 8px;border-radius:99px;background:var(--ok-tint);color:var(--ok);font-size:11.5px;font-weight:600;line-height:20px">Matches</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line2);font-size:13px"><b>Products, Warehouses, order detail (PrimeOS Screens)</b><span style="color:var(--muted)">Own greys, #FFF1E8 borders, radius 6, body 14px</span><span style="height:20px;padding:0 8px;border-radius:99px;background:var(--warn-tint);color:var(--warn);font-size:11.5px;font-weight:600;line-height:20px">To migrate</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line2);font-size:13px"><b>Order Flows, Page guide</b><span style="color:var(--muted)">Same greys and borders as PrimeOS</span><span style="height:20px;padding:0 8px;border-radius:99px;background:var(--warn-tint);color:var(--warn);font-size:11.5px;font-weight:600;line-height:20px">To migrate</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line2);font-size:13px"><b>Kedai AI, Daily briefing</b><span style="color:var(--muted)">Own --ech-ag-* variables</span><span style="height:20px;padding:0 8px;border-radius:99px;background:var(--warn-tint);color:var(--warn);font-size:11.5px;font-weight:600;line-height:20px">To migrate</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line2);font-size:13px"><b>Notifications</b><span style="color:var(--muted)">Web Store colours (#1E293B, #3B82F6, #A78BFA)</span><span style="height:20px;padding:0 8px;border-radius:99px;background:var(--bad-tint);color:var(--bad);font-size:11.5px;font-weight:600;line-height:20px">Off-brand</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line2);font-size:13px"><b>Setup, Discounts, Workspaces</b><span style="color:var(--muted)">Hard-coded hexes close to the tokens</span><span style="height:20px;padding:0 8px;border-radius:99px;background:var(--warn-tint);color:var(--warn);font-size:11.5px;font-weight:600;line-height:20px">To migrate</span></div>
+</div>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const fit = (f) => { try { const d = f.contentDocument; if (!d || !d.documentElement) return; const h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0); if (h > 40) f.style.height = h + 'px'; } catch (e) {} };
+    const all = () => document.querySelectorAll('iframe[data-ds-auto]').forEach(fit);
+    const hook = (f) => {
+      if (f._dsHooked) return; f._dsHooked = true;
+      const onLoad = () => {
+        fit(f);
+        const w = f.contentWindow;
+        if (w && w.KD && w.KD.then) w.KD.then(() => setTimeout(() => fit(f), 60), () => {});
+        try { if (w && w.ResizeObserver && f.contentDocument.body) { const ro = new w.ResizeObserver(() => fit(f)); ro.observe(f.contentDocument.body); f._dsRO = ro; } } catch (e) {}
+        [300, 1200, 3000].forEach((ms) => setTimeout(() => fit(f), ms));
+      };
+      f.addEventListener('load', onLoad);
+      try { if (f.contentDocument && f.contentDocument.readyState === 'complete' && f.contentDocument.body && f.contentDocument.body.childNodes.length) onLoad(); } catch (e) {}
+    };
+    this._scan = () => document.querySelectorAll('iframe[data-ds-auto]').forEach(hook);
+    this._scan();
+    this._iv = setInterval(this._scan, 1000);
+    this._onResize = () => { clearTimeout(this._rt); this._rt = setTimeout(all, 120); };
+    window.addEventListener('resize', this._onResize);
+  }
+  componentWillUnmount() {
+    clearInterval(this._iv); clearTimeout(this._rt);
+    window.removeEventListener('resize', this._onResize);
+    document.querySelectorAll('iframe[data-ds-auto]').forEach((f) => { try { f._dsRO && f._dsRO.disconnect(); } catch (e) {} });
+  }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

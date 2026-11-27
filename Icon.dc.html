@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<span ref="{{ box }}" style="{{ st }}"></span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:48,&quot;height&quot;:48},&quot;n&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;sparkles&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;s&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:16,&quot;tsType&quot;:&quot;number&quot;}}">
+function iconsReady() {
+  if (window.__pwIcons) return Promise.resolve(window.__pwIcons);
+  if (!window.__pwIconsP) window.__pwIconsP = new Promise((res) => {
+    const sc = document.createElement('script');
+    sc.src = './icons.js';
+    sc.onload = () => res(window.__pwIcons || {});
+    sc.onerror = () => res({});
+    document.head.appendChild(sc);
+  });
+  return window.__pwIconsP;
+}
+const CACHE = (window.__pwIconCache = window.__pwIconCache || {});
+function remote(n) {
+  if (!CACHE[n]) CACHE[n] = fetch(`./assets/icons/${n}.svg`).then(r => r.ok ? r.text() : '').then(t => { const m = t.match(/<svg[^>]*>([\s\S]*)<\/svg>/); return m ? m[1] : ''; }).catch(() => '');
+  return CACHE[n];
+}
+class Component extends DCLogic {
+  box = React.createRef();
+  paint() {
+    const n = this.props.n || 'circle', s = Number(this.props.s || 16), el = this.box.current;
+    if (!el) return;
+    const key = n + '@' + s;
+    if (el.dataset.k === key) return;
+    el.dataset.k = key;
+    const draw = (inner) => {
+      if (!this.box.current || this.box.current.dataset.k !== key || !inner) return;
+      this.box.current.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block">${inner}</svg>`;
+    };
+    if (window.__pwIcons && window.__pwIcons[n]) return draw(window.__pwIcons[n]);
+    iconsReady().then(map => map[n] ? draw(map[n]) : remote(n).then(draw));
+  }
+  componentDidMount() { this.paint(); }
+  componentDidUpdate() { this.paint(); }
+  renderVals() {
+    const s = Number(this.props.s || 16);
+    return { box: this.box, st: { display: 'block', flex: 'none', width: s, height: s, lineHeight: 0 } };
+  }
+}
+</script>
+</body>
+</html>

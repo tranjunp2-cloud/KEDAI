@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+@keyframes of-slide{from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}
+@keyframes of-fade{from{opacity:0}to{opacity:1}}
+[data-of] a{color:#C2410C;text-decoration:none}
+[data-of] a:hover{color:#9A3412;text-decoration:underline}
+</style>
+</helmet>
+<div data-of="1" style="font-family:'Be Vietnam Pro',Inter,system-ui,sans-serif;color:hsl(0 0% 4%);font-size:14px;line-height:1.5;min-width:0">
+
+<sc-if value="{{ isSh }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="Orders · Shipments" style="display:flex;flex-direction:column;gap:16px">
+<header style="border-bottom:1px solid #FFF1E8">
+<div style="display:flex;flex-wrap:wrap;gap:16px;padding-bottom:16px;align-items:flex-start;justify-content:space-between">
+<div style="display:flex;min-width:0;align-items:flex-start;gap:12px">
+<span style="margin-top:2px;display:grid;width:36px;height:36px;flex-shrink:0;place-items:center;border-radius:6px;border:1px solid #FFF1E8;background:#ffffff;box-shadow:0 1px 2px hsl(223 40% 8% / .06)"><span style="display:block;width:16px;height:16px;background-color:#FF5F00;mask:url(assets/icons/truck.svg) center/contain no-repeat"></span></span>
+<div style="min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px"><h1 style="margin:0;font-size:30px;line-height:1.2;font-weight:600">Shipments</h1><button type="button" data-tour="page-guide" onClick="{{ openGuide }}" style="display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;box-sizing:border-box;height:32px;max-width:32px;padding:0 3px;overflow:hidden;border:1px solid rgba(255,95,0,.28);border-radius:99px;background:rgba(255,95,0,.06);color:#C2410C;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap;transition:max-width .35s cubic-bezier(.22,.8,.24,1),background-color .15s ease,border-color .15s ease" style-hover="max-width:140px;background:rgba(255,95,0,.12);border-color:#FF5F00"><img src="assets/dan-bot-flat-v2.png" alt="" style="width:24px;height:24px;flex-shrink:0;border-radius:50%;display:block"><span style="padding-right:9px">Page guide</span></button></div>
+<p style="margin:4px 0 0;max-width:640px;font-size:14px;font-weight:500;line-height:20px;color:hsl(0 0% 36%);text-wrap:pretty">Every parcel after its label is printed. Hand it to the courier, follow it, and fix failed deliveries.</p>
+</div>
+</div>
+<button type="button" onClick="{{ sh.goSettings }}" style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border:1px solid #FFF1E8;background:hsl(0 0% 98%);color:hsl(0 0% 4%);border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px hsl(223 40% 8% / .06)" style-hover="background:#FFF1E8"><span style="display:block;width:16px;height:16px;background-color:currentColor;mask:url(assets/icons/settings-2.svg) center/contain no-repeat"></span>Courier settings</button>
+</div>
+</header>
+
+<sc-if value="{{ sh.hasToLabel }}" hint-placeholder-val="{{ true }}">
+<div data-tour="sh-banner" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,95,0,.3);background:rgba(255,95,0,.05)">
+<span style="width:36px;height:36px;flex:none;border-radius:8px;display:grid;place-items:center;background:rgba(255,95,0,.12);color:#C2410C"><span style="display:block;width:18px;height:18px;background-color:currentColor;mask:url(assets/icons/printer.svg) center/contain no-repeat"></span></span>
+<div style="flex:1 1 280px;min-width:0"><div style="font-size:14px;font-weight:600">{{ sh.toLabelT }}</div><div style="margin-top:2px;font-size:13px;color:hsl(0 0% 36%)">Create their labels and book a pickup in one step. Couriers are picked for you.</div></div>
+<button type="button" onClick="{{ sh.createLabels }}" style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border:0;background:#FF5F00;color:#ffffff;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px hsl(223 40% 8% / .06)" style-hover="background:#FF7726">Create labels</button>
+</div>
+</sc-if>
+
+<nav data-tour="sh-tabs" aria-label="Shipment status" style="display:flex;border-bottom:1px solid #FFF1E8;overflow-x:auto;scrollbar-width:none">
+<sc-for list="{{ sh.tabs }}" as="t" hint-placeholder-count="5"><button type="button" onClick="{{ t.go }}" aria-pressed="{{ t.on }}" style="position:relative;display:inline-flex;min-height:44px;flex-shrink:0;align-items:center;gap:8px;border:0;background:{{ t.bg }};padding:0 12px;font-size:14px;font-weight:500;color:{{ t.color }};cursor:pointer;white-space:nowrap" style-hover="background:hsl(0 0% 96% / .4)"><span style="display:block;width:16px;height:16px;flex-shrink:0;background-color:currentColor;mask:url({{ t.icon }}) center/contain no-repeat"></span><span>{{ t.label }}</span><span style="flex-shrink:0;border-radius:4px;padding:2px 6px;font-size:12px;font-variant-numeric:tabular-nums;background:{{ t.cbg }};color:{{ t.cc }};font-weight:{{ t.cw }}">{{ t.count }}</span><span style="position:absolute;left:12px;right:12px;bottom:0;height:2px;background:{{ t.bar }}"></span></button></sc-for>
+</nav>
+
+<div style="display:flex;min-width:0;flex-wrap:wrap;align-items:center;gap:8px;border-radius:12px;border:1px solid #FFF1E8;background:#ffffff;padding:12px">
+<div style="position:relative;flex:1 1 260px;min-width:0"><span style="position:absolute;left:12px;top:14px;display:block;width:16px;height:16px;background-color:hsl(0 0% 36%);mask:url(assets/icons/search.svg) center/contain no-repeat"></span><input aria-label="Search shipments" value="{{ sh.q }}" onChange="{{ sh.onQ }}" placeholder="Search tracking no., order or customer…" style="height:44px;width:100%;min-width:0;border-radius:6px;border:1px solid #FFF1E8;background:hsl(0 0% 98%);padding:0 12px 0 36px;font-size:14px;color:inherit;box-shadow:0 1px 2px hsl(223 40% 8% / .06);outline:none" style-focus="border-color:#FF5F00;box-shadow:0 0 0 3px rgba(255,95,0,.14)"></div>
+<select aria-label="Courier" value="{{ sh.courier }}" onChange="{{ sh.onCourier }}" style="height:44px;flex:0 1 220px;min-width:0;border-radius:6px;border:1px solid #FFF1E8;background:hsl(0 0% 98%);padding:0 12px;font-size:14px;color:inherit;box-shadow:0 1px 2px hsl(223 40% 8% / .06);outline:none;cursor:pointer" style-focus="border-color:#FF5F00;box-shadow:0 0 0 3px rgba(255,95,0,.14)"><sc-for list="{{ sh.couriers }}" as="c" hint-placeholder-count="3"><option value="{{ c.v }}">{{ c.l }}</option></sc-for></select>
+</div>
+
+<div style="overflow:hidden;border-radius:12px;border:1px solid #FFF1E8;background:#ffffff">
+<div onScroll="{{ tipOff }}" style="overflow-x:auto">
+<div style="min-width:900px">
+<div style="display:grid;grid-template-columns:44px minmax(180px,1.3fr) minmax(120px,0.9fr) minmax(150px,1fr) minmax(180px,1.3fr) 108px 150px;border-bottom:1px solid #FFF1E8;font-size:12px;font-weight:500;color:hsl(0 0% 36%);white-space:nowrap">
+<div data-tour="sh-select" style="padding:12px;display:flex;align-items:center"><input type="checkbox" aria-label="Select all shipments in this list" checked="{{ sh.allSel }}" onChange="{{ sh.toggleAll }}" style="width:16px;height:16px;margin:0;accent-color:#FF5F00;cursor:pointer"></div>
+<div style="padding:12px">SHIPMENT</div><div style="padding:12px">ORDER</div><div style="padding:12px">DELIVER TO</div><div style="padding:12px">STATUS</div><div style="padding:12px;text-align:right">COD</div><div style="padding:12px">NEXT ACTION</div>
+</div>
+<sc-for list="{{ sh.rows }}" as="r" hint-placeholder-count="5">
+<div onClick="{{ r.open }}" style="display:grid;grid-template-columns:44px minmax(180px,1.3fr) minmax(120px,0.9fr) minmax(150px,1fr) minmax(180px,1.3fr) 108px 150px;align-items:start;border-bottom:1px solid #FFF1E8;cursor:pointer" style-hover="background:hsl(0 0% 96% / .5)">
+<div onClick="{{ r.stop }}" style="padding:18px 12px 12px"><input type="checkbox" aria-label="{{ r.selL }}" checked="{{ r.sel }}" onChange="{{ r.toggle }}" style="width:16px;height:16px;margin:0;accent-color:#FF5F00;cursor:pointer"></div>
+<div style="padding:12px;min-width:0"><p style="margin:0;font:600 13px/28px 'JetBrains Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.track }}</p><p style="margin:0;font-size:12px;color:hsl(0 0% 36%)">{{ r.courier }}</p></div>
+<div style="padding:12px;min-width:0"><p style="margin:0;font-weight:600;line-height:28px;white-space:nowrap">{{ r.oid }}</p><p style="margin:0;display:flex;align-items:center;gap:6px;font-size:12px;color:hsl(0 0% 36%)"><sc-if value="{{ r.hasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ r.logo }}" alt="" style="width:14px;height:14px;object-fit:contain;display:block;border-radius:3px"></sc-if><sc-if value="{{ r.isWeb }}" hint-placeholder-val="{{ true }}"><span style="display:block;width:13px;height:13px;background-color:currentColor;mask:url(assets/icons/globe.svg) center/contain no-repeat"></span></sc-if>{{ r.chL }}</p></div>
+<div style="padding:12px;min-width:0"><p style="margin:0;font-weight:500;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.cust }}</p><p style="margin:0;font-size:12px;color:hsl(0 0% 36%)">{{ r.city }}</p></div>
+<div data-tour="sh-status" style="padding:15px 12px 12px;min-width:0"><span tabIndex="0" onClick="{{ r.stop }}" aria-describedby="of-tip" onMouseEnter="{{ r.tipOn }}" onMouseLeave="{{ tipOff }}" onFocus="{{ r.tipOn }}" onBlur="{{ tipOff }}" style="{{ r.pillSt }}">{{ r.statusL }}</span><p style="margin:6px 0 0;font-size:12px;color:{{ r.lastC }}">{{ r.last }}</p></div>
+<div style="padding:12px;text-align:right"><p style="margin:0;font-weight:600;line-height:28px;font-variant-numeric:tabular-nums;white-space:nowrap">{{ r.cod }}</p><p style="margin:0;font-size:12px;color:hsl(0 0% 36%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.codSub }}</p></div>
+<div style="padding:12px"><button type="button" data-tour="sh-next" onClick="{{ r.act }}" style="height:32px;padding:0 12px;border:1px solid #FFF1E8;background:hsl(0 0% 98%);border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;color:inherit;box-shadow:0 1px 2px hsl(223 40% 8% / .06)" style-hover="border-color:#FF5F00;color:#FF5F00">{{ r.actL }}</button></div>
+</div>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{ sh.empty }}" hint-placeholder-val="{{ false }}"><div style="padding:48px 24px;text-align:center"><p style="margin:0;font-size:15px;font-weight:600">{{ sh.emptyT }}</p><p style="margin:4px 0 0;font-size:13px;color:hsl(0 0% 36%)">{{ sh.emptyD }}</p></div></sc-if>
+</div>
+
+<sc-if value="{{ sh.hasSel }}" hint-placeholder-val="{{ false }}">
+<div aria-label="Bulk shipment actions" style="position:sticky;bottom:68px;z-index:20;display:flex;flex-wrap:wrap;min-width:0;align-items:center;gap:8px;border-radius:12px;border:1px solid #FFF1E8;background:hsl(0 0% 98%);padding:12px;box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1)">
+<span style="margin-right:auto;font-size:14px">{{ sh.selL }}</span>
+<button type="button" onClick="{{ sh.bulkLabels }}" style="height:36px;padding:0 14px;border:1px solid #FFF1E8;background:#ffffff;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;color:inherit">Reprint labels</button>
+<button type="button" onClick="{{ sh.bulkList }}" disabled="{{ sh.handOff }}" style="height:36px;padding:0 14px;border:1px solid #FFF1E8;background:#ffffff;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;color:inherit;opacity:{{ sh.handOp }}">Print handover list ({{ sh.selHandN }})</button>
+<button type="button" onClick="{{ sh.bulkHand }}" disabled="{{ sh.handOff }}" style="height:36px;padding:0 16px;border:0;background:#FF5F00;color:#ffffff;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;opacity:{{ sh.handOp }}">Mark handed over ({{ sh.selHandN }})</button>
+<button type="button" onClick="{{ sh.clearSel }}" aria-label="Clear selection" style="width:36px;height:36px;display:grid;place-items:center;border:0;background:transparent;border-radius:6px;cursor:pointer;color:hsl(0 0% 36%)" style-hover="background:#FFF1E8"><span style="display:block;width:16px;height:16px;background-color:currentColor;mask:url(assets/icons/x.svg) center/contain no-repeat"></span></button>
+</div>
+</sc-if>
+<p style="margin:0;font-size:13px;color:hsl(0 0% 36%)">{{ sh.countL }}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCo }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Orders · Unfinished checkouts" style="display:flex;flex-direction:column;gap:16px">
+<header style="border-bottom:1px solid #FFF1E8">
+<div style="display:flex;flex-wrap:wrap;gap:16px;padding-bottom:16px;align-items:flex-start;justify-content:space-between">
+<div style="display:flex;min-width:0;align-items:flex-start;gap:12px">
+<span style="margin-top:2px;display:grid;width:36px;height:36px;flex-shrink:0;place-items:center;border-radius:6px;border:1px solid #FFF1E8;background:#ffffff;box-shadow:0 1px 2px hsl(223 40% 8% / .06)"><span style="display:block;width:16px;height:16px;background-color:#FF5F00;mask:url(assets/icons/shopping-cart.svg) center/contain no-repeat"></span></span>
+<div style="min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px"><h1 style="margin:0;font-size:30px;line-height:1.2;font-weight:600">Unfinished checkouts</h1><button type="button" data-tour="page-guide" onClick="{{ openGuide }}" style="display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;box-sizing:border-box;height:32px;max-width:32px;padding:0 3px;overflow:hidden;border:1px solid rgba(255,95,0,.28);border-radius:99px;background:rgba(255,95,0,.06);color:#C2410C;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap;transition:max-width .35s cubic-bezier(.22,.8,.24,1),background-color .15s ease,border-color .15s ease" style-hover="max-width:140px;background:rgba(255,95,0,.12);border-color:#FF5F00"><img src="assets/dan-bot-flat-v2.png" alt="" style="width:24px;height:24px;flex-shrink:0;border-radius:50%;display:block"><span style="padding-right:9px">Page guide</span></button></div>
+<p style="margin:4px 0 0;max-width:640px;font-size:14px;font-weight:500;line-height:20px;color:hsl(0 0% 36%);text-wrap:pretty">Shoppers who left your website checkout before paying. Send their saved cart back with a short reminder.</p>
+</div>
+</div>
+<label data-tour="co-auto" style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:hsl(0 0% 36%)"><span style="display:block;width:16px;height:16px;background-color:currentColor;mask:url(assets/icons/bell-ring.svg) center/contain no-repeat"></span>Auto-remind<select aria-label="Auto-remind" value="{{ co.auto }}" onChange="{{ co.onAuto }}" style="height:36px;border-radius:6px;border:1px solid #FFF1E8;background:hsl(0 0% 98%);padding:0 10px;font-size:14px;color:hsl(0 0% 4%);box-shadow:0 1px 2px hsl(223 40% 8% / .06);outline:none;cursor:pointer" style-focus="border-color:#FF5F00;box-shadow:0 0 0 3px rgba(255,95,0,.14)"><option value="off">Off</option><option value="1h">1 hour after they leave</option><option value="4h">4 hours after they leave</option><option value="24h">24 hours after they leave</option></select></label>
+</div>
+</header>
+
+<nav data-tour="co-tabs" aria-label="Checkout status" style="display:flex;border-bottom:1px solid #FFF1E8;overflow-x:auto;scrollbar-width:none">
+<sc-for list="{{ co.tabs }}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{ t.go }}" aria-pressed="{{ t.on }}" style="position:relative;display:inline-flex;min-height:44px;flex-shrink:0;align-items:center;gap:8px;border:0;background:{{ t.bg }};padding:0 12px;font-size:14px;font-weight:500;color:{{ t.color }};cursor:pointer;white-space:nowrap" style-hover="background:hsl(0 0% 96% / .4)"><span style="display:block;width:16px;height:16px;flex-shrink:0;background-color:currentColor;mask:url({{ t.icon }}) center/contain no-repeat"></span><span>{{ t.label }}</span><span style="flex-shrink:0;border-radius:4px;padding:2px 6px;font-size:12px;font-variant-numeric:tabular-nums;background:{{ t.cbg }};color:{{ t.cc }};font-weight:{{ t.cw }}">{{ t.count }}</span><span style="position:absolute;left:12px;right:12px;bottom:0;height:2px;background:{{ t.bar }}"></span></button></sc-for>
+</nav>
+
+<div style="display:flex;min-width:0;flex-wrap:wrap;align-items:center;gap:8px;border-radius:12px;border:1px solid #FFF1E8;background:#ffffff;padding:12px">
+<div style="position:relative;flex:1 1 260px;min-width:0"><span style="position:absolute;left:12px;top:14px;display:block;width:16px;height:16px;background-color:hsl(0 0% 36%);mask:url(assets/icons/search.svg) center/contain no-repeat"></span><input aria-label="Search checkouts" value="{{ co.q }}" onChange="{{ co.onQ }}" placeholder="Search customer, phone or product…" style="height:44px;width:100%;min-width:0;border-radius:6px;border:1px solid #FFF1E8;background:hsl(0 0% 98%);padding:0 12px 0 36px;font-size:14px;color:inherit;box-shadow:0 1px 2px hsl(223 40% 8% / .06);outline:none" style-focus="border-color:#FF5F00;box-shadow:0 0 0 3px rgba(255,95,0,.14)"></div>
+<sc-if value="{{ co.canRemindAll }}" hint-placeholder-val="{{ true }}"><button type="button" data-tour="co-remind-all" onClick="{{ co.remindAll }}" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:0;background:#FF5F00;color:#ffffff;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px hsl(223 40% 8% / .06)" style-hover="background:#FF7726"><span style="display:block;width:16px;height:16px;background-color:currentColor;mask:url(assets/icons/send.svg) center/contain no-repeat"></span>{{ co.remindAllL }}</button></sc-if>
+</div>
+<p style="margin:-4px 0 0;font-size:13px;color:hsl(0 0% 36%)">{{ co.summary }}</p>
+
+<div style="overflow:hidden;border-radius:12px;border:1px solid #FFF1E8;background:#ffffff">
+<div onScroll="{{ tipOff }}" style="overflow-x:auto">
+<div style="min-width:880px">
+<div style="display:grid;grid-template-columns:minmax(170px,1.2fr) minmax(170px,1.3fr) minmax(150px,1fr) 104px minmax(150px,1fr) 160px;border-bottom:1px solid #FFF1E8;font-size:12px;font-weight:500;color:hsl(0 0% 36%);white-space:nowrap">
+<div style="padding:12px 12px 12px 16px">CUSTOMER</div><div style="padding:12px">CART</div><div style="padding:12px">LEFT AT</div><div style="padding:12px;text-align:right">TOTAL</div><div style="padding:12px">STATUS</div><div style="padding:12px">NEXT ACTION</div>
+</div>
+<sc-for list="{{ co.rows }}" as="r" hint-placeholder-count="5">
+<div onClick="{{ r.open }}" style="display:grid;grid-template-columns:minmax(170px,1.2fr) minmax(170px,1.3fr) minmax(150px,1fr) 104px minmax(150px,1fr) 160px;align-items:start;border-bottom:1px solid #FFF1E8;cursor:pointer" style-hover="background:hsl(0 0% 96% / .5)">
+<div style="padding:12px 12px 12px 16px;min-width:0"><p style="margin:0;font-weight:500;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</p><p style="margin:0;font-size:12px;color:hsl(0 0% 36%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.idAgo }}</p></div>
+<div style="padding:12px;min-width:0"><p style="margin:0;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.cart1 }}</p><p style="margin:0;font-size:12px;color:hsl(0 0% 36%)">{{ r.cart2 }}</p></div>
+<div data-tour="co-step" style="padding:12px;min-width:0"><div style="display:flex;align-items:center;gap:8px;line-height:28px"><span aria-hidden="true" style="display:flex;gap:2px;flex:none"><span style="{{ r.s1 }}"></span><span style="{{ r.s2 }}"></span><span style="{{ r.s3 }}"></span></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.stepL }}</span></div><p style="margin:0;font-size:12px;color:{{ r.whyC }}">{{ r.why }}</p></div>
+<div style="padding:12px;text-align:right"><p style="margin:0;font-weight:600;line-height:28px;font-variant-numeric:tabular-nums;white-space:nowrap">{{ r.total }}</p><p style="margin:0;font-size:12px;color:hsl(0 0% 36%)">{{ r.qty }}</p></div>
+<div style="padding:15px 12px 12px;min-width:0"><span tabIndex="0" onClick="{{ r.stop }}" aria-describedby="of-tip" onMouseEnter="{{ r.tipOn }}" onMouseLeave="{{ tipOff }}" onFocus="{{ r.tipOn }}" onBlur="{{ tipOff }}" style="{{ r.pillSt }}">{{ r.pill }}</span><p style="margin:6px 0 0;font-size:12px;color:hsl(0 0% 36%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.pillSub }}</p></div>
+<div style="padding:12px"><button type="button" data-tour="co-next" onClick="{{ r.act }}" style="display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #FFF1E8;background:hsl(0 0% 98%);border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;color:inherit;box-shadow:0 1px 2px hsl(223 40% 8% / .06)" style-hover="border-color:#FF5F00;color:#FF5F00"><span style="display:block;width:14px;height:14px;background-color:currentColor;mask:url({{ r.actIc }}) center/contain no-repeat"></span>{{ r.actL }}</button></div>
+</div>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{ co.empty }}" hint-placeholder-val="{{ false }}"><div style="padding:48px 24px;text-align:center"><p style="margin:0;font-size:15px;font-weight:600">{{ co.emptyT }}</p><p style="margin:4px 0 0;font-size:13px;color:hsl(0 0% 36%)">{{ co.emptyD }}</p></div></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTags }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Orders · Order tags" style="display:flex;flex-direction:column;gap:16px">
+<header style="border-bottom:1px solid #FFF1E8">
+<div style="display:flex;flex-wrap:wrap;gap:16px;padding-bottom:16px;align-items:flex-start;justify-content:space-between">
+<div style="display:flex;min-width:0;align-items:flex-start;gap:12px">
+<span style="margin-top:2px;display:grid;width:36px;height:36px;flex-shrink:0;place-items:center;border-radius:6px;border:1px solid #FFF1E8;background:#ffffff;box-shadow:0 1px 2px hsl(223 40% 8% / .06)"><span style="display:block;width:16px;height:16px;background-color:#FF5F00;mask:url(assets/icons/tag.svg) center/contain no-repeat"></span></span>
+<div style="min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px"><h1 style="margin:0;font-size:30px;line-height:1.2;font-weight:600">Order tags</h1><button type="button" data-tour="page-guide" onClick="{{ openGuide }}" style="display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;box-sizing:border-box;height:32px;max-width:32px;padding:0 3px;overflow:hidden;border:1px solid rgba(255,95,0,.28);border-radius:99px;background:rgba(255,95,0,.06);color:#C2410C;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap;transition:max-width .35s cubic-bezier(.22,.8,.24,1),background-color .15s ease,border-color .15s ease" style-hover="max-width:140px;background:rgba(255,95,0,.12);border-color:#FF5F00"><img src="assets/dan-bot-flat-v2.png" alt="" style="width:24px;height:24px;flex-shrink:0;border-radius:50%;display:block"><span style="padding-right:9px">Page guide</span></button></div>
+<p style="margin:4px 0 0;max-width:640px;font-size:14px;font-weight:500;line-height:20px;color:hsl(0 0% 36%);text-wrap:pretty">Tags tell your team how to handle an order. Auto tags are added for you when a new order matches a rule.</p>
+</div>
+</div>
+<button type="button" data-tour="tg-create" onClick="{{ tg.create }}" style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border:0;background:#FF5F00;color:#ffffff;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px hsl(223 40% 8% / .06)" style-hover="background:#FF7726"><span style="display:block;width:16px;height:16px;background-color:currentColor;mask:url(assets/icons/plus.svg) center/contain no-repeat"></span>Create tag</button>
+</div>
+</header>
+<div style="overflow:hidden;border-radius:12px;border:1px solid #FFF1E8;background:#ffffff">
+<div onScroll="{{ tipOff }}" style="overflow-x:auto">
+<div style="min-width:760px">
+<div style="display:grid;grid-template-columns:minmax(150px,1fr) minmax(230px,1.8fr) minmax(200px,1.6fr) 80px 60px;border-bottom:1px solid #FFF1E8;font-size:12px;font-weight:500;color:hsl(0 0% 36%);white-space:nowrap">
+<div style="padding:12px 12px 12px 16px">TAG</div><div style="padding:12px">HOW IT'S ADDED</div><div style="padding:12px">NOTE FOR YOUR TEAM</div><div style="padding:12px;text-align:right">ORDERS</div><div style="padding:12px"></div>
+</div>
+<sc-for list="{{ tg.rows }}" as="t" hint-placeholder-count="5">
+<div onClick="{{ t.edit }}" style="display:grid;grid-template-columns:minmax(150px,1fr) minmax(230px,1.8fr) minmax(200px,1.6fr) 80px 60px;align-items:center;border-bottom:1px solid #FFF1E8;cursor:pointer" style-hover="background:hsl(0 0% 96% / .5)">
+<div style="padding:14px 12px 14px 16px;min-width:0"><span style="{{ t.chipSt }}"><span style="{{ t.dotSt }}"></span>{{ t.name }}</span></div>
+<div data-tour="tg-how" style="padding:12px;min-width:0;display:flex;align-items:flex-start;gap:8px"><span style="margin-top:2px;display:block;width:16px;height:16px;flex:none;background-color:{{ t.howC }};mask:url({{ t.howIc }}) center/contain no-repeat"></span><span style="min-width:0"><span style="display:block;font-weight:500">{{ t.how }}</span><span style="display:block;font-size:12px;color:hsl(0 0% 36%)">{{ t.rule }}</span></span></div>
+<div data-tour="tg-note" style="padding:12px;min-width:0;font-size:13px;color:hsl(0 0% 36%);text-wrap:pretty">{{ t.note }}</div>
+<div style="padding:12px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums">{{ t.count }}</div>
+<div style="padding:12px 16px 12px 0;display:flex;justify-content:flex-end"><button type="button" onClick="{{ t.edit }}" aria-label="{{ t.editL }}" title="Edit tag" style="width:32px;height:32px;display:grid;place-items:center;border:1px solid #FFF1E8;background:hsl(0 0% 98%);border-radius:6px;cursor:pointer;color:hsl(0 0% 36%)" style-hover="border-color:#FF5F00;color:#FF5F00"><span style="display:block;width:14px;height:14px;background-color:currentColor;mask:url(assets/icons/pencil.svg) center/contain no-repeat"></span></button></div>
+</div>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{ tg.empty }}" hint-placeholder-val="{{ false }}"><div style="padding:48px 24px;text-align:center"><p style="margin:0;font-size:15px;font-weight:600">No tags yet</p><p style="margin:4px 0 0;font-size:13px;color:hsl(0 0% 36%)">Create a tag like Frozen or Gift so your team knows how to pack those orders.</p></div></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isFields }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Orders · Custom fields" style="display:flex;flex-direction:column;gap:16px">
+<header style="border-bottom:1px solid #FFF1E8">
+<div style="display:flex;flex-wrap:wrap;gap:16px;padding-bottom:16px;align-items:flex-start;justify-content:space-between">
+<div style="display:flex;min-width:0;align-items:flex-start;gap:12px">
+<span style="margin-top:2px;display:grid;width:36px;height:36px;flex-shrink:0;place-items:center;border-radius:6px;border:1px solid #FFF1E8;background:#ffffff;box-shadow:0 1px 2px hsl(223 40% 8% / .06)"><span style="display:block;width:16px;height:16px;background-color:#FF5F00;mask:url(assets/icons/text-cursor-input.svg) center/contain no-repeat"></span></span>
+<div style="min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px"><h1 style="margin:0;font-size:30px;line-height:1.2;font-weight:600">Custom fields</h1><button type="button" data-tour="page-guide" onClick="{{ openGuide }}" style="display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;box-sizing:border-box;height:32px;max-width:32px;padding:0 3px;overflow:hidden;border:1px solid rgba(255,95,0,.28);border-radius:99px;background:rgba(255,95,0,.06);color:#C2410C;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap;transition:max-width .35s cubic-bezier(.22,.8,.24,1),background-color .15s ease,border-color .15s ease" style-hover="max-width:140px;background:rgba(255,95,0,.12);border-color:#FF5F00"><img src="assets/dan-bot-flat-v2.png" alt="" style="width:24px;height:24px;flex-shrink:0;border-radius:50%;display:block"><span style="padding-right:9px">Page guide</span></button></div>
+<p style="margin:4px 0 0;max-width:640px;font-size:14px;font-weight:500;line-height:20px;color:hsl(0 0% 36%);text-wrap:pretty">Collect extra details on orders, like a gift message or a delivery time. Choose who fills them in and where they print.</p>
+</div>
+</div>
+<button type="button" data-tour="fl-add" onClick="{{ fl.create }}" style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border:0;background:#FF5F00;color:#ffffff;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px hsl(223 40% 8% / .06)" style-hover="background:#FF7726"><span style="display:block;width:16px;height:16px;background-color:currentColor;mask:url(assets/icons/plus.svg) center/contain no-repeat"></span>Add field</button>
+</div>
+</header>
+<div style="overflow:hidden;border-radius:12px;border:1px solid #FFF1E8;background:#ffffff">
+<div onScroll="{{ tipOff }}" style="overflow-x:auto">
+<div style="min-width:800px">
+<div style="display:grid;grid-template-columns:80px minmax(220px,2fr) minmax(150px,1fr) minmax(190px,1.4fr) 64px 60px;border-bottom:1px solid #FFF1E8;font-size:12px;font-weight:500;color:hsl(0 0% 36%);white-space:nowrap">
+<div style="padding:12px 12px 12px 16px">ORDER</div><div style="padding:12px">FIELD</div><div style="padding:12px">FILLED IN BY</div><div style="padding:12px">SHOWS ON</div><div style="padding:12px">ON</div><div style="padding:12px"></div>
+</div>
+<sc-for list="{{ fl.rows }}" as="f" hint-placeholder-count="4">
+<div onClick="{{ f.edit }}" style="display:grid;grid-template-columns:80px minmax(220px,2fr) minmax(150px,1fr) minmax(190px,1.4fr) 64px 60px;align-items:center;border-bottom:1px solid #FFF1E8;cursor:pointer" style-hover="background:hsl(0 0% 96% / .5)">
+<div data-tour="fl-order" onClick="{{ f.stop }}" style="padding:12px 0 12px 12px;display:flex;gap:4px"><button type="button" onClick="{{ f.up }}" disabled="{{ f.isFirst }}" aria-label="{{ f.upL }}" style="width:28px;height:28px;display:grid;place-items:center;border:1px solid #FFF1E8;background:hsl(0 0% 98%);border-radius:6px;cursor:pointer;color:hsl(0 0% 36%);opacity:{{ f.upOp }}" style-hover="border-color:#FF5F00;color:#FF5F00"><span style="display:block;width:14px;height:14px;background-color:currentColor;mask:url(assets/icons/arrow-up.svg) center/contain no-repeat"></span></button><button type="button" onClick="{{ f.down }}" disabled="{{ f.isLast }}" aria-label="{{ f.downL }}" style="width:28px;height:28px;display:grid;place-items:center;border:1px solid #FFF1E8;background:hsl(0 0% 98%);border-radius:6px;cursor:pointer;color:hsl(0 0% 36%);opacity:{{ f.downOp }}" style-hover="border-color:#FF5F00;color:#FF5F00"><span style="display:block;width:14px;height:14px;background-color:currentColor;mask:url(assets/icons/arrow-down.svg) center/contain no-repeat"></span></button></div>
+<div style="padding:12px;min-width:0;display:flex;align-items:center;gap:12px;opacity:{{ f.op }}"><span style="width:32px;height:32px;flex:none;border-radius:8px;display:grid;place-items:center;background:rgba(255,95,0,.08);color:#C2410C"><span style="display:block;width:16px;height:16px;background-color:currentColor;mask:url({{ f.typeIc }}) center/contain no-repeat"></span></span><span style="min-width:0"><span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:500">{{ f.label }}<sc-if value="{{ f.req }}" hint-placeholder-val="{{ false }}"><span style="padding:0 6px;border-radius:4px;background:rgba(255,95,0,.1);color:#C2410C;font-size:11px;font-weight:600;line-height:18px">Required</span></sc-if></span><span style="display:block;font-size:12px;color:hsl(0 0% 36%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ f.meta }}</span></span></div>
+<div data-tour="fl-by" style="padding:12px;font-size:13px;opacity:{{ f.op }}">{{ f.by }}</div>
+<div data-tour="fl-shows" style="padding:12px;display:flex;flex-wrap:wrap;gap:4px;opacity:{{ f.op }}"><sc-for list="{{ f.shows }}" as="x" hint-placeholder-count="2"><span style="padding:2px 8px;border-radius:6px;border:1px solid #FFF1E8;background:hsl(0 0% 98%);font-size:12px;font-weight:500;white-space:nowrap">{{ x.l }}</span></sc-for></div>
+<div data-tour="fl-switch" onClick="{{ f.stop }}" style="padding:12px"><button type="button" role="switch" aria-checked="{{ f.on }}" aria-label="{{ f.onL }}" onClick="{{ f.toggle }}" style="{{ f.trackSt }}"><span style="{{ f.knobSt }}"></span></button></div>
+<div style="padding:12px 16px 12px 0;display:flex;justify-content:flex-end"><button type="button" onClick="{{ f.edit }}" aria-label="{{ f.editL }}" title="Edit field" style="width:32px;height:32px;display:grid;place-items:center;border:1px solid #FFF1E8;background:hsl(0 0% 98%);border-radius:6px;cursor:pointer;color:hsl(0 0% 36%)" style-hover="border-color:#FF5F00;color:#FF5F00"><span style="display:block;width:14px;height:14px;background-color:currentColor;mask:url(assets/icons/pencil.svg) center/contain no-repeat"></span></button></div>
+</div>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{ fl.empty }}" hint-placeholder-val="{{ false }}"><div style="padding:48px 24px;text-align:center"><p style="margin:0;font-size:15px;font-weight:600">No custom fields yet</p><p style="margin:4px 0 0;font-size:13px;color:hsl(0 0% 36%)">Add a field like Gift message and customers see it at checkout.</p></div></sc-if>
+</div>
+<p style="margin:0;font-size:13px;color:hsl(0 0% 36%);text-wrap:pretty">Customers see active fields at checkout on your website. Shopee, Lazada and TikTok Shop orders don't ask them, so your team can fill those in on the order.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ dwOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:92;display:flex;justify-content:flex-end">
+<div onClick="{{ dwClose }}" style="position:absolute;inset:0;background:rgba(2,6,23,.45);animation:of-fade .15s ease-out"></div>
+<aside role="dialog" aria-modal="true" aria-labelledby="of-dw-title" style="position:relative;width:min(520px,100vw);height:100%;display:flex;flex-direction:column;background:#ffffff;box-shadow:-24px 0 48px -24px rgba(16,24,40,.35);animation:of-slide .2s ease-out;font-family:'Be Vietnam Pro',Inter,system-ui,sans-serif;color:hsl(0 0% 4%);font-size:14px;line-height:1.5">
+<div style="display:flex;align-items:flex-start;gap:12px;padding:18px 16px 16px 24px;border-bottom:1px solid #FFF1E8">
+<div style="flex:1;min-width:0"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px"><h2 id="of-dw-title" style="margin:0;font-size:18px;font-weight:600;line-height:1.3;overflow-wrap:anywhere">{{ dv.title }}</h2><sc-if value="{{ dv.hasPill }}" hint-placeholder-val="{{ false }}"><span style="{{ dv.pillSt }}">{{ dv.pill }}</span></sc-if></div><p style="margin:4px 0 0;font-size:13px;color:hsl(0 0% 36%)">{{ dv.sub }}</p></div>
+<button type="button" onClick="{{ dwClose }}" aria-label="Close" style="width:36px;height:36px;flex:none;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;cursor:pointer;color:hsl(0 0% 36%)" style-hover="background:hsl(0 0% 96%);color:hsl(0 0% 4%)"><span style="display:block;width:18px;height:18px;background-color:currentColor;mask:url(assets/icons/x.svg) center/contain no-repeat"></span></button>
+</div>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:20px 24px 24px;display:flex;flex-direction:column;gap:22px">
+
+<sc-if value="{{ dv.isSh }}" hint-placeholder-val="{{ false }}">
+<div style="{{ sd.boxSt }}"><span style="{{ sd.icTile }}"><span style="display:block;width:18px;height:18px;background-color:currentColor;mask:url({{ sd.ic }}) center/contain no-repeat"></span></span><div style="min-width:0"><div style="font-size:15px;font-weight:600">{{ sd.headline }}</div><div style="margin-top:2px;font-size:13px;color:hsl(0 0% 36%)">{{ sd.headSub }}</div></div></div>
+<sc-if value="{{ sd.isMarket }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:10px;padding:12px 14px;border-radius:10px;background:hsl(0 0% 97%);font-size:13px;color:hsl(0 0% 28%)"><span style="margin-top:2px;display:block;width:16px;height:16px;flex:none;background-color:currentColor;mask:url(assets/icons/info.svg) center/contain no-repeat"></span><span style="text-wrap:pretty">{{ sd.marketNote }}</span></div></sc-if>
+<section aria-label="Tracking"><h3 style="margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:hsl(0 0% 36%)">Tracking</h3>
+<ol style="margin:0;padding:0;list-style:none;display:grid">
+<sc-for list="{{ sd.events }}" as="e" hint-placeholder-count="4"><li style="display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px"><span aria-hidden="true" style="position:relative;display:flex;justify-content:center"><span style="{{ e.dotSt }}"></span><span style="{{ e.lineSt }}"></span></span><span style="padding-bottom:16px"><span style="display:block;font-size:13.5px;font-weight:{{ e.w }}">{{ e.t }}</span><span style="display:block;font-size:12px;color:hsl(0 0% 36%)">{{ e.at }}</span></span></li></sc-for>
+</ol>
+</section>
+<section aria-label="Deliver to"><h3 style="margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:hsl(0 0% 36%)">Deliver to</h3>
+<div style="display:grid;gap:2px;font-size:14px"><span style="font-weight:600">{{ sd.cust }}</span><span style="color:hsl(0 0% 36%)">{{ sd.phone }}</span><span style="color:hsl(0 0% 36%)">{{ sd.addr }}</span></div>
+</section>
+<section aria-label="Parcel"><h3 style="margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:hsl(0 0% 36%)">Parcel</h3>
+<div style="border:1px solid #FFF1E8;border-radius:10px;overflow:hidden">
+<button type="button" onClick="{{ sd.viewOrder }}" style="width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;border-bottom:1px solid #FFF1E8;background:hsl(0 0% 98%);cursor:pointer;text-align:left;color:inherit;font-size:13.5px;font-family:inherit" style-hover="background:#FFF7F2"><span style="font-weight:600">{{ sd.oid }}</span><span style="color:hsl(0 0% 36%)">{{ sd.chL }}</span><span style="margin-left:auto;display:inline-flex;align-items:center;gap:4px;color:#C2410C;font-weight:500">View order<span style="display:block;width:14px;height:14px;background-color:currentColor;mask:url(assets/icons/arrow-up-right.svg) center/contain no-repeat"></span></span></button>
+<sc-for list="{{ sd.lines }}" as="l" hint-placeholder-count="2"><div style="display:flex;gap:12px;padding:10px 12px;border-bottom:1px solid #FFF1E8;font-size:13.5px"><span style="color:hsl(0 0% 36%);font-variant-numeric:tabular-nums">{{ l.q }}×</span><span style="flex:1;min-width:0">{{ l.n }}</span><span style="font-variant-numeric:tabular-nums">{{ l.t }}</span></div></sc-for>
+<div style="display:flex;justify-content:space-between;padding:10px 12px;font-size:13px;color:hsl(0 0% 36%)"><span>Weight</span><span>{{ sd.weight }}</span></div>
+<sc-if value="{{ sd.isCod }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;padding:10px 12px;border-top:1px solid #FFF1E8;font-size:13.5px;font-weight:600"><span>Cash to collect (COD)</span><span>{{ sd.cod }}</span></div></sc-if>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ dv.isCo }}" hint-placeholder-val="{{ false }}">
+<ol aria-label="How far they got" style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{ cd.steps }}" as="p" hint-placeholder-count="3"><li style="display:grid;gap:8px"><span style="{{ p.barSt }}"></span><span style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:{{ p.c }}"><span style="display:block;width:14px;height:14px;flex:none;background-color:currentColor;mask:url({{ p.ic }}) center/contain no-repeat"></span>{{ p.l }}</span></li></sc-for>
+</ol>
+<sc-if value="{{ cd.isRecovered }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;border:1px solid rgba(16,185,129,.3);background:rgba(16,185,129,.08)"><span style="width:40px;height:40px;flex:none;border-radius:10px;display:grid;place-items:center;background:#ffffff;color:#047857"><span style="display:block;width:18px;height:18px;background-color:currentColor;mask:url(assets/icons/circle-check.svg) center/contain no-repeat"></span></span><div style="min-width:0"><div style="font-size:15px;font-weight:600">{{ cd.recT }}</div><div style="margin-top:2px;font-size:13px;color:hsl(0 0% 36%)">{{ cd.recD }}</div></div></div></sc-if>
+<section aria-label="Customer"><h3 style="margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:hsl(0 0% 36%)">Customer</h3>
+<div style="display:grid;gap:2px;font-size:14px"><span style="font-weight:600">{{ cd.name }}</span><sc-for list="{{ cd.contact }}" as="k" hint-placeholder-count="2"><span style="color:hsl(0 0% 36%)">{{ k.v }}</span></sc-for></div>
+</section>
+<section aria-label="Cart"><h3 style="margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:hsl(0 0% 36%)">Cart</h3>
+<div style="border:1px solid #FFF1E8;border-radius:10px;overflow:hidden">
+<sc-for list="{{ cd.lines }}" as="l" hint-placeholder-count="2"><div style="display:flex;gap:12px;padding:10px 12px;border-bottom:1px solid #FFF1E8;font-size:13.5px"><span style="color:hsl(0 0% 36%);font-variant-numeric:tabular-nums">{{ l.q }}×</span><span style="flex:1;min-width:0">{{ l.n }}</span><span style="font-variant-numeric:tabular-nums">{{ l.t }}</span></div></sc-for>
+<div style="display:flex;justify-content:space-between;padding:10px 12px 0;font-size:13px;color:hsl(0 0% 36%)"><span>Shipping</span><span>{{ cd.ship }}</span></div>
+<div style="display:flex;justify-content:space-between;padding:8px 12px 10px;font-size:14px;font-weight:600"><span>Total</span><span>{{ cd.total }}</span></div>
+</div>
+</section>
+<sc-if value="{{ cd.canRemind }}" hint-placeholder-val="{{ true }}">
+<section aria-label="Reminder"><h3 style="margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:hsl(0 0% 36%)">Reminder</h3>
+<div role="radiogroup" aria-label="Send with" style="display:inline-flex;gap:4px;padding:4px;border-radius:8px;border:1px solid #FFF1E8;background:#ffffff"><sc-for list="{{ cd.chans }}" as="c" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{ c.on }}" disabled="{{ c.off }}" onClick="{{ c.go }}" title="{{ c.tip }}" style="{{ c.st }}"><span style="display:block;width:14px;height:14px;background-color:currentColor;mask:url({{ c.ic }}) center/contain no-repeat"></span>{{ c.l }}</button></sc-for></div>
+<textarea value="{{ cd.msg }}" onChange="{{ cd.onMsg }}" rows="5" aria-label="Reminder message" style="margin-top:10px;display:block;width:100%;resize:vertical;padding:10px 12px;border-radius:8px;border:1px solid #FFF1E8;background:hsl(0 0% 98%);font-size:13.5px;line-height:1.55;font-family:inherit;color:inherit;outline:none" style-focus="border-color:#FF5F00;box-shadow:0 0 0 3px rgba(255,95,0,.14)"></textarea>
+<label style="margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;cursor:pointer"><input type="checkbox" checked="{{ cd.disc }}" onChange="{{ cd.onDisc }}" style="width:16px;height:16px;margin:0;accent-color:#FF5F00;cursor:pointer">Add 5% off with code<span style="font:600 12.5px/1 'JetBrains Mono',monospace;padding:4px 6px;border-radius:4px;background:hsl(0 0% 96%)">COMEBACK5</span></label>
+<p style="margin:8px 0 0;font-size:12.5px;color:hsl(0 0% 36%)">The link opens their saved cart. Stock isn't held until they pay.</p>
+</section>
+</sc-if>
+<section aria-label="Activity"><h3 style="margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:hsl(0 0% 36%)">Activity</h3>
+<sc-for list="{{ cd.log }}" as="g" hint-placeholder-count="2"><div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #FFF1E8;font-size:13px"><span style="display:block;width:15px;height:15px;flex:none;background-color:hsl(0 0% 36%);mask:url({{ g.ic }}) center/contain no-repeat"></span><span style="flex:1;min-width:0">{{ g.t }}</span><span style="flex:none;color:hsl(0 0% 36%)">{{ g.at }}</span></div></sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{ dv.isTag }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;gap:6px"><label for="of-tg-name" style="font-size:13.5px;font-weight:500">Tag name</label><input id="of-tg-name" value="{{ te.name }}" onChange="{{ te.onName }}" maxLength="24" placeholder="e.g. Frozen" aria-invalid="{{ te.nameBad }}" style="{{ te.nameSt }}" style-focus="border-color:#FF5F00;box-shadow:0 0 0 3px rgba(255,95,0,.14)"><sc-if value="{{ te.nameBad }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:12.5px;color:#be123c">{{ te.nameErr }}</p></sc-if></div>
+<div style="display:grid;gap:8px"><span style="font-size:13.5px;font-weight:500">Colour</span><div role="radiogroup" aria-label="Tag colour" style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ te.colors }}" as="c" hint-placeholder-count="8"><button type="button" role="radio" aria-checked="{{ c.on }}" aria-label="{{ c.l }}" title="{{ c.l }}" onClick="{{ c.go }}" style="{{ c.st }}"><span style="{{ c.inner }}"></span></button></sc-for></div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:4px"><span style="font-size:12.5px;color:hsl(0 0% 36%)">Preview</span><span style="{{ te.chipSt }}"><span style="{{ te.dotSt }}"></span>{{ te.preview }}</span></div></div>
+<div style="display:grid;gap:6px"><label for="of-tg-note" style="font-size:13.5px;font-weight:500">Note for your team <span style="font-weight:400;color:hsl(0 0% 36%)">(optional)</span></label><input id="of-tg-note" value="{{ te.note }}" onChange="{{ te.onNote }}" maxLength="80" placeholder="e.g. Pack with 2 ice packs" style="height:40px;width:100%;border-radius:6px;border:1px solid #FFF1E8;background:hsl(0 0% 98%);padding:0 12px;font-size:14px;font-family:inherit;color:inherit;outline:none;box-shadow:0 1px 2px hsl(223 40% 8% / .06)" style-focus="border-color:#FF5F00;box-shadow:0 0 0 3px rgba(255,95,0,.14)"><p style="margin:0;font-size:12.5px;color:hsl(0 0% 36%)">Shows next to the tag on the order and the packing slip.</p></div>
+<div style="display:grid;gap:8px"><span style="font-size:13.5px;font-weight:500">How is it added?</span><div role="radiogroup" aria-label="How is it added?" style="display:grid;gap:8px"><sc-for list="{{ te.modes }}" as="m" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{ m.on }}" onClick="{{ m.go }}" style="{{ m.st }}"><span style="{{ m.dot }}"></span><span style="min-width:0"><span style="display:block;font-size:14px;font-weight:600">{{ m.l }}</span><span style="display:block;margin-top:2px;font-size:12.5px;color:hsl(0 0% 36%)">{{ m.d }}</span></span></button></sc-for></div></div>
+<sc-if value="{{ te.isAuto }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;gap:8px;padding:14px;border-radius:10px;border:1px solid #FFF1E8;background:hsl(0 0% 98%)">
+<label for="of-tg-rule" style="font-size:13.5px;font-weight:500">Add it when</label>
+<select id="of-tg-rule" value="{{ te.ruleK }}" onChange="{{ te.onRuleK }}" style="height:40px;width:100%;border-radius:6px;border:1px solid #FFF1E8;background:#ffffff;padding:0 10px;font-size:14px;font-family:inherit;color:inherit;outline:none;cursor:pointer"><sc-for list="{{ te.rules }}" as="o" hint-placeholder-count="5"><option value="{{ o.k }}">{{ o.l }}</option></sc-for></select>
+<sc-if value="{{ te.needCat }}" hint-placeholder-val="{{ false }}"><select aria-label="Category" value="{{ te.ruleV }}" onChange="{{ te.onRuleV }}" style="height:40px;width:100%;border-radius:6px;border:1px solid #FFF1E8;background:#ffffff;padding:0 10px;font-size:14px;font-family:inherit;color:inherit;outline:none;cursor:pointer"><sc-for list="{{ te.cats }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></sc-if>
+<sc-if value="{{ te.needCh }}" hint-placeholder-val="{{ false }}"><select aria-label="Sales channel" value="{{ te.ruleV }}" onChange="{{ te.onRuleV }}" style="height:40px;width:100%;border-radius:6px;border:1px solid #FFF1E8;background:#ffffff;padding:0 10px;font-size:14px;font-family:inherit;color:inherit;outline:none;cursor:pointer"><sc-for list="{{ te.chans }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></sc-if>
+<sc-if value="{{ te.needNum }}" hint-placeholder-val="{{ false }}"><div style="position:relative"><span style="position:absolute;left:12px;top:0;bottom:0;display:flex;align-items:center;font-size:14px;color:hsl(0 0% 36%)">RM</span><input aria-label="Order total in RM" inputMode="decimal" value="{{ te.ruleV }}" onChange="{{ te.onRuleV }}" style="height:40px;width:100%;border-radius:6px;border:1px solid #FFF1E8;background:#ffffff;padding:0 12px 0 42px;font-size:14px;font-family:inherit;color:inherit;outline:none" style-focus="border-color:#FF5F00;box-shadow:0 0 0 3px rgba(255,95,0,.14)"></div></sc-if>
+</div>
+</sc-if>
+<div style="display:grid;gap:8px"><span style="font-size:13.5px;font-weight:500">{{ te.matchT }}</span><sc-if value="{{ te.hasMatches }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ te.matches }}" as="o" hint-placeholder-count="3"><span style="padding:3px 8px;border-radius:6px;border:1px solid #FFF1E8;background:hsl(0 0% 98%);font-size:12.5px;font-weight:500">{{ o.id }}</span></sc-for></div></sc-if></div>
+</sc-if>
+
+<sc-if value="{{ dv.isField }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;gap:6px"><label for="of-fd-name" style="font-size:13.5px;font-weight:500">Field name</label><input id="of-fd-name" value="{{ fe.name }}" onChange="{{ fe.onName }}" maxLength="40" placeholder="e.g. Gift message" aria-invalid="{{ fe.nameBad }}" style="{{ fe.nameSt }}" style-focus="border-color:#FF5F00;box-shadow:0 0 0 3px rgba(255,95,0,.14)"><sc-if value="{{ fe.nameBad }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:12.5px;color:#be123c">{{ fe.nameErr }}</p></sc-if></div>
+<div style="display:grid;gap:8px"><span style="font-size:13.5px;font-weight:500">Type</span><div role="radiogroup" aria-label="Field type" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><sc-for list="{{ fe.types }}" as="t" hint-placeholder-count="6"><button type="button" role="radio" aria-checked="{{ t.on }}" onClick="{{ t.go }}" style="{{ t.st }}"><span style="display:block;width:16px;height:16px;background-color:currentColor;mask:url({{ t.ic }}) center/contain no-repeat"></span>{{ t.l }}</button></sc-for></div></div>
+<sc-if value="{{ fe.isSelect }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;gap:8px"><span style="font-size:13.5px;font-weight:500">Options</span>
+<sc-for list="{{ fe.optRows }}" as="o" hint-placeholder-count="2"><div style="display:flex;gap:8px"><input value="{{ o.v }}" onChange="{{ o.on }}" placeholder="{{ o.ph }}" aria-label="{{ o.ph }}" style="height:40px;flex:1;min-width:0;border-radius:6px;border:1px solid #FFF1E8;background:hsl(0 0% 98%);padding:0 12px;font-size:14px;font-family:inherit;color:inherit;outline:none" style-focus="border-color:#FF5F00;box-shadow:0 0 0 3px rgba(255,95,0,.14)"><sc-if value="{{ o.canRm }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ o.rm }}" aria-label="{{ o.rmL }}" style="width:40px;height:40px;flex:none;display:grid;place-items:center;border:1px solid #FFF1E8;background:#ffffff;border-radius:6px;cursor:pointer;color:hsl(0 0% 36%)" style-hover="border-color:#e11d48;color:#be123c"><span style="display:block;width:15px;height:15px;background-color:currentColor;mask:url(assets/icons/trash-2.svg) center/contain no-repeat"></span></button></sc-if></div></sc-for>
+<button type="button" onClick="{{ fe.addOpt }}" style="justify-self:start;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:0;background:transparent;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;color:#C2410C" style-hover="background:#FFF1E8"><span style="display:block;width:14px;height:14px;background-color:currentColor;mask:url(assets/icons/plus.svg) center/contain no-repeat"></span>Add option</button>
+<sc-if value="{{ fe.optBad }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:12.5px;color:#be123c">{{ fe.optErr }}</p></sc-if>
+</div>
+</sc-if>
+<div style="display:grid;gap:6px"><label for="of-fd-help" style="font-size:13.5px;font-weight:500">Help text <span style="font-weight:400;color:hsl(0 0% 36%)">(optional)</span></label><input id="of-fd-help" value="{{ fe.help }}" onChange="{{ fe.onHelp }}" maxLength="80" placeholder="Shown under the field" style="height:40px;width:100%;border-radius:6px;border:1px solid #FFF1E8;background:hsl(0 0% 98%);padding:0 12px;font-size:14px;font-family:inherit;color:inherit;outline:none;box-shadow:0 1px 2px hsl(223 40% 8% / .06)" style-focus="border-color:#FF5F00;box-shadow:0 0 0 3px rgba(255,95,0,.14)"></div>
+<div style="display:grid;gap:8px"><span style="font-size:13.5px;font-weight:500">Who fills it in?</span><div role="radiogroup" aria-label="Who fills it in?" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><sc-for list="{{ fe.bys }}" as="m" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{ m.on }}" onClick="{{ m.go }}" style="{{ m.st }}"><span style="{{ m.dot }}"></span><span style="min-width:0"><span style="display:block;font-size:14px;font-weight:600">{{ m.l }}</span><span style="display:block;margin-top:2px;font-size:12.5px;color:hsl(0 0% 36%)">{{ m.d }}</span></span></button></sc-for></div></div>
+<div style="display:flex;align-items:center;gap:12px"><span style="flex:1;min-width:0"><span style="display:block;font-size:13.5px;font-weight:500">Required</span><span style="display:block;font-size:12.5px;color:hsl(0 0% 36%)">{{ fe.reqD }}</span></span><button type="button" role="switch" aria-checked="{{ fe.req }}" aria-label="Required" onClick="{{ fe.toggleReq }}" style="{{ fe.reqTrack }}"><span style="{{ fe.reqKnob }}"></span></button></div>
+<div style="display:grid;gap:8px"><span style="font-size:13.5px;font-weight:500">Shows on</span><div style="display:flex;flex-wrap:wrap;gap:8px 18px"><sc-for list="{{ fe.places }}" as="x" hint-placeholder-count="3"><label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer"><input type="checkbox" checked="{{ x.on }}" disabled="{{ x.locked }}" onChange="{{ x.go }}" style="width:16px;height:16px;margin:0;accent-color:#FF5F00;cursor:pointer">{{ x.l }}</label></sc-for></div></div>
+<div style="display:grid;gap:10px;padding:16px;border-radius:12px;border:1px dashed #F5C9A9;background:#FFFAF6">
+<span style="font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#C2410C">{{ fe.pvWhere }}</span>
+<sc-if value="{{ fe.pvCheck }}" hint-placeholder-val="{{ false }}"><label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" disabled="{{ true }}" style="width:16px;height:16px;margin:0">{{ fe.pvLabel }}<span style="font-size:12.5px;color:hsl(0 0% 36%)">{{ fe.pvMark }}</span></label></sc-if>
+<sc-if value="{{ fe.pvNotCheck }}" hint-placeholder-val="{{ true }}"><span style="font-size:13.5px;font-weight:500">{{ fe.pvLabel }} <span style="font-weight:400;color:hsl(0 0% 36%)">{{ fe.pvMark }}</span></span></sc-if>
+<sc-if value="{{ fe.pvText }}" hint-placeholder-val="{{ true }}"><span style="height:40px;border-radius:6px;border:1px solid #E4E7EC;background:#ffffff"></span></sc-if>
+<sc-if value="{{ fe.pvNum }}" hint-placeholder-val="{{ false }}"><span style="height:40px;max-width:160px;border-radius:6px;border:1px solid #E4E7EC;background:#ffffff;display:flex;align-items:center;padding:0 12px;font-size:14px;color:hsl(0 0% 60%)">0</span></sc-if>
+<sc-if value="{{ fe.pvLong }}" hint-placeholder-val="{{ false }}"><span style="height:76px;border-radius:6px;border:1px solid #E4E7EC;background:#ffffff"></span></sc-if>
+<sc-if value="{{ fe.pvDate }}" hint-placeholder-val="{{ false }}"><span style="height:40px;max-width:200px;border-radius:6px;border:1px solid #E4E7EC;background:#ffffff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:14px;color:hsl(0 0% 60%)">dd/mm/yyyy<span style="display:block;width:16px;height:16px;background-color:currentColor;mask:url(assets/icons/calendar.svg) center/contain no-repeat"></span></span></sc-if>
+<sc-if value="{{ fe.pvSel }}" hint-placeholder-val="{{ false }}"><div style="display:grid;gap:6px"><span style="height:40px;border-radius:6px;border:1px solid #E4E7EC;background:#ffffff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:14px;color:hsl(0 0% 60%)">Choose one<span style="display:block;width:16px;height:16px;background-color:currentColor;mask:url(assets/icons/chevron-down.svg) center/contain no-repeat"></span></span><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ fe.pvOpts }}" as="o" hint-placeholder-count="2"><span style="padding:2px 8px;border-radius:99px;background:#ffffff;border:1px solid #E4E7EC;font-size:12px;color:hsl(0 0% 30%)">{{ o.o }}</span></sc-for></div></div></sc-if>
+<sc-if value="{{ fe.pvHasHelp }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;color:hsl(0 0% 36%)">{{ fe.help }}</span></sc-if>
+</div>
+<sc-if value="{{ fe.isCustomer }}" hint-placeholder-val="{{ true }}"><p style="margin:-8px 0 0;font-size:12.5px;color:hsl(0 0% 36%);text-wrap:pretty">Shopee, Lazada and TikTok Shop don't ask your customers. Your team can fill it in on those orders.</p></sc-if>
+<sc-if value="{{ fe.isEdit }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:12.5px;color:hsl(0 0% 36%)">{{ fe.usedL }}</p></sc-if>
+</sc-if>
+
+</div>
+<div style="flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 24px;border-top:1px solid #FFF1E8;background:#ffffff">
+<sc-for list="{{ dv.left }}" as="a" hint-placeholder-count="0"><button type="button" onClick="{{ a.go }}" style="{{ a.st }}" style-hover="filter:brightness(.96)">{{ a.l }}</button></sc-for>
+<sc-if value="{{ dv.hasConfirm }}" hint-placeholder-val="{{ false }}"><span style="flex:1 1 220px;font-size:13px;line-height:1.45;color:#be123c;text-wrap:pretty">{{ dv.confirm }}</span></sc-if>
+<span style="flex:1"></span>
+<sc-for list="{{ dv.right }}" as="a" hint-placeholder-count="2"><button type="button" onClick="{{ a.go }}" style="{{ a.st }}" style-hover="filter:brightness(.96)">{{ a.l }}</button></sc-for>
+</div>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{ tipOn }}" hint-placeholder-val="{{ false }}"><div id="of-tip" role="tooltip" style="{{ tipSt }}"><div style="display:flex;align-items:center;gap:8px"><span style="{{ tipDot }}"></span><b style="font-size:13px;font-weight:600">{{ tipD.title }}</b></div><p style="margin:6px 0 0;font-size:12.5px;line-height:1.5;color:hsl(0 0% 30%)">{{ tipD.text }}</p><sc-if value="{{ tipD.hasNext }}" hint-placeholder-val="{{ false }}"><p style="margin:8px 0 0;padding-top:8px;border-top:1px solid #FFF1E8;font-size:12px;color:hsl(0 0% 36%)">Next step: <b style="font-weight:600;color:hsl(0 0% 4%)">{{ tipD.next }}</b></p></sc-if></div></sc-if>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div role="status" style="position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:96;padding:12px 16px;border-radius:12px;background:hsl(0 0% 9%);color:#ffffff;font-size:13.5px;font-weight:500;box-shadow:0 12px 32px rgba(0,0,0,.25)">{{ toast }}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1180,&quot;height&quot;:860},&quot;view&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;incomplete&quot;,&quot;shipments&quot;,&quot;tags&quot;,&quot;fields&quot;],&quot;default&quot;:&quot;shipments&quot;,&quot;tsType&quot;:&quot;'incomplete' | 'shipments' | 'tags' | 'fields'&quot;},&quot;tab&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;all&quot;,&quot;handover&quot;,&quot;transit&quot;,&quot;issues&quot;,&quot;delivered&quot;],&quot;default&quot;:&quot;all&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;orders&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;Order[]&quot;},&quot;products&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;Product[]&quot;},&quot;onPatchOrder&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id: string, patch: object, msg?: string) =&gt; void&quot;},&quot;onOpenOrder&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id: string) =&gt; void&quot;},&quot;onLabels&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(ids: string[]) =&gt; void&quot;},&quot;onGo&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(target: string) =&gt; void&quot;},&quot;onToast&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(msg: string) =&gt; void&quot;},&quot;onCounts&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(c: { remind: number }) =&gt; void&quot;},&quot;onGuide&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(screen: string, ctx: object) =&gt; void&quot;},&quot;noData&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const ICO = (n) => 'assets/icons/' + n + '.svg';
+const KEY = 'dw-order-flows-v1';
+const BD = '#FFF1E8', MF = 'hsl(0 0% 36%)', P = '#FF5F00';
+const rm = (n) => 'RM ' + Number(n || 0).toFixed(2);
+const pl = (n) => (n === 1 ? '' : 's');
+const hash = (s) => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const stop = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
+const low1 = (t) => String(t || '').replace(/^./, (m) => m.toLowerCase());
+const CHN = { web: ['Website', ''], shopee: ['Shopee', 'assets/channels/shopee.svg'], lazada: ['Lazada', 'assets/channels/lazada.png'], tiktok: ['TikTok Shop', 'assets/channels/tiktok.svg'], wa: ['WhatsApp', 'assets/channels/whatsapp.svg'] };
+const TONE = { amber: ['rgba(245,158,11,.1)', '#92400e', 'rgba(245,158,11,.3)'], orange: ['rgba(255,95,0,.1)', '#C2410C', 'rgba(255,95,0,.3)'], blue: ['rgba(59,130,246,.1)', '#1d4ed8', 'rgba(59,130,246,.3)'], sky: ['rgba(14,165,233,.1)', '#0369a1', 'rgba(14,165,233,.3)'], green: ['rgba(16,185,129,.1)', '#047857', 'rgba(16,185,129,.3)'], red: ['rgba(225,29,72,.08)', '#be123c', 'rgba(225,29,72,.28)'], grey: ['hsl(0 0% 96%)', MF, BD] };
+const pill = (t) => ({ display: 'inline-flex', alignItems: 'center', whiteSpace: 'nowrap', borderRadius: 6, border: '1px solid ' + TONE[t][2], background: TONE[t][0], color: TONE[t][1], padding: '3px 8px', fontSize: 12, fontWeight: 600, lineHeight: '18px' });
+const btn = (k) => Object.assign({ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, height: 36, padding: '0 16px', borderRadius: 6, fontSize: 14, fontWeight: 500, fontFamily: 'inherit', cursor: 'pointer', whiteSpace: 'nowrap', boxShadow: '0 1px 2px hsl(223 40% 8% / .06)' },
+  k === 'primary' ? { border: 0, background: P, color: '#ffffff' } : k === 'dangerSolid' ? { border: 0, background: '#e11d48', color: '#ffffff' } : k === 'danger' ? { border: '1px solid rgba(225,29,72,.25)', background: '#ffffff', color: '#be123c', boxShadow: 'none' } : k === 'ghost' ? { border: 0, background: 'transparent', color: MF, boxShadow: 'none', padding: '0 10px' } : { border: '1px solid ' + BD, background: 'hsl(0 0% 98%)', color: 'hsl(0 0% 4%)' });
+const B = (l, go, k) => ({ l, go, st: btn(k) });
+const sw = (on) => ({ track: { width: 36, height: 20, flex: 'none', padding: 2, border: 0, borderRadius: 99, background: on ? P : 'hsl(0 0% 82%)', cursor: 'pointer', display: 'flex', justifyContent: on ? 'flex-end' : 'flex-start', transition: 'background .15s' }, knob: { width: 16, height: 16, borderRadius: 99, background: '#ffffff', boxShadow: '0 1px 2px rgba(0,0,0,.25)' } });
+const inp = (bad) => ({ height: 40, width: '100%', minWidth: 0, borderRadius: 6, border: '1px solid ' + (bad ? '#e11d48' : BD), background: 'hsl(0 0% 98%)', padding: '0 12px', fontSize: 14, fontFamily: 'inherit', color: 'inherit', outline: 'none', boxShadow: bad ? '0 0 0 3px rgba(225,29,72,.12)' : '0 1px 2px hsl(223 40% 8% / .06)' });
+const rcard = (on) => ({ display: 'flex', alignItems: 'flex-start', gap: 12, width: '100%', padding: '12px 14px', borderRadius: 10, border: '1px solid ' + (on ? P : BD), background: on ? 'rgba(255,95,0,.05)' : '#ffffff', boxShadow: on ? '0 0 0 3px rgba(255,95,0,.1)' : 'none', cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', color: 'inherit' });
+const rdot = (on) => ({ width: 16, height: 16, flex: 'none', marginTop: 2, borderRadius: 99, boxSizing: 'border-box', border: on ? '5px solid ' + P : '1.5px solid #D0D5DD', background: '#ffffff' });
+const tile = (on) => ({ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8, padding: '10px 12px', borderRadius: 10, border: '1px solid ' + (on ? P : BD), background: on ? 'rgba(255,95,0,.05)' : '#ffffff', boxShadow: on ? '0 0 0 3px rgba(255,95,0,.1)' : 'none', color: on ? '#C2410C' : 'hsl(0 0% 20%)', fontSize: 13, fontWeight: on ? 600 : 500, fontFamily: 'inherit', cursor: 'pointer', textAlign: 'left' });
+const tabItem = (label, icon, count, on, go, alert) => { const hot = alert && count > 0 && !on; return { label, count, icon: ICO(icon), on, go, color: on ? P : MF, bg: on ? 'rgba(255,95,0,.05)' : 'transparent', bar: on ? P : 'transparent', cbg: on ? P : hot ? 'rgba(225,29,72,.1)' : 'hsl(0 0% 96%)', cc: on ? '#ffffff' : hot ? '#be123c' : MF, cw: on || hot ? 600 : 400 }; };
+
+const P0 = [
+  { id: 'p1', name: 'Sambal Nyet Berapi 250g', price: 18.9, weight: 0.3, cat: 'Sambal & sauces' },
+  { id: 'p2', name: 'Kerepek Pisang Pedas 200g', price: 9.5, weight: 0.25, cat: 'Snacks' },
+  { id: 'p3', name: 'Rendang Daging Frozen 500g', price: 32, weight: 0.6, cat: 'Frozen food' },
+  { id: 'p4', name: 'Kuih Bahulu (20 pcs)', price: 12, weight: 0.35, cat: 'Kuih & cakes' },
+  { id: 'p5', name: 'Serunding Ayam 150g', price: 14.9, weight: 0, cat: 'Snacks' },
+  { id: 'p6', name: 'Dodol Durian 300g', price: 16, weight: 0.32, cat: 'Kuih & cakes' },
+  { id: 'p7', name: 'Sos Cili Homemade 330ml', price: 8.9, weight: 0.45, cat: 'Sambal & sauces' },
+  { id: 'p8', name: 'Raya Gift Box', price: 79, weight: 1.2, cat: 'Gift sets' },
+];
+const O0 = [
+  { id: 'WS-1043', ch: 'web', cust: 'Nur Aisyah', city: 'Petaling Jaya', items: [['p1', 2]], pay: 'Cash on delivery', ps: 'cod', stage: 'confirm', time: '10:42' },
+  { id: 'WS-1044', ch: 'web', cust: 'Lim Wei Jie', city: 'Ipoh', items: [['p8', 1]], pay: 'Bank transfer · proof uploaded', ps: 'qr', stage: 'confirm', time: '10:15' },
+  { id: 'WA-0007', ch: 'wa', cust: 'Siti Hajar', city: 'Bangi', items: [['p2', 4]], pay: 'Payment link sent', ps: 'awaiting', stage: 'confirm', time: '10:05' },
+  { id: 'WS-1041', ch: 'web', cust: 'Ahmad Faiz', city: 'Shah Alam', items: [['p3', 1], ['p7', 2]], pay: 'Paid · FPX', ps: 'paid', stage: 'ship', time: '09:58' },
+  { id: 'SP-88231', ch: 'shopee', cust: 'Tan Mei Ling', city: 'Johor Bahru', items: [['p1', 2]], pay: 'Paid · Shopee', ps: 'paid', stage: 'ship', time: '09:40' },
+  { id: 'SP-88240', ch: 'shopee', cust: 'Rajesh Kumar', city: 'Klang', items: [['p2', 2]], pay: 'Paid · Shopee', ps: 'paid', stage: 'ship', time: '09:12' },
+  { id: 'TT-5521', ch: 'tiktok', cust: 'Hafiz Rahman', city: 'Kuantan', items: [['p6', 1], ['p7', 1]], pay: 'Paid · TikTok Shop', ps: 'paid', stage: 'ship', time: '08:55' },
+  { id: 'WS-1042', ch: 'web', cust: 'Chong Kar Wai', city: 'Kota Kinabalu', items: [['p8', 1]], pay: 'Paid · DuitNow QR', ps: 'paid', stage: 'ship', time: '08:31', east: true },
+  { id: 'SP-88190', ch: 'shopee', cust: 'Aminah Yusof', city: 'Seremban', items: [['p2', 3]], pay: 'Paid · Shopee', ps: 'paid', stage: 'shipping', time: 'Yesterday', courier: 'SPX Express', track: 'SPXMY04192830', note: 'In transit' },
+  { id: 'WS-1038', ch: 'web', cust: 'Grace Lee', city: 'Cyberjaya', items: [['p1', 1], ['p2', 1]], pay: "Paid · Touch 'n Go", ps: 'paid', stage: 'shipping', time: 'Yesterday', courier: 'J&T Express', track: 'JTMY77120394', note: 'Out for delivery' },
+  { id: 'TT-5510', ch: 'tiktok', cust: 'Zul Azmi', city: 'Alor Setar', items: [['p7', 3]], pay: 'Paid · TikTok Shop', ps: 'paid', stage: 'shipping', time: 'Yesterday', courier: 'TikTok Shop logistics', track: 'TTSMY00881201', note: 'In transit' },
+  { id: 'WS-1036', ch: 'web', cust: 'Kavitha Raj', city: 'George Town', items: [['p3', 1]], pay: 'Cash on delivery', ps: 'cod', stage: 'issue', time: '2 days ago', courier: 'J&T Express', track: 'JTMY77110021', note: 'Delivery failed · customer not home' },
+  { id: 'WS-1030', ch: 'web', cust: 'Farid Hassan', city: 'Putrajaya', items: [['p8', 2]], pay: 'Paid · Card', ps: 'paid', stage: 'done', time: '3 days ago', courier: 'J&T Express', track: 'JTMY77090087', note: 'Delivered' },
+  { id: 'SP-88102', ch: 'shopee', cust: 'Nadia Omar', city: 'Melaka', items: [['p1', 1]], pay: 'Paid · Shopee', ps: 'paid', stage: 'done', time: '3 days ago', courier: 'SPX Express', track: 'SPXMY04011720', note: 'Delivered' },
+];
+const CO0 = [
+  { id: 'CO-2048', name: 'Farah Idris', phone: '+60 13-555 0192', email: 'farah.idris@gmail.com', city: 'Shah Alam', items: [['p8', 1], ['p7', 2]], step: 'payfail', why: 'FPX payment timed out', ago: '35 min ago', mins: 35, status: 'open' },
+  { id: 'CO-2047', name: 'Hannah Tan', phone: '', email: 'hannah.tan@outlook.com', city: 'Subang Jaya', items: [['p3', 2]], step: 'shipping', why: '', ago: '1 h ago', mins: 60, status: 'open' },
+  { id: 'CO-2046', name: 'Mohd Syafiq', phone: '+60 12-404 7781', email: '', city: 'Kajang', items: [['p1', 3], ['p2', 2]], step: 'payfail', why: 'Card declined', ago: '2 h ago', mins: 120, status: 'open' },
+  { id: 'CO-2045', name: 'Priya Nair', phone: '+60 16-220 9134', email: 'priya.n@gmail.com', city: 'Klang', items: [['p6', 2]], step: 'payment', why: '', ago: '5 h ago', mins: 300, status: 'open' },
+  { id: 'CO-2043', name: 'Wong Mei Yee', phone: '+60 11-3021 4470', email: '', city: 'Cheras', items: [['p8', 2]], step: 'payment', why: '', ago: 'Yesterday, 20:41', mins: 900, status: 'reminded', remindedAt: 'Yesterday, 21:41', via: 'WhatsApp' },
+  { id: 'CO-2042', name: 'Azlan Shah', phone: '+60 19-881 2270', email: 'azlan.shah@yahoo.com', city: 'Seremban', items: [['p5', 2]], step: 'shipping', why: '', ago: 'Yesterday, 16:05', mins: 1100, status: 'reminded', remindedAt: 'Yesterday, 17:05', via: 'WhatsApp' },
+  { id: 'CO-2039', name: 'Nur Aisyah', phone: '+60 17-662 0841', email: '', city: 'Petaling Jaya', items: [['p1', 2]], step: 'payment', why: '', ago: 'Today, 09:20', mins: 0, status: 'recovered', order: 'WS-1043', remindedAt: 'Today, 10:20', via: 'WhatsApp', paidAt: 'Today, 10:42' },
+  { id: 'CO-2036', name: 'Lim Wei Jie', phone: '+60 12-339 5120', email: 'weijie.lim@gmail.com', city: 'Ipoh', items: [['p8', 1]], step: 'payfail', why: 'FPX payment timed out', ago: 'Today, 08:47', mins: 0, status: 'recovered', order: 'WS-1044', remindedAt: 'Today, 09:47', via: 'Email', paidAt: 'Today, 10:15' },
+  { id: 'CO-2031', name: 'Grace Lee', phone: '+60 18-207 6613', email: 'grace.lee@gmail.com', city: 'Cyberjaya', items: [['p1', 1], ['p2', 1]], step: 'shipping', why: '', ago: '2 days ago', mins: 0, status: 'recovered', order: 'WS-1038', remindedAt: '2 days ago', via: 'WhatsApp', paidAt: '2 days ago' },
+];
+const TAGC = { teal: ['#0f766e', 'rgba(20,184,166,.12)', '#14b8a6', 'Teal'], blue: ['#1d4ed8', 'rgba(59,130,246,.12)', '#3b82f6', 'Blue'], pink: ['#be185d', 'rgba(236,72,153,.12)', '#ec4899', 'Pink'], amber: ['#92400e', 'rgba(245,158,11,.15)', '#f59e0b', 'Amber'], violet: ['#6d28d9', 'rgba(139,92,246,.12)', '#8b5cf6', 'Violet'], green: ['#047857', 'rgba(16,185,129,.12)', '#10b981', 'Green'], orange: ['#C2410C', 'rgba(255,95,0,.1)', '#FF5F00', 'Orange'], slate: ['#475569', 'rgba(100,116,139,.13)', '#64748b', 'Slate'] };
+const TAGS0 = [
+  { id: 't1', name: 'Frozen', color: 'teal', mode: 'auto', rule: { k: 'cat', v: 'Frozen food' }, note: 'Pack in the cooler box with 2 ice packs.', orders: [] },
+  { id: 't2', name: 'Gift', color: 'pink', mode: 'auto', rule: { k: 'cat', v: 'Gift sets' }, note: 'Add a greeting card. No prices on the packing slip.', orders: [] },
+  { id: 't3', name: 'East Malaysia', color: 'blue', mode: 'auto', rule: { k: 'east' }, note: 'Ship with EasyParcel. Allow 3–5 days.', orders: [] },
+  { id: 't4', name: 'Big order', color: 'amber', mode: 'auto', rule: { k: 'total', v: 80 }, note: 'Double-check every item before sealing.', orders: [] },
+  { id: 't5', name: 'VIP', color: 'violet', mode: 'manual', note: 'Add a free sample and a thank-you note.', orders: ['WS-1041'] },
+  { id: 't6', name: 'Pre-order', color: 'slate', mode: 'manual', note: 'Ships when the new batch is ready.', orders: [] },
+];
+const RULES = [['cat', 'The cart has a product from a category'], ['channel', 'The order comes from a sales channel'], ['total', 'The order total is at least'], ['cod', 'The customer pays cash on delivery'], ['east', 'It ships to East Malaysia']];
+const FT = { text: ['Short text', 'type'], long: ['Long text', 'align-left'], number: ['Number', 'hash'], date: ['Date', 'calendar'], select: ['Dropdown', 'list'], check: ['Checkbox', 'square-check'] };
+const FIELDS0 = [
+  { id: 'f1', label: 'Gift message', type: 'long', by: 'customer', help: 'We write it on a card inside the box.', req: false, slip: true, inv: false, on: true, opts: [], used: 3 },
+  { id: 'f2', label: 'Preferred delivery time', type: 'select', by: 'customer', help: 'For own delivery in the Klang Valley.', req: false, slip: true, inv: false, on: true, opts: ['Morning, 9am–12pm', 'Afternoon, 12pm–5pm', 'Evening, 5pm–9pm'], used: 5 },
+  { id: 'f3', label: 'TIN for e-Invoice', type: 'text', by: 'customer', help: 'Only if your company needs an e-Invoice.', req: false, slip: false, inv: true, on: true, opts: [], used: 1 },
+  { id: 'f4', label: 'Packed by', type: 'select', by: 'team', help: '', req: false, slip: false, inv: false, on: false, opts: ['Aina', 'Hafiz'], used: 0 },
+];
+const SHT = { handover: ['Waiting for pickup', 'amber', 'handover', 'package'], transit: ['In transit', 'sky', 'transit', 'truck'], out: ['Out for delivery', 'blue', 'transit', 'map-pin'], redelivery: ['Redelivery booked', 'blue', 'transit', 'calendar-clock'], failed: ['Delivery failed', 'red', 'issues', 'triangle-alert'], returning: ['Returning to you', 'orange', 'issues', 'undo-2'], delivered: ['Delivered', 'green', 'delivered', 'package-check'] };
+const SH_HELP = { handover: ['Label printed. Give the parcel to the courier, then mark it handed over.', 'Mark handed over'], transit: ['Picked up by the courier and on the way.', 'Track it'], out: ['With the rider today.', 'Track it'], redelivery: ['The courier tries again tomorrow.', 'Track it'], failed: ['The courier couldn\u2019t deliver it.', 'Redeliver, or return to sender'], returning: ['The parcel is coming back to you in 3\u20135 days.', ''], delivered: ['The customer received it.', ''] };
+const CO_HELP = { open: ['Left checkout and hasn\u2019t heard from you yet.', 'Send reminder'], auto: ['Auto-remind sends one reminder at that time.', 'Nothing, or send one now'], reminded: ['Got your reminder with the cart link. Waiting for them to pay.', 'Remind again if needed'], recovered: ['Paid. It\u2019s now a normal order.', ''], dismissed: ['You set this aside. Restore it to remind later.', ''] };
+const SH_TABS = [['all', 'All', 'clipboard-list'], ['handover', 'To hand over', 'package'], ['transit', 'In transit', 'truck'], ['issues', 'Delivery issues', 'triangle-alert'], ['delivered', 'Delivered', 'package-check']];
+const CO_TABS = [['all', 'All', 'clipboard-list'], ['remind', 'To remind', 'bell'], ['reminded', 'Reminded', 'send'], ['recovered', 'Recovered', 'circle-check']];
+const STEP_L = { shipping: 'Shipping details', payment: 'Payment', payfail: 'Payment failed' };
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { return {}; } };
+
+class Component extends DCLogic {
+  state = (() => { const d = load(); return { cos: d.cos || CO0, tags: d.tags || TAGS0, fields: d.fields || FIELDS0, auto: d.auto || 'off', coTab: 'all', coQ: '', shTab: 'all', shQ: '', shCourier: 'all', shSel: [], dw: null, toast: '', local: null }; })();
+
+  componentDidMount() {
+    if (this.props.tab) this.setState({ shTab: this.props.tab });
+    this._esc = (e) => { if (e.key === 'Escape' && this.state.dw) this.setState({ dw: null }); };
+    document.addEventListener('keydown', this._esc);
+    this.save(); this.report();
+  }
+  componentDidUpdate(pp) {
+    const s = this.state, p = pp || {}, v = this._prev || {};
+    if (p.tab !== this.props.tab && this.props.tab) this.setState({ shTab: this.props.tab, shSel: [] });
+    if ((p.view !== this.props.view || !!p.noData !== !!this.props.noData) && s.dw) this.setState({ dw: null });
+    if (!!p.noData !== !!this.props.noData && s.shSel.length) this.setState({ shSel: [] });
+    if (v.cos !== s.cos || v.tags !== s.tags || v.fields !== s.fields || v.auto !== s.auto) { this._prev = { cos: s.cos, tags: s.tags, fields: s.fields, auto: s.auto }; this.save(); }
+    this.report();
+  }
+  componentWillUnmount() { document.removeEventListener('keydown', this._esc); clearTimeout(this._t); }
+  remindN() { return this.state.cos.filter((c) => c.status === 'open').length; }
+  save() { try { localStorage.setItem(KEY, JSON.stringify({ cos: this.state.cos, tags: this.state.tags, fields: this.state.fields, auto: this.state.auto, counts: { remind: this.remindN() } })); } catch (e) {} }
+  report() { const n = this.remindN(); if (n !== this._lastN) { this._lastN = n; if (this.props.onCounts) this.props.onCounts({ remind: n }); } }
+  showTip(e, d) {
+    const el = e && e.currentTarget; if (!el || !el.getBoundingClientRect) return;
+    const r = el.getBoundingClientRect(), below = r.bottom + 160 < window.innerHeight;
+    this.setState({ tip: { ...d, x: Math.max(8, Math.min(r.left, window.innerWidth - 280 - 8)), y: below ? r.bottom + 8 : r.top - 8, up: !below } });
+  }
+  guide(c) {
+    const s = this.state, v = this.props.view || 'shipments', id = v === 'incomplete' ? 'incomplete' : v;
+    let ctx = {};
+    if (id === 'shipments') { const list = this.shipList(c), n = (t) => list.filter((x) => x.tab === t).length, toLabel = c.orders.filter((o) => o.stage === 'ship');
+      ctx = { toLabel: toLabel.length, handover: n('handover'), transit: n('transit'), issues: n('issues'), delivered: n('delivered'), go: (k) => (k === 'label' ? this.labels(toLabel.map((o) => o.id)) : this.setState({ shTab: k, shSel: [] })) }; }
+    else if (id === 'incomplete') { const by = (st) => (this.props.noData ? [] : s.cos).filter((x) => x.status === st), open = by('open');
+      ctx = { remind: open.length, reminded: by('reminded').length, recovered: by('recovered').length, waiting: rm(open.reduce((t, x) => t + this.coVal(c, x), 0)), go: (k) => this.setState({ coTab: k }) }; }
+    else if (id === 'tags') ctx = { total: s.tags.length, auto: s.tags.filter((t) => t.mode === 'auto').length };
+    else ctx = { total: s.fields.length, active: s.fields.filter((x) => x.on).length };
+    this.setState({ tip: null });
+    if (this.props.onGuide) this.props.onGuide(id, ctx); else this.toast('Page guide opens Kedai AI in the full app.');
+  }
+  toast(msg) { if (!msg) return; if (this.props.onToast) return this.props.onToast(msg); clearTimeout(this._t); this.setState({ toast: msg }); this._t = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  orders() { return Array.isArray(this.props.orders) ? this.props.orders : (this.state.local || O0); }
+  products() { return Array.isArray(this.props.products) && this.props.products.length ? this.props.products : P0; }
+  patch(id, p, msg) { if (this.props.onPatchOrder) return this.props.onPatchOrder(id, p, msg || ''); this.setState((st) => ({ local: (st.local || O0).map((o) => (o.id === id ? { ...o, ...p } : o)) })); this.toast(msg); }
+  openOrder(id) { this.setState({ dw: null }); if (this.props.onOpenOrder) this.props.onOpenOrder(id); else this.toast('Opens order ' + id); }
+  labels(ids) { if (this.props.onLabels) return this.props.onLabels(ids); ids.forEach((id, i) => this.patch(id, { stage: 'shipping', courier: 'J&T Express', track: 'JTMY' + String(hash(id) % 100000000).padStart(8, '0'), note: 'Label printed · pickup tomorrow 10:00–12:00' }, i === ids.length - 1 ? `${ids.length} labels created · pickup booked for tomorrow` : '')); }
+  cats() { return [...new Set(this.products().map((p) => p.cat).filter(Boolean))]; }
+
+  /* shipments */
+  shStatus(o) {
+    const n = String(o.note || '');
+    if (o.stage === 'done') return 'delivered';
+    if (o.stage === 'issue') return /return/i.test(n) ? 'returning' : 'failed';
+    if (/label printed|pickup tomorrow/i.test(n)) return 'handover';
+    if (/out for delivery/i.test(n)) return 'out';
+    if (/redelivery/i.test(n)) return 'redelivery';
+    return 'transit';
+  }
+  shipList(c) {
+    return c.orders.filter((o) => ['shipping', 'issue', 'done'].includes(o.stage) && !(o.rma && o.rma.source === 'delivery' && ['received', 'closed'].includes(o.rma.status))).map((o) => {
+      const st = this.shStatus(o);
+      return { o, st, tab: SHT[st][2], market: ['shopee', 'lazada', 'tiktok'].includes(o.ch), track: o.track || 'KDMY' + String(hash(o.id) % 100000000).padStart(8, '0'), courier: o.courier || 'J&T Express', cod: o.ps === 'cod' ? c.total(o) : 0 };
+    });
+  }
+  shLast(x) {
+    const o = x.o, n = String(o.note || '');
+    if (x.st === 'failed') return (n.split('·')[1] || 'Delivery attempt failed').trim().replace(/^./, (m) => m.toUpperCase()) + ' · ' + o.time;
+    return { handover: 'Pickup tomorrow, 10:00–12:00', transit: /picked up/i.test(n) ? 'Picked up · on the way to ' + o.city : 'Arrived at ' + o.city + ' hub', out: 'With the rider since 09:12', redelivery: 'Next attempt tomorrow', returning: 'Back with you in 3–5 days', delivered: 'Received by ' + o.cust.split(' ')[0] }[x.st];
+  }
+  shEvents(x) {
+    const o = x.o, c = x.courier, city = o.city, fail = o.stage === 'issue' && o.note && !/return/i.test(o.note) ? o.note : 'Delivery failed · customer not home';
+    const F = [[fail, '2 days ago, 15:10'], ['Out for delivery', '2 days ago, 09:30'], ['Arrived at ' + city + ' hub', '2 days ago, 06:15'], ['Picked up by ' + c, '3 days ago, 16:00'], ['Label created', '3 days ago, 11:20']];
+    const L = {
+      handover: [['Pickup booked for tomorrow, 10:00–12:00', 'Today'], ['Label created', 'Today']],
+      transit: /picked up by courier/i.test(o.note || '') ? [['Picked up by ' + c, 'Just now'], ['Pickup booked', 'Today'], ['Label created', 'Today']] : [['Arrived at ' + city + ' hub', 'Today, 06:40'], ['Picked up by ' + c, 'Yesterday, 16:20'], ['Label created', 'Yesterday, 11:05']],
+      out: [['Out for delivery', 'Today, 09:12'], ['Arrived at ' + city + ' hub', 'Today, 06:40'], ['Picked up by ' + c, 'Yesterday, 16:20'], ['Label created', 'Yesterday, 11:05']],
+      failed: F, redelivery: [['Redelivery booked for tomorrow · customer told on WhatsApp', 'Today']].concat(F), returning: [['Return to sender requested', 'Today']].concat(F),
+      delivered: [['Delivered · received by ' + o.cust.split(' ')[0], '2 days ago, 14:32'], ['Out for delivery', '2 days ago, 08:50'], ['Picked up by ' + c, '3 days ago, 17:10'], ['Label created', '3 days ago, 11:00']],
+    };
+    return L[x.st];
+  }
+  shAction(x) {
+    const o = x.o, open = () => this.setState({ dw: { kind: 'sh', id: o.id } });
+    if (x.st === 'handover') return ['Mark handed over', () => this.patch(o.id, { note: 'Picked up by courier · in transit' }, `${x.track} handed over to ${x.courier}`)];
+    if (x.st === 'failed' && !x.market) return ['Redeliver', () => this.patch(o.id, { stage: 'shipping', note: 'Redelivery booked for tomorrow' }, `Redelivery booked for tomorrow · ${o.cust} gets a WhatsApp update`)];
+    if (['transit', 'out', 'redelivery'].includes(x.st)) return ['Track', open];
+    return ['View', open];
+  }
+  shVals(c) {
+    const s = c.s, list = this.shipList(c), cnt = { all: list.length };
+    list.forEach((x) => { cnt[x.tab] = (cnt[x.tab] || 0) + 1; });
+    const q = s.shQ.trim().toLowerCase();
+    const rows0 = list.filter((x) => (s.shTab === 'all' || x.tab === s.shTab) && (s.shCourier === 'all' || x.courier === s.shCourier) && (!q || `${x.track} ${x.o.id} ${x.o.cust} ${x.o.city}`.toLowerCase().includes(q)));
+    const toLabel = c.orders.filter((o) => o.stage === 'ship');
+    const sel = s.shSel.filter((id) => list.some((x) => x.o.id === id));
+    const selHand = list.filter((x) => sel.includes(x.o.id) && x.st === 'handover');
+    const rows = rows0.map((x) => {
+      const o = x.o, d = SHT[x.st], ch = CHN[o.ch] || CHN.web, act = this.shAction(x);
+      return { id: o.id, track: x.track, courier: x.courier, oid: o.id, chL: ch[0], logo: ch[1], hasLogo: !!ch[1], isWeb: !ch[1], cust: o.cust, city: o.city + (o.east ? ' · East Malaysia' : ''),
+        statusL: d[0], pillSt: { ...pill(d[1]), cursor: 'help' }, tipOn: (e) => this.showTip(e, { title: d[0], text: SH_HELP[x.st][0] + (x.market && (x.st === 'failed' || x.st === 'returning') ? ' ' + ch[0] + ' arranges what happens next.' : ''), next: x.market && x.st === 'failed' ? '' : SH_HELP[x.st][1], dot: TONE[d[1]][1] }), last: this.shLast(x), lastC: x.st === 'failed' ? '#be123c' : MF,
+        cod: x.cod ? rm(x.cod) : '—', codSub: x.cod ? (x.st === 'delivered' ? 'Collected' : 'To collect') : (o.pay || 'Paid'),
+        actL: act[0], act: (e) => { stop(e); act[1](); }, sel: sel.includes(o.id), selL: 'Select shipment ' + x.track,
+        toggle: (e) => { stop(e); this.setState((st) => ({ shSel: st.shSel.includes(o.id) ? st.shSel.filter((i) => i !== o.id) : [...st.shSel, o.id] })); },
+        stop, open: () => this.setState({ dw: { kind: 'sh', id: o.id } }) };
+    });
+    const searching = !!q || s.shCourier !== 'all';
+    const emp = { all: ['No shipments yet', 'Create a label for a paid order and its parcel shows up here.'], handover: ['Nothing waiting for pickup', 'Parcels show up here after you create their labels.'], transit: ['No parcels on the way', 'Parcels stay here from pickup until they are delivered.'], issues: ['No delivery issues', 'Failed deliveries and returns show up here so you can fix them quickly.'], delivered: ['Nothing delivered yet', 'Delivered parcels show up here.'] }[s.shTab] || ['', ''];
+    const none = searching && rows.length === 0;
+    return {
+      tabs: SH_TABS.map(([k, l, ic]) => tabItem(l, ic, cnt[k] || 0, s.shTab === k, () => this.setState({ shTab: k, shSel: [] }), k === 'issues')),
+      rows, empty: rows.length === 0, emptyT: none ? 'No matching shipments' : emp[0], emptyD: none ? 'Try another tracking number, order or name.' : emp[1],
+      q: s.shQ, onQ: (e) => this.setState({ shQ: e.target.value }), courier: s.shCourier, onCourier: (e) => this.setState({ shCourier: e.target.value }),
+      couriers: [{ v: 'all', l: 'All couriers' }].concat([...new Set(list.map((x) => x.courier))].map((v) => ({ v, l: v }))),
+      hasToLabel: toLabel.length > 0, toLabelT: `${toLabel.length} paid order${pl(toLabel.length)} ${toLabel.length === 1 ? 'needs' : 'need'} a shipping label`,
+      createLabels: () => this.labels(toLabel.map((o) => o.id)),
+      allSel: rows.length > 0 && rows.every((r) => r.sel),
+      toggleAll: () => this.setState((st) => ({ shSel: rows.every((r) => st.shSel.includes(r.id)) ? st.shSel.filter((i) => !rows.some((r) => r.id === i)) : [...new Set([...st.shSel, ...rows.map((r) => r.id)])] })),
+      hasSel: sel.length > 0, selL: `${sel.length} shipment${pl(sel.length)} selected`, selHandN: selHand.length, handOff: selHand.length === 0, handOp: selHand.length ? 1 : 0.5,
+      bulkHand: () => { selHand.forEach((x, i) => this.patch(x.o.id, { note: 'Picked up by courier · in transit' }, i === selHand.length - 1 ? `${selHand.length} parcel${pl(selHand.length)} handed over to the courier` : '')); this.setState({ shSel: [] }); },
+      bulkList: () => this.toast(`Handover list for ${selHand.length} parcel${pl(selHand.length)} sent to your printer`),
+      bulkLabels: () => this.toast(`${sel.length} label${pl(sel.length)} sent to your printer`),
+      clearSel: () => this.setState({ shSel: [] }),
+      countL: `${rows.length} shipment${pl(rows.length)}`,
+      goSettings: () => (this.props.onGo ? this.props.onGo('settings:shipping') : this.toast('Opens My website › Shipping')),
+    };
+  }
+  shDrawer(c, id) {
+    const x = this.shipList(c).find((y) => y.o.id === id); if (!x) return null;
+    const o = x.o, d = SHT[x.st], tone = TONE[d[1]], ch = CHN[o.ch] || CHN.web, first = o.cust.split(' ')[0], h = hash(o.id);
+    const events = this.shEvents(x).map(([t, at], i, a) => ({ t, at, w: i === 0 ? 600 : 400,
+      dotSt: { position: 'relative', zIndex: 1, marginTop: 5, width: 10, height: 10, borderRadius: 99, boxSizing: 'border-box', background: i === 0 ? tone[1] : '#ffffff', border: '2px solid ' + (i === 0 ? tone[1] : 'hsl(0 0% 78%)') },
+      lineSt: { position: 'absolute', top: 17, bottom: -3, left: '50%', width: 2, marginLeft: -1, background: i === a.length - 1 ? 'transparent' : 'hsl(0 0% 90%)' } }));
+    const headSub = { handover: x.courier + ' picks it up tomorrow, 10:00–12:00', transit: x.courier + ' · expected tomorrow', out: x.courier + ' · expected today by 6pm', redelivery: x.courier + ' tries again tomorrow', failed: x.market ? ch[0] + ' arranges the next attempt' : 'Book a new attempt or send it back', returning: x.courier + ' brings it back in 3–5 days', delivered: 'Received by ' + first }[x.st];
+    const wt = o.items.reduce((t, [pid, q]) => t + (Number(c.prod(pid).weight) || 0.3) * q, 0);
+    const msg = () => this.toast(x.market ? `Opens the ${ch[0]} chat with ${o.cust}` : `WhatsApp opens with ${o.cust}`);
+    const msgL = x.market ? 'Chat on ' + ch[0] : 'Message ' + first;
+    let left = [], right = [];
+    if (x.st === 'handover') {
+      left = [B('Cancel label', () => { this.patch(o.id, { stage: 'ship', note: '', courier: undefined, track: undefined }, 'Label cancelled · the order is back in To ship'); this.setState({ dw: null }); }, 'danger')];
+      right = [B('Print label', () => this.toast('Label sent to your printer'), 'secondary'), B('Mark handed over', () => this.patch(o.id, { note: 'Picked up by courier · in transit' }, `${x.track} handed over to ${x.courier}`), 'primary')];
+    } else if (x.st === 'failed' && !x.market) {
+      left = [B('Return to sender', () => this.patch(o.id, { note: 'Returning to you · back in 3–5 days', rma: { id: 'RMA-' + (String(o.id).replace(/\D/g, '').slice(-4) || '0001'), items: o.items.map(([pid, q]) => [pid, q]), reason: 'Delivery failed', note: '', status: 'approved', source: 'delivery', at: 'Just now' } }, `Return requested · ${x.courier} brings the parcel back`), 'danger')];
+      right = [B(msgL, msg, 'secondary'), B('Redeliver tomorrow', () => this.patch(o.id, { stage: 'shipping', note: 'Redelivery booked for tomorrow' }, `Redelivery booked for tomorrow · ${o.cust} gets a WhatsApp update`), 'primary')];
+    } else if (x.market && (x.st === 'failed' || x.st === 'returning')) right = [B(msgL, msg, 'secondary'), B('Open in ' + ch[0], () => this.toast(`Opens this order in ${ch[0]} Seller Centre`), 'primary')];
+    else if (x.st === 'delivered') right = [B('Print delivery note', () => this.toast('Delivery note sent to your printer'), 'secondary')];
+    else if (x.st === 'returning') right = [B(msgL, msg, 'secondary')];
+    else right = [B(msgL, msg, 'secondary'), B('Track on ' + x.courier, () => this.toast(`Opens ${x.courier} tracking in a new tab`), 'primary')];
+    return {
+      isSh: true, title: x.track, hasPill: true, pill: d[0], pillSt: pill(d[1]), sub: `${x.courier} · ${ch[0]} order ${o.id}`, left, right,
+      sd: { boxSt: { display: 'flex', alignItems: 'center', gap: 12, padding: 14, borderRadius: 12, border: '1px solid ' + tone[2], background: tone[0] }, icTile: { width: 40, height: 40, flex: 'none', borderRadius: 10, display: 'grid', placeItems: 'center', background: '#ffffff', color: tone[1] }, ic: ICO(d[3]), headline: d[0], headSub,
+        isMarket: x.market, marketNote: `${ch[0]} handles this delivery. Changes to it are made in ${ch[0]} Seller Centre.`, events, cust: o.cust,
+        phone: x.market ? 'Contact through ' + ch[0] + ' chat' : '+60 1' + (h % 9 + 1) + '-' + (h % 900 + 100) + ' ' + ((h >> 3) % 9000 + 1000),
+        addr: 'No. ' + (h % 88 + 2) + ', Jalan ' + ['Mawar', 'Melati', 'Kenanga', 'Cempaka', 'Seroja'][h % 5] + ' ' + ((h >> 2) % 9 + 1) + ', ' + o.city + (o.east ? ', Sabah' : '') + ', Malaysia',
+        oid: o.id, chL: ch[0], viewOrder: () => this.openOrder(o.id), lines: o.items.map(([pid, q]) => ({ q, n: c.prod(pid).name, t: rm(c.prod(pid).price * q) })), weight: wt.toFixed(2) + ' kg', isCod: !!x.cod, cod: rm(x.cod) },
+    };
+  }
+
+  /* unfinished checkouts (abandoned) */
+  coVal(c, x) { return c.sub(x.items) + (x.east ? 12 : 6); }
+  coSegs(step) {
+    const reach = step === 'shipping' ? 1 : 2, fail = step === 'payfail';
+    return [0, 1, 2].map((i) => ({ width: 10, height: 6, borderRadius: 2, background: i < reach ? '#10b981' : i === reach ? (fail ? '#e11d48' : 'rgba(255,95,0,.55)') : 'hsl(0 0% 88%)' }));
+  }
+  coPill(x) {
+    const autoMin = { off: 0, '1h': 60, '4h': 240, '24h': 1440 }[this.state.auto] || 0;
+    if (x.status === 'open') { if (autoMin && (x.mins || 0) < autoMin) { const m = autoMin - (x.mins || 0); return ['Auto-reminder in ' + (m >= 60 ? Math.round(m / 60) + ' h' : m + ' min'), 'blue', 'Sent on ' + (x.phone ? 'WhatsApp' : 'email')]; } return ['Not reminded', 'amber', 'Left ' + low1(x.ago)]; }
+    if (x.status === 'reminded') return ['Reminded', 'sky', (x.via || 'WhatsApp') + ' · ' + (x.remindedAt || 'Just now')];
+    if (x.status === 'recovered') return ['Recovered', 'green', 'Order ' + x.order];
+    return ['Dismissed', 'grey', ''];
+  }
+  coMsg(x, ch, disc) {
+    const ps = this.products(), it = (ps.find((p) => p.id === x.items[0][0]) || {}).name || 'your items', first = x.name.split(' ')[0];
+    const more = x.items.length > 1 ? ' and ' + (x.items.length - 1) + ' more' : '', link = 'kakaina.my/c/' + x.id.toLowerCase();
+    const d = disc ? (ch === 'wa' ? '\nUse code COMEBACK5 for 5% off today.' : '\n\nUse code COMEBACK5 for 5% off today.') : '';
+    return ch === 'wa' ? `Hi ${first}! You left ${it}${more} in your cart at Kedai Kak Aina. Tap to finish your order: ${link}${d}` : `Hi ${first},\n\nYou left ${it}${more} in your cart at Kedai Kak Aina. We saved it for you, finish your order here: ${link}${d}\n\nTerima kasih,\nKak Aina`;
+  }
+  openCo(x) { const ch = x.phone ? 'wa' : 'email'; this.setState({ dw: { kind: 'co', id: x.id, ch, disc: false, edited: false, msg: this.coMsg(x, ch, false) } }); }
+  coSet(id, patch, msg) { this.setState((st) => ({ cos: st.cos.map((x) => (x.id === id ? { ...x, ...patch } : x)) })); this.toast(msg); }
+  coVals(c) {
+    const s = c.s, cos = this.props.noData ? [] : s.cos, cnt = { all: cos.length, remind: 0, reminded: 0, recovered: 0 }, KS = { open: 'remind', reminded: 'reminded', recovered: 'recovered' };
+    cos.forEach((x) => { if (KS[x.status]) cnt[KS[x.status]]++; });
+    const q = s.coQ.trim().toLowerCase();
+    const list = cos.filter((x) => (s.coTab === 'all' || KS[x.status] === s.coTab) && (!q || `${x.id} ${x.name} ${x.phone} ${x.email} ${x.items.map(([p]) => c.prod(p).name).join(' ')}`.toLowerCase().includes(q)));
+    const rows = list.map((x) => {
+      const it = c.prod(x.items[0][0]), more = x.items.length - 1, qty = x.items.reduce((t, [, n]) => t + n, 0), sg = this.coSegs(x.step), pp = this.coPill(x), wa = !!x.phone;
+      const act = x.status === 'open' ? ['Send reminder', wa ? 'message-circle' : 'mail', () => this.openCo(x)] : x.status === 'reminded' ? ['Remind again', wa ? 'message-circle' : 'mail', () => this.openCo(x)] : x.status === 'recovered' ? ['View order', 'arrow-up-right', () => this.openOrder(x.order)] : ['Restore', 'rotate-ccw', () => this.coSet(x.id, { status: 'open' }, 'Checkout moved back to To remind')];
+      return { id: x.id, name: x.name, idAgo: x.id + ' · ' + x.ago, cart1: it.name, cart2: 'Qty ' + x.items[0][1] + (more ? ' · +' + more + ' more item' + pl(more) : ''), s1: sg[0], s2: sg[1], s3: sg[2], stepL: STEP_L[x.step], why: x.why || '', whyC: x.step === 'payfail' ? '#be123c' : MF,
+        total: rm(this.coVal(c, x)), qty: qty + ' item' + pl(qty), pill: pp[0], pillSt: { ...pill(pp[1]), cursor: 'help' }, pillSub: pp[2], tipOn: (e) => { const hk = x.status === 'open' ? (pp[1] === 'blue' ? 'auto' : 'open') : x.status; this.showTip(e, { title: pp[0], text: CO_HELP[hk][0], next: CO_HELP[hk][1], dot: TONE[pp[1]][1] }); }, stop, actL: act[0], actIc: ICO(act[1]), act: (e) => { stop(e); act[2](); }, open: () => this.openCo(x) };
+    });
+    const by = (st) => cos.filter((x) => x.status === st), open = by('open'), rem = by('reminded'), rec = by('recovered');
+    const sum = (a) => a.reduce((t, x) => t + this.coVal(c, x), 0);
+    const recVal = rec.reduce((t, x) => { const o = c.orders.find((y) => y.id === x.order); return t + (o ? c.total(o) : this.coVal(c, x)); }, 0);
+    const oldest = open.slice().sort((a, b) => (b.mins || 0) - (a.mins || 0))[0];
+    const summary = { all: `${rm(sum(open))} waiting in ${open.length} cart${pl(open.length)} · ${rec.length} won back this week (${rm(recVal)})`, remind: open.length ? `${open.length} cart${pl(open.length)} · ${rm(sum(open))} · oldest left ${low1(oldest.ago)}` : 'Everyone has been reminded.', reminded: `${rem.length} customer${pl(rem.length)} reminded · ${rm(sum(rem))} waiting`, recovered: `${rec.length} order${pl(rec.length)} won back this week · ${rm(recVal)}` }[s.coTab];
+    const none = !!q && rows.length === 0;
+    const emp = { all: ['No unfinished checkouts', 'When a shopper leaves checkout before paying, they show up here.'], remind: ['Nobody to remind', 'New unfinished checkouts show up here.'], reminded: ['No reminders sent yet', 'Customers you remind show up here until they pay.'], recovered: ['Nothing won back yet', 'Checkouts that turn into orders after a reminder show up here.'] }[s.coTab];
+    return {
+      tabs: CO_TABS.map(([k, l, ic]) => tabItem(l, ic, cnt[k] || 0, s.coTab === k, () => this.setState({ coTab: k }), false)),
+      rows, empty: rows.length === 0, emptyT: none ? 'No matching checkouts' : emp[0], emptyD: none ? 'Try another name, phone number or product.' : emp[1], summary,
+      q: s.coQ, onQ: (e) => this.setState({ coQ: e.target.value }), auto: s.auto,
+      onAuto: (e) => { const v = e.target.value; this.setState({ auto: v }); this.toast(v === 'off' ? 'Auto-remind is off' : `Auto-remind is on · one reminder ${{ '1h': '1 hour', '4h': '4 hours', '24h': '24 hours' }[v]} after a shopper leaves`); },
+      canRemindAll: open.length > 0 && (s.coTab === 'all' || s.coTab === 'remind'), remindAllL: `Remind all ${open.length}`,
+      remindAll: () => { const ids = open.map((x) => x.id); this.setState((st) => ({ cos: st.cos.map((x) => (ids.includes(x.id) ? { ...x, status: 'reminded', remindedAt: 'Just now', via: x.phone ? 'WhatsApp' : 'Email' } : x)) })); this.toast(`Reminders sent to ${ids.length} customer${pl(ids.length)}`); },
+    };
+  }
+  coDrawer(c, d) {
+    const x = c.s.cos.find((y) => y.id === d.id); if (!x) return null;
+    const first = x.name.split(' ')[0], reach = x.step === 'shipping' ? 1 : 2, pp = this.coPill(x);
+    const steps = [['Contact', 'user'], ['Shipping', 'map-pin'], ['Payment', 'credit-card']].map(([l], i) => { const done = i < reach, here = i === reach, fail = here && x.step === 'payfail'; return { l: here && fail ? 'Payment failed' : l, ic: ICO(done ? 'circle-check' : fail ? 'circle-x' : here ? 'circle-dot' : 'circle'), c: done ? '#047857' : fail ? '#be123c' : here ? '#C2410C' : MF, barSt: { height: 4, borderRadius: 99, background: done ? '#10b981' : fail ? '#e11d48' : here ? 'rgba(255,95,0,.55)' : 'hsl(0 0% 90%)' } }; });
+    const setD = (p) => this.setState((st) => ({ dw: { ...st.dw, ...p } }));
+    const chans = [['wa', 'WhatsApp', 'message-circle', !!x.phone], ['email', 'Email', 'mail', !!x.email]].map(([k, l, ic, ok]) => { const on = d.ch === k; return { l, ic: ICO(ic), on, off: !ok, tip: ok ? '' : 'No ' + (k === 'wa' ? 'phone number' : 'email') + ' for this customer', go: () => setD({ ch: k, msg: d.edited ? d.msg : this.coMsg(x, k, d.disc) }), st: { display: 'inline-flex', alignItems: 'center', gap: 6, height: 32, padding: '0 12px', border: 0, borderRadius: 6, background: on ? 'rgba(255,95,0,.1)' : 'transparent', color: !ok ? 'hsl(0 0% 72%)' : on ? '#C2410C' : 'hsl(0 0% 20%)', fontSize: 13, fontWeight: on ? 600 : 500, fontFamily: 'inherit', cursor: ok ? 'pointer' : 'not-allowed' } }; });
+    const log = [];
+    if (x.status === 'recovered') log.push({ ic: ICO('circle-check'), t: 'Paid · became order ' + x.order, at: x.paidAt || 'Today' });
+    if (x.remindedAt) log.push({ ic: ICO('send'), t: 'Reminder sent on ' + (x.via || 'WhatsApp'), at: x.remindedAt });
+    log.push({ ic: ICO('shopping-cart'), t: 'Left checkout at ' + low1(STEP_L[x.step]) + (x.why ? ' · ' + x.why : ''), at: x.ago });
+    const canRemind = x.status === 'open' || x.status === 'reminded';
+    let left = [], right = [];
+    if (canRemind) {
+      left = [B('Dismiss', () => { this.coSet(x.id, { status: 'dismissed' }, 'Checkout dismissed'); this.setState({ dw: null }); }, 'ghost')];
+      right = [B('Copy link', () => { try { navigator.clipboard.writeText('https://kakaina.my/c/' + x.id.toLowerCase()); } catch (e) {} this.toast('Checkout link copied'); }, 'secondary'), B(d.ch === 'wa' ? 'Send on WhatsApp' : 'Send email', () => { const via = d.ch === 'wa' ? 'WhatsApp' : 'Email'; this.coSet(x.id, { status: 'reminded', remindedAt: 'Just now', via }, `Reminder sent to ${first} on ${via}`); this.setState({ dw: null }); }, 'primary')];
+    } else if (x.status === 'recovered') right = [B('View order ' + x.order, () => this.openOrder(x.order), 'primary')];
+    else right = [B('Move back to To remind', () => this.coSet(x.id, { status: 'open' }, 'Checkout moved back to To remind'), 'secondary')];
+    const o = c.orders.find((y) => y.id === x.order);
+    return {
+      isCo: true, title: x.name, hasPill: true, pill: pp[0], pillSt: pill(pp[1]), sub: `${x.id} · Left ${low1(x.ago)} at ${low1(STEP_L[x.step])}`, left, right,
+      cd: { steps, isRecovered: x.status === 'recovered', recT: 'Became order ' + x.order, recD: o ? `${rm(c.total(o))} · ${o.pay}` : 'Paid after the reminder', name: x.name,
+        contact: [x.phone ? x.phone + ' · WhatsApp' : '', x.email, x.city + ', Malaysia'].filter(Boolean).map((v) => ({ v })),
+        lines: x.items.map(([pid, q]) => ({ q, n: c.prod(pid).name, t: rm(c.prod(pid).price * q) })), ship: rm(x.east ? 12 : 6), total: rm(this.coVal(c, x)),
+        canRemind, chans, msg: d.msg, onMsg: (e) => setD({ msg: e.target.value, edited: true }), disc: !!d.disc,
+        onDisc: () => { const disc = !d.disc; setD({ disc, msg: !d.edited ? this.coMsg(x, d.ch, disc) : disc ? d.msg + '\nUse code COMEBACK5 for 5% off today.' : d.msg.replace(/\n*Use code COMEBACK5 for 5% off today\./, '') }); },
+        log },
+    };
+  }
+
+  /* tags */
+  tagMatch(t, c) {
+    if (t.mode === 'manual') return c.orders.filter((o) => (t.orders || []).includes(o.id));
+    const r = t.rule || {};
+    return c.orders.filter((o) => (r.k === 'cat' ? o.items.some(([pid]) => c.prod(pid).cat === r.v) : r.k === 'channel' ? o.ch === r.v : r.k === 'total' ? c.total(o) >= (Number(r.v) || 0) : r.k === 'cod' ? o.ps === 'cod' : r.k === 'east' ? !!o.east : false));
+  }
+  ruleText(r) { r = r || {}; return r.k === 'cat' ? 'Cart has a product from ' + r.v : r.k === 'channel' ? 'Order comes from ' + (CHN[r.v] || ['a sales channel'])[0] : r.k === 'total' ? 'Order total is RM ' + (Number(r.v) || 0) + ' or more' : r.k === 'cod' ? 'Customer pays cash on delivery' : 'Ships to Sabah, Sarawak or Labuan'; }
+  chip(color) { const k = TAGC[color] || TAGC.slate; return { chipSt: { display: 'inline-flex', alignItems: 'center', gap: 6, maxWidth: '100%', padding: '3px 10px 3px 8px', borderRadius: 99, background: k[1], color: k[0], fontSize: 13, fontWeight: 600, lineHeight: '20px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }, dotSt: { width: 8, height: 8, flex: 'none', borderRadius: 99, background: k[2] } }; }
+  openTag(t) { const used = this.state.tags.map((x) => x.color), color = Object.keys(TAGC).find((k) => !used.includes(k)) || 'teal'; this.setState({ dw: { kind: 'tag', id: t ? t.id : null, draft: t ? JSON.parse(JSON.stringify(t)) : { name: '', color, mode: 'manual', rule: { k: 'cat', v: this.cats()[0] || '' }, note: '', orders: [] }, tried: false, confirm: false } }); }
+  tagVals(c) {
+    const rows = c.s.tags.map((t) => { const n = this.tagMatch(t, c).length, edit = (e) => { stop(e); this.openTag(t); }; return Object.assign({ id: t.id, name: t.name, how: t.mode === 'auto' ? 'Automatic' : 'Manual', howIc: ICO(t.mode === 'auto' ? 'zap' : 'hand'), howC: t.mode === 'auto' ? P : MF, rule: t.mode === 'auto' ? this.ruleText(t.rule) : 'Your team adds it on the order', note: t.note || '—', count: String(n), edit, editL: 'Edit tag ' + t.name }, this.chip(t.color)); });
+    return { rows, empty: rows.length === 0, create: () => this.openTag(null) };
+  }
+  tagDrawer(c, d) {
+    const t = d.draft, isEdit = !!d.id, nm = t.name.trim(), cats = this.cats(), r = t.rule || {};
+    const dup = c.s.tags.some((x) => x.id !== d.id && x.name.trim().toLowerCase() === nm.toLowerCase());
+    const nameErr = !nm ? 'Give the tag a name.' : dup ? 'You already have a tag with this name.' : '', bad = d.tried && !!nameErr;
+    const set = (p) => this.setState((st) => ({ dw: { ...st.dw, draft: { ...st.dw.draft, ...p } } }));
+    const setRule = (p) => this.setState((st) => ({ dw: { ...st.dw, draft: { ...st.dw.draft, rule: { ...(st.dw.draft.rule || {}), ...p } } } }));
+    const m = this.tagMatch(t, c);
+    const save = () => { if (nameErr) return this.setState((st) => ({ dw: { ...st.dw, tried: true } })); const clean = { ...t, name: nm, id: d.id || 't' + Date.now().toString(36) }; this.setState((st) => ({ tags: d.id ? st.tags.map((x) => (x.id === d.id ? clean : x)) : [...st.tags, clean], dw: null })); this.toast(d.id ? `Saved “${nm}”` : `Created “${nm}”`); };
+    const del = () => { this.setState((st) => ({ tags: st.tags.filter((x) => x.id !== d.id), dw: null })); this.toast(`Deleted “${t.name}”`); };
+    let left = [], right = [], confirm = '';
+    if (d.confirm) { confirm = `Delete “${t.name}”? It comes off ${m.length} order${pl(m.length)}. The orders stay as they are.`; right = [B('Keep tag', () => this.setState((st) => ({ dw: { ...st.dw, confirm: false } })), 'secondary'), B('Delete tag', del, 'dangerSolid')]; }
+    else { left = isEdit ? [B('Delete', () => this.setState((st) => ({ dw: { ...st.dw, confirm: true } })), 'danger')] : []; right = [B('Cancel', () => this.setState({ dw: null }), 'secondary'), B(isEdit ? 'Save tag' : 'Create tag', save, 'primary')]; }
+    const auto = t.mode === 'auto';
+    return {
+      isTag: true, title: isEdit ? 'Edit tag' : 'Create tag', hasPill: false, sub: isEdit ? 'Changes apply to new orders straight away.' : 'Tags help your team sort and pack orders.', left, right, confirm, hasConfirm: !!confirm,
+      te: Object.assign({ name: t.name, onName: (e) => set({ name: e.target.value }), nameBad: bad, nameErr, nameSt: inp(bad), preview: nm || 'Tag name', note: t.note || '', onNote: (e) => set({ note: e.target.value }),
+        colors: Object.keys(TAGC).map((k) => ({ l: TAGC[k][3], on: t.color === k, go: () => set({ color: k }), st: { width: 32, height: 32, padding: 0, borderRadius: 99, border: '2px solid ' + (t.color === k ? TAGC[k][2] : 'transparent'), background: '#ffffff', display: 'grid', placeItems: 'center', cursor: 'pointer' }, inner: { width: 20, height: 20, borderRadius: 99, background: TAGC[k][2] } })),
+        modes: [['manual', 'Manually', 'Your team adds it on the order page.'], ['auto', 'Automatically', 'Added for you when a new order matches a rule.']].map(([k, l, dd]) => ({ l, d: dd, on: t.mode === k, go: () => set({ mode: k }), st: rcard(t.mode === k), dot: rdot(t.mode === k) })),
+        isAuto: auto, rules: RULES.map(([k, l]) => ({ k, l })), ruleK: r.k || 'cat',
+        onRuleK: (e) => { const k = e.target.value; setRule({ k, v: k === 'cat' ? cats[0] : k === 'channel' ? 'web' : k === 'total' ? 100 : '' }); },
+        ruleV: r.v === undefined || r.v === null ? '' : String(r.v), onRuleV: (e) => setRule({ v: e.target.value }),
+        needCat: r.k === 'cat', needCh: r.k === 'channel', needNum: r.k === 'total', cats: cats.map((v) => ({ v, l: v })), chans: Object.keys(CHN).map((k) => ({ v: k, l: CHN[k][0] })),
+        matchT: auto ? (m.length ? `Matches ${m.length} order${pl(m.length)} right now` : 'No orders match right now') : (m.length ? `On ${m.length} order${pl(m.length)}` : 'Not on any orders yet'),
+        matches: m.slice(0, 10).map((o) => ({ id: o.id })), hasMatches: m.length > 0 }, this.chip(t.color)),
+    };
+  }
+
+  /* custom fields */
+  openField(f) { this.setState({ dw: { kind: 'field', id: f ? f.id : null, draft: f ? JSON.parse(JSON.stringify(f)) : { label: '', type: 'text', by: 'customer', help: '', req: false, slip: false, inv: false, on: true, opts: ['', ''], used: 0 }, tried: false, confirm: false } }); }
+  moveField(i, dir) { this.setState((st) => { const a = st.fields.slice(), j = i + dir; if (j < 0 || j >= a.length) return null; const t = a[i]; a[i] = a[j]; a[j] = t; return { fields: a }; }); }
+  fieldVals(c) {
+    const F = c.s.fields;
+    const rows = F.map((f, i) => {
+      const t = FT[f.type] || FT.text, k = sw(!!f.on), edit = (e) => { stop(e); this.openField(f); };
+      const meta = f.type === 'select' ? t[0] + ' · ' + (f.opts || []).filter(Boolean).length + ' options' : t[0] + (f.help ? ' · ' + f.help : '');
+      return { id: f.id, label: f.label, typeIc: ICO(t[1]), meta, req: !!f.req, by: f.by === 'customer' ? 'Customer, at checkout' : 'Your team', shows: [['Order page', true], ['Packing slip', f.slip], ['Invoice', f.inv]].filter((x) => x[1]).map(([l]) => ({ l })),
+        on: !!f.on, onL: (f.on ? 'Turn off ' : 'Turn on ') + f.label, trackSt: k.track, knobSt: k.knob, op: f.on ? 1 : 0.55, stop, edit, editL: 'Edit field ' + f.label,
+        toggle: (e) => { stop(e); this.setState((st) => ({ fields: st.fields.map((x) => (x.id === f.id ? { ...x, on: !x.on } : x)) })); this.toast(f.on ? `“${f.label}” is off · new orders won't ask for it` : `“${f.label}” is on`); },
+        isFirst: i === 0, isLast: i === F.length - 1, upOp: i === 0 ? 0.35 : 1, downOp: i === F.length - 1 ? 0.35 : 1, upL: 'Move ' + f.label + ' up', downL: 'Move ' + f.label + ' down',
+        up: (e) => { stop(e); this.moveField(i, -1); }, down: (e) => { stop(e); this.moveField(i, 1); } };
+    });
+    return { rows, empty: rows.length === 0, create: () => this.openField(null) };
+  }
+  fieldDrawer(c, d) {
+    const f = d.draft, isEdit = !!d.id, nm = f.label.trim();
+    const set = (p) => this.setState((st) => ({ dw: { ...st.dw, draft: { ...st.dw.draft, ...p } } }));
+    const dup = c.s.fields.some((x) => x.id !== d.id && x.label.trim().toLowerCase() === nm.toLowerCase());
+    const nameErr = !nm ? 'Give the field a name.' : dup ? 'You already have a field with this name.' : '';
+    const opts = f.opts || [], clean = opts.map((o) => o.trim()).filter(Boolean), isSel = f.type === 'select';
+    const optErr = !isSel ? '' : clean.length < 2 ? 'Add at least 2 options.' : new Set(clean.map((o) => o.toLowerCase())).size !== clean.length ? 'Each option needs a different name.' : '';
+    const k = sw(!!f.req), cust = f.by === 'customer';
+    const save = () => { if (nameErr || optErr) return this.setState((st) => ({ dw: { ...st.dw, tried: true } })); const out = { ...f, label: nm, help: (f.help || '').trim(), opts: isSel ? clean : [], id: d.id || 'f' + Date.now().toString(36) }; this.setState((st) => ({ fields: d.id ? st.fields.map((x) => (x.id === d.id ? out : x)) : [...st.fields, out], dw: null })); this.toast(d.id ? `Saved “${nm}”` : `Added “${nm}”${cust ? ' · customers see it at checkout' : ''}`); };
+    const del = () => { this.setState((st) => ({ fields: st.fields.filter((x) => x.id !== d.id), dw: null })); this.toast(`Deleted “${f.label}”`); };
+    let left = [], right = [], confirm = '';
+    if (d.confirm) { confirm = `Delete “${f.label}”? Orders that already have it keep their answers.`; right = [B('Keep field', () => this.setState((st) => ({ dw: { ...st.dw, confirm: false } })), 'secondary'), B('Delete field', del, 'dangerSolid')]; }
+    else { left = isEdit ? [B('Delete', () => this.setState((st) => ({ dw: { ...st.dw, confirm: true } })), 'danger')] : []; right = [B('Cancel', () => this.setState({ dw: null }), 'secondary'), B(isEdit ? 'Save field' : 'Add field', save, 'primary')]; }
+    return {
+      isField: true, title: isEdit ? 'Edit field' : 'Add field', hasPill: false, sub: isEdit ? 'Changes show on new orders.' : 'It shows on every new order.', left, right, confirm, hasConfirm: !!confirm,
+      fe: { name: f.label, onName: (e) => set({ label: e.target.value }), nameBad: d.tried && !!nameErr, nameErr, nameSt: inp(d.tried && !!nameErr),
+        types: Object.keys(FT).map((t) => ({ l: FT[t][0], ic: ICO(FT[t][1]), on: f.type === t, go: () => set(t === 'select' && opts.length < 2 ? { type: t, opts: ['', ''] } : { type: t }), st: tile(f.type === t) })),
+        isSelect: isSel, optBad: d.tried && !!optErr, optErr,
+        optRows: opts.map((o, i) => ({ v: o, ph: 'Option ' + (i + 1), rmL: 'Remove option ' + (i + 1), canRm: opts.length > 2,
+          on: (e) => { const v = e.target.value; this.setState((st) => { const a = st.dw.draft.opts.slice(); a[i] = v; return { dw: { ...st.dw, draft: { ...st.dw.draft, opts: a } } }; }); },
+          rm: () => this.setState((st) => ({ dw: { ...st.dw, draft: { ...st.dw.draft, opts: st.dw.draft.opts.filter((_, j) => j !== i) } } })) })),
+        addOpt: () => this.setState((st) => ({ dw: { ...st.dw, draft: { ...st.dw.draft, opts: (st.dw.draft.opts || []).concat(['']) } } })),
+        help: f.help || '', onHelp: (e) => set({ help: e.target.value }),
+        bys: [['customer', 'Customer', 'Asked at checkout on your website.'], ['team', 'Your team', 'Filled in on the order page.']].map(([b, l, dd]) => ({ l, d: dd, on: f.by === b, go: () => set({ by: b }), st: rcard(f.by === b), dot: rdot(f.by === b) })),
+        req: !!f.req, reqTrack: k.track, reqKnob: k.knob, toggleReq: () => set({ req: !f.req }), reqD: cust ? 'Customers must fill it in to place the order.' : 'It must be filled in before the order is packed.',
+        places: [['order', 'Order page', true, true], ['slip', 'Packing slip', !!f.slip, false], ['inv', 'Invoice', !!f.inv, false]].map(([kk, l, on, locked]) => ({ l, on, locked, go: () => { if (!locked) set({ [kk]: !on }); } })),
+        pvWhere: cust ? 'Preview · website checkout' : 'Preview · order page', pvLabel: nm || 'Field name', pvMark: f.req ? '*' : '(optional)',
+        pvCheck: f.type === 'check', pvNotCheck: f.type !== 'check', pvText: f.type === 'text', pvNum: f.type === 'number', pvLong: f.type === 'long', pvDate: f.type === 'date', pvSel: isSel,
+        pvOpts: (clean.length ? clean : ['Option 1', 'Option 2']).map((o) => ({ o })), pvHasHelp: !!(f.help || '').trim(), isCustomer: cust, isEdit, usedL: f.used ? `Filled in on ${f.used} order${pl(f.used)} so far.` : 'Not filled in on any orders yet.' },
+    };
+  }
+
+  renderVals() {
+    const s = this.state, view = this.props.view || 'shipments', products = this.products(), orders = this.orders();
+    const prod = (id) => products.find((p) => p.id === id) || { id, name: id, price: 0, weight: 0, cat: '' };
+    const sub = (items) => items.reduce((t, [pid, q]) => t + prod(pid).price * q, 0);
+    const total = (o) => sub(o.items) + (o.ch === 'web' || o.ch === 'wa' ? (o.east ? 12 : 6) : 0);
+    const c = { s, orders, products, prod, sub, total };
+    const d = s.dw;
+    let dv = null;
+    if (d) dv = d.kind === 'sh' ? this.shDrawer(c, d.id) : d.kind === 'co' ? this.coDrawer(c, d) : d.kind === 'tag' ? this.tagDrawer(c, d) : this.fieldDrawer(c, d);
+    const base = { title: '', sub: '', hasPill: false, pill: '', pillSt: {}, left: [], right: [], confirm: '', hasConfirm: false, isSh: false, isCo: false, isTag: false, isField: false };
+    const dvv = Object.assign(base, dv || {});
+    return {
+      isCo: view === 'incomplete', isSh: view === 'shipments', isTags: view === 'tags', isFields: view === 'fields', toast: s.toast, hasToast: !!s.toast,
+      openGuide: () => this.guide(c), tipOff: () => { if (this.state.tip) this.setState({ tip: null }); }, tipOn: !!s.tip,
+      tipD: s.tip ? { title: s.tip.title, text: s.tip.text, next: s.tip.next, hasNext: !!s.tip.next } : {},
+      tipSt: s.tip ? { position: 'fixed', left: s.tip.x, top: s.tip.y, transform: s.tip.up ? 'translateY(-100%)' : 'none', zIndex: 95, width: 280, boxSizing: 'border-box', padding: '12px 14px', borderRadius: 10, border: '1px solid #FFF1E8', background: '#ffffff', color: 'hsl(0 0% 4%)', textAlign: 'left', pointerEvents: 'none', boxShadow: '0 12px 28px -6px rgba(16,24,40,.18), 0 4px 8px -4px rgba(16,24,40,.08)' } : {},
+      tipDot: { width: 8, height: 8, flex: 'none', borderRadius: 99, background: s.tip ? s.tip.dot : MF },
+      sh: this.shVals(c), co: this.coVals(c), tg: this.tagVals(c), fl: this.fieldVals(c),
+      dwOpen: !!dv, dwClose: () => this.setState({ dw: null }), dv: dvv,
+      sd: dvv.sd || { events: [], lines: [] }, cd: dvv.cd || { steps: [], contact: [], lines: [], chans: [], log: [] }, te: dvv.te || { colors: [], modes: [], rules: [], cats: [], chans: [], matches: [] }, fe: dvv.fe || { types: [], optRows: [], bys: [], places: [], pvOpts: [] },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!-- @dsCard group="Kedai back office" viewport="1280x800" name="Back office · click-through" subtitle="Home, Orders and the ECH Agent drawer" -->
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kedai back office — UI kit</title><link rel="stylesheet" href="../../../styles.css"></head><body><div id="root"><p style="margin:0;padding:24px;font:500 13px var(--font-sans);color:var(--muted)">Loading the back office…</p></div>
+<script src="../../components/_preview.js" data-extra="Shell.jsx,HomeScreen.jsx,OrdersScreen.jsx,AgentPanel.jsx"></script>
+<script type="text/kd">
+function App() {
+  const [page, setPage] = React.useState('home'), [open, setOpen] = React.useState(false), [toast, setToast] = React.useState('');
+  const flash = (m) => { setToast(m); clearTimeout(window.__t); window.__t = setTimeout(() => setToast(''), 2500); };
+  const go = (id) => setPage(id === 'orders' ? 'orders' : 'home');
+  return <>
+    <Shell page={page} onGo={go} agent={<AgentButton urgent={3} open={open} onClick={() => setOpen(!open)} avatar="../../../assets/dan-bot-flat-v2.png" />}>
+      {page === 'orders' ? <OrdersScreen onToast={flash} /> : <HomeScreen />}
+    </Shell>
+    <Drawer open={open} label="ECH Agent"><AgentPanel onClose={() => setOpen(false)} onToast={flash} /></Drawer>
+    {toast ? <Toast>{toast}</Toast> : null}
+  </>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script></body></html>

@@ -1,0 +1,92 @@
+{
+	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"regions": ["sin1"],
+	"fluid": true,
+	"git": {
+		"deploymentEnabled": false
+	},
+	"outputDirectory": "apps/platform-api/dist",
+	"functions": {
+		"apps/platform-api/api/index.ts": {
+			"maxDuration": 60
+		},
+		"apps/platform-api/api/provider-command-wakeup.ts": {
+			"maxDuration": 60,
+			"experimentalTriggers": [
+				{
+					"type": "queue/v2beta",
+					"topic": "provider-command-wakeup",
+					"retryAfterSeconds": 60,
+					"initialDelaySeconds": 0
+				}
+			]
+		},
+		"apps/platform-api/api/listing-provider-wakeup.ts": {
+			"maxDuration": 60,
+			"experimentalTriggers": [
+				{
+					"type": "queue/v2beta",
+					"topic": "listing-provider-wakeup",
+					"retryAfterSeconds": 60,
+					"initialDelaySeconds": 0
+				}
+			]
+		}
+	},
+	"routes": [
+		{
+			"src": "/(.*)",
+			"dest": "apps/platform-api/api/index.ts"
+		}
+	],
+	"crons": [
+		{
+			"path": "/api/internal/workers/provider-runtime",
+			"schedule": "0 18 * * *"
+		},
+		{
+			"path": "/api/internal/workers/provider-runtime/stale-reclaim",
+			"schedule": "10 18 * * *"
+		},
+		{
+			"path": "/api/internal/workers/recurring-sync/bootstrap",
+			"schedule": "20 18 * * *"
+		},
+		{
+			"path": "/api/internal/workers/recurring-sync/watchdog",
+			"schedule": "30 18 * * *"
+		},
+		{
+			"path": "/api/internal/workers/import-provider-pulls",
+			"schedule": "35 18 * * *"
+		},
+		{
+			"path": "/api/internal/workers/provider-schema-sync",
+			"schedule": "45 18 * * *"
+		},
+		{
+			"path": "/api/internal/workers/order-inbox-projector",
+			"schedule": "40 18 * * *"
+		},
+		{
+			"path": "/api/internal/workers/commerce-ops-outbox",
+			"schedule": "50 18 * * *"
+		},
+		{
+			"path": "/api/internal/workers/reconciliation-drift-scan",
+			"schedule": "55 18 * * *"
+		},
+		{
+			"path": "/api/internal/workers/shopee-authorization-reconciliation",
+			"schedule": "0,15,30,45 * * * *"
+		},
+		{
+			"path": "/api/internal/workers/shopee-lost-push-recovery",
+			"schedule": "5,20,35,50 * * * *"
+		},
+		{
+			"path": "/api/internal/workers/shopee-oauth-attempt-cleanup",
+			"schedule": "10,25,40,55 * * * *"
+		}
+	]
+}

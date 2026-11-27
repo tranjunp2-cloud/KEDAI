@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./screen-guides.js"></script>
+<script src="./dw-voice.js"></script>
+<style>
+@keyframes pt-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pt-talk{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-3deg)}75%{transform:translateY(-1px) rotate(3deg)}}
+@keyframes pt-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pt-ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.08)}}
+@media (prefers-reduced-motion: reduce){[data-pt] *{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div data-pt="1" style="font-family:'Be Vietnam Pro',Inter,system-ui,sans-serif;color:hsl(0 0% 4%);font-size:14px;line-height:1.5">
+<sc-if value="{{ on }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:3000;background:transparent"></div>
+<div aria-hidden="true" style="{{ spotSt }}"></div>
+{{ ringEl }}
+<div ref="{{ bubbleRef }}" tabIndex="-1" role="dialog" aria-modal="true" aria-labelledby="pt-title" aria-describedby="pt-live" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="{{ bubbleSt }}">
+<div style="display:flex;align-items:center;gap:8px">
+<span style="font-size:12px;font-weight:600;color:#C2410C;white-space:nowrap;font-variant-numeric:tabular-nums">{{ stepL }}</span>
+<sc-if value="{{ noChoices }}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="display:flex;align-items:center;gap:4px;flex:1;min-width:0;overflow:hidden"><sc-for list="{{ dots }}" as="d" hint-placeholder-count="6"><span style="{{ d.st }}"></span></sc-for></div></sc-if><sc-if value="{{ hasChoices }}"><span style="flex:1"></span></sc-if>
+<button type="button" onClick="{{ toggleVoice }}" aria-pressed="{{ voice }}" aria-label="{{ voiceL }}" title="{{ voiceL }}" style="{{ voiceSt }}" style-hover="background:#FFF1E8;color:#C2410C"><span style="display:block;width:16px;height:16px;background-color:currentColor;mask:url({{ voiceIc }}) center/contain no-repeat"></span></button>
+<button type="button" onClick="{{ togglePlay }}" aria-label="{{ playL }}" title="{{ playL }}" style="width:30px;height:30px;flex:none;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:hsl(0 0% 36%);cursor:pointer" style-hover="background:#FFF1E8;color:#C2410C"><span style="display:block;width:16px;height:16px;background-color:currentColor;mask:url({{ playIc }}) center/contain no-repeat"></span></button>
+<button type="button" onClick="{{ close }}" aria-label="Close tour" title="Close (Esc)" style="width:30px;height:30px;flex:none;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:hsl(0 0% 36%);cursor:pointer" style-hover="background:hsl(0 0% 96%);color:hsl(0 0% 4%)"><span style="display:block;width:16px;height:16px;background-color:currentColor;mask:url(assets/icons/x.svg) center/contain no-repeat"></span></button>
+</div>
+<h2 id="pt-title" style="margin:8px 0 0;font-size:16px;font-weight:600;line-height:1.35;text-wrap:pretty">{{ title }}</h2>
+<p aria-hidden="true" onClick="{{ skipTyping }}" style="margin:6px 0 0;min-height:42px;font-size:13.5px;line-height:1.55;color:hsl(0 0% 28%);text-wrap:pretty"><sc-for list="{{ segs }}" as="g" hint-placeholder-count="1"><span style="{{ g.st }}">{{ g.t }}</span></sc-for></p>
+<p id="pt-live" aria-live="polite" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">{{ liveText }}</p>
+<sc-if value="{{ noChoices }}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position:relative;height:3px;margin-top:14px;border-radius:99px;background:#FFF1E8;overflow:hidden">{{ barEl }}</div></sc-if>
+<sc-if value="{{ hasChoices }}"><div style="display:grid;gap:8px;margin-top:14px"><button type="button" onClick="{{ ch1 }}" style="{{ ch1St }}" style-hover="background:#FF7726">{{ ch1L }}</button><sc-if value="{{ hasCh2 }}"><button type="button" onClick="{{ ch2 }}" style="{{ ch2St }}" style-hover="background:#FFF1E8">{{ ch2L }}</button></sc-if></div></sc-if>
+<sc-if value="{{ stepNav }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:8px;margin-top:12px">
+<button type="button" onClick="{{ close }}" style="height:34px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:hsl(0 0% 36%);font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;white-space:nowrap" style-hover="background:hsl(0 0% 96%);color:hsl(0 0% 4%)">Skip tour</button>
+<span style="flex:1"></span>
+<sc-if value="{{ noChoices }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ back }}" disabled="{{ isFirst }}" style="{{ backSt }}" style-hover="background:#FFF1E8">Back</button>
+<button type="button" onClick="{{ next }}" style="display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border:0;border-radius:8px;background:#FF5F00;color:#ffffff;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px hsl(223 40% 8% / .06)" style-hover="background:#E65500">{{ nextL }}<span style="display:block;width:14px;height:14px;background-color:currentColor;mask:url(assets/icons/arrow-right.svg) center/contain no-repeat"></span></button></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ isLast }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px">
+<button type="button" onClick="{{ ask }}" style="display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 4px;border:1px solid rgba(255,95,0,.28);border-radius:99px;background:rgba(255,95,0,.06);color:#C2410C;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap" style-hover="background:rgba(255,95,0,.12);border-color:#FF5F00"><img src="assets/dan-bot-flat-v2.png" alt="" style="width:26px;height:26px;border-radius:50%;display:block">Ask AI for help with this</button>
+<button type="button" onClick="{{ replay }}" style="display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:hsl(0 0% 36%);font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;white-space:nowrap" style-hover="background:hsl(0 0% 96%);color:hsl(0 0% 4%)"><span style="display:block;width:14px;height:14px;background-color:currentColor;mask:url(assets/icons/rotate-ccw.svg) center/contain no-repeat"></span>Replay</button>
+<span style="flex:1"></span>
+<button type="button" onClick="{{ close }}" style="height:34px;padding:0 16px;border:0;border-radius:8px;background:#FF5F00;color:#ffffff;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap" style-hover="background:#E65500">Done</button>
+</div>
+</sc-if>
+</div>
+{{ botEl }}
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:800},&quot;tour&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{ n: number, id: string, ctx: object }&quot;},&quot;onClose&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;},&quot;onAsk&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id: string, ctx: object) =&gt; void&quot;}}">
+const ICO = (n) => 'assets/icons/' + n + '.svg';
+const P = '#FF5F00', Z = 3000, VKEY = 'dw-tour-voice';
+const EASE = 'cubic-bezier(.22,.8,.24,1)', HOP = 'cubic-bezier(.34,1.4,.64,1)';
+/* Dần Bot, the Kedai AI mascot (same character as the agent button). One pose; talking / idle come from the motion. */
+const BOT = { idle: 'assets/dan-bot-full-v2.png', talk: 'assets/dan-bot-full-v2.png', happy: 'assets/dan-bot-full-v2.png' };
+const reduced = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+const plain = (t) => String(t || '').replace(/\*\*/g, '');
+const segsOf = (t) => String(t || '').split(/(\*\*[^*]+\*\*)/).filter(Boolean).map((x) => (x.indexOf('**') === 0 ? { t: x.slice(2, -2), b: true } : { t: x, b: false }));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function qDeep(sel, root) {
+  root = root || document;
+  let el = null; try { el = root.querySelector(sel); } catch (e) { return null; }
+  if (el) return el;
+  const all = root.querySelectorAll('*');
+  for (let i = 0; i < all.length; i++) { const sr = all[i].shadowRoot; if (sr) { const f = qDeep(sel, sr); if (f) return f; } }
+  return null;
+}
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    let voice = false; try { voice = localStorage.getItem(VKEY) === '1'; } catch (e) {}
+    this.state = { steps: null, i: 0, rect: null, text: '', title: '', liveText: '', typed: 0, typing: false, speaking: false, playing: true, hover: false, voice, phase: 'in', holding: false, holdMs: 0, holdKey: 0, bh: 230, vw: window.innerWidth, vh: window.innerHeight, instant: false, safe: { top: 0, bottom: 0 }, from: null };
+    this.bubbleRef = React.createRef();
+    this.timers = []; this._tok = 0; this._spk = 0; this._idx = 0;
+  }
+  later(fn, ms) { const t = setTimeout(fn, ms); this.timers.push(t); return t; }
+
+  componentDidMount() {
+    if (this.props.idle) return;
+    this._ptN = (this.props.tour || {}).n;
+    this._prevFocus = document.activeElement;
+    Object.values(BOT).forEach((src) => { const im = new Image(); im.src = src; });
+    this.onKey = (e) => {
+      const tg = e.target, typing = tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable);
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.close(); }
+      else if (typing) return;
+      else if (e.key === 'ArrowRight') { e.preventDefault(); this.next(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); this.back(); }
+    };
+    this.onScroll = () => { if (Date.now() < (this._quietUntil || 0)) return; this.queueMeasure(true); };
+    this.onResize = () => { this._safe = this.safeZones(); this.setState({ vw: window.innerWidth, vh: window.innerHeight, safe: this._safe }); this.queueMeasure(true); };
+    document.addEventListener('keydown', this.onKey, true);
+    window.addEventListener('scroll', this.onScroll, true);
+    window.addEventListener('resize', this.onResize);
+    this._iv = setInterval(() => this.measure(false), 600);
+    const a = qDeep('[data-tour="agent-btn"]'), r = a && a.getBoundingClientRect();
+    this.setState({ from: r && r.width ? { x: r.left, y: r.top } : { x: window.innerWidth - 80, y: window.innerHeight - 80 } });
+    this.load(0);
+  }
+  componentWillUnmount() {
+    document.removeEventListener('keydown', this.onKey, true);
+    window.removeEventListener('scroll', this.onScroll, true);
+    window.removeEventListener('resize', this.onResize);
+    clearInterval(this._iv); if (this._raf) cancelAnimationFrame(this._raf);
+    this.timers.forEach(clearTimeout); this.clearStep(true);
+  }
+  componentDidUpdate(pp, ps) {
+    const b = this.props.tour || {}, an = this._ptN; this._ptN = b.n;
+    if (b.n && an !== undefined && an !== b.n) { this.clearStep(true); this._tok++; this.setState({ steps: null, i: 0, phase: 'in' }); this.load(0); return; }
+    const el = this.bubbleRef.current;
+    if (el) { const h = el.offsetHeight; if (h && Math.abs(h - this.state.bh) > 2) this.setState({ bh: h }); }
+    const now = !this.state.playing || this.state.hover, was = this._ptPaused === undefined ? now : this._ptPaused; this._ptPaused = now;
+    if (was !== now) { if (now) this.pauseHold(); else this.resumeHold(); }
+  }
+
+  load(tries) {
+    const t = this.props.tour || {}, G = window.SCREEN_GUIDES, pack = G && G[t.id];
+    if (!pack || !pack.tour) { if (tries < 40) this.later(() => this.load(tries + 1), 100); else this.finish(); return; }
+    this.ctx = t.ctx || {};
+    let steps = []; try { steps = pack.tour(this.ctx).filter((x) => x && (x.when === undefined || x.when)); } catch (e) { steps = []; }
+    if (!steps.length) return this.finish();
+    this.setState({ steps }, () => this.go(0, 1));
+  }
+  findEl(st) {
+    for (const q of [].concat(st.target)) { const el = qDeep(q), r = el && el.getBoundingClientRect(); if (r && (r.width || r.height)) return el; }
+    return null;
+  }
+  // height of fixed / sticky bars stuck to the top and bottom edges (top bar, presenter strip) so targets and the bubble stay clear of them
+  safeZones() {
+    const vw = window.innerWidth, vh = window.innerHeight; let top = 0, bottom = 0;
+    const pinned = (el) => { for (let e = el; e && e !== document.body && e !== document.documentElement; e = e.parentElement) { const ps = getComputedStyle(e).position; if (ps === 'fixed' || ps === 'sticky') return e; } return null; };
+    const probe = (y, isTop) => [0.2, 0.5, 0.8].forEach((fx) => {
+      let els = []; try { els = document.elementsFromPoint(vw * fx, y); } catch (e) {}
+      for (const el of els) {
+        if (el.closest && el.closest('[data-pt]')) continue;
+        const f = pinned(el); if (!f) continue;
+        const r = f.getBoundingClientRect(); if (r.height > vh * 0.4 || r.width < vw * 0.25) continue;
+        if (isTop && r.top <= 4) top = Math.max(top, r.bottom);
+        if (!isTop && r.bottom >= vh - 4) bottom = Math.max(bottom, vh - r.top);
+      }
+    });
+    probe(vh - 3, false); probe(3, true);
+    return { top: Math.min(top, vh * 0.3), bottom: Math.min(bottom, vh * 0.3) };
+  }
+  step() { const s = this.state.steps; return s ? s[this._idx] : null; }
+  isLast() { const s = this.state.steps; if (!s) return false; const cs = s[this._idx]; if (cs && cs.choices && cs.choices.length) return false; return this._idx >= s.length - 1; }
+
+  go(i, dir) {
+    const steps = this.state.steps; if (!steps || i < 0 || i >= steps.length || this.state.phase === 'out') return;
+    this.clearStep();
+    const tok = ++this._tok, st = steps[i];
+    this._idx = i; this._dir = dir || 1; this._resolving = true; if (this.state.phase === 'run') this.setState({ i, title: st.title || '', text: '', typed: 0, typing: false });
+    if (st.go != null && this.ctx && typeof this.ctx.go === 'function') { try { this.ctx.go(st.go); } catch (e) {} }
+    const t0 = Date.now();
+    const attempt = () => {
+      if (tok !== this._tok) return;
+      const el = st.target ? this.findEl(st) : null;
+      if (st.target && !el && st.go != null && Date.now() - t0 < 900) return this.later(attempt, 80);
+      this._safe = this.safeZones(); this.setState({ safe: this._safe });
+      if (st.target && !el && i < steps.length - 1) { const j = i + this._dir; if (j >= 0 && j < steps.length) return this.go(j, this._dir); }
+      this._target = el; this._missing = !el;
+      if (el) this.reveal(el);
+      this.later(() => { if (tok !== this._tok) return; this.measure(false); this.startStep(i, el); }, el ? 60 : 0);
+    };
+    this.later(attempt, !st.target ? 0 : st.go != null ? 160 : 20);
+  }
+  startStep(i, el) {
+    this._resolving = false;
+    const st = this.state.steps[i]; if (!st) return;
+    const label = el ? String(el.innerText || el.textContent || '').trim().split('\n')[0].slice(0, 40) : '';
+    const text = String(st.text || '').replace('{target}', label || 'the next step'), red = reduced();
+    this._typedDone = false; this._spoken = !this.state.voice;
+    this.setState({ i, text, title: st.title || '', typed: red ? text.length : 0, typing: !red, phase: 'run', liveText: (st.title ? st.title + '. ' : '') + plain(text) }, () => {
+      if (!this._focused) { this._focused = true; const b = this.bubbleRef.current; if (b) { try { b.focus({ preventScroll: true }); } catch (e) {} } }
+    });
+    if (this.state.voice) { this.speak(plain(text)); this.armFallback(); }
+    if (red) this.afterTyped(); else this.typeTick(text.length);
+  }
+  typeTick(L) {
+    this._ty = setTimeout(() => {
+      const n = Math.min(L, this.state.typed + 2);
+      if (n >= L) { this.setState({ typed: L, typing: false }); this.afterTyped(); }
+      else { this.setState({ typed: n }); this.typeTick(L); }
+    }, 22);
+  }
+  skipTyping() { if (!this.state.typing) return; clearTimeout(this._ty); this.setState({ typed: this.state.text.length, typing: false }); this.afterTyped(); }
+  afterTyped() {
+    if (this._typedDone) return; this._typedDone = true;
+    if (this.isLast()) return;
+    { const cs = this.step(); if (cs && cs.choices) return; }
+    if (this._spoken) this.startHold(this.state.voice ? 700 : this.readMs());
+  }
+  readMs() { const w = (plain(this.state.text) + ' ' + this.state.title).split(/\s+/).filter(Boolean).length; return clamp(w * 200 + 1200, 3500, 8000); }
+  armFallback() { clearTimeout(this._spkFb); this._spkFb = setTimeout(() => { if (!this._spoken) { this._spoken = true; this.setState({ speaking: false }); if (this._typedDone && !this.isLast()) this.startHold(500); } }, this.readMs() + 6000); }
+  speak(text) {
+    const V = window.DWVoice;
+    if (!V || !V.ok) { this._spoken = true; return; }
+    const id = ++this._spk; this._spoken = false;
+    const done = () => { if (id !== this._spk) return; this._spoken = true; clearTimeout(this._spkFb); this.setState({ speaking: false }); if (this._typedDone && !this.state.holding && !this.isLast()) this.startHold(700); };
+    this.setState({ speaking: true });
+    V.speak(text, { onend: done });
+  }
+  startHold(ms) {
+    if (this.isLast() || this.state.phase === 'out') return;
+    this._holdLeft = ms; this._holdKey = (this._holdKey || 0) + 1;
+    this.setState({ holding: true, holdMs: ms, holdKey: this._holdKey });
+    if (this.state.playing && !this.state.hover) this.runHold();
+  }
+  runHold() { clearTimeout(this._hold); this._holdAt = Date.now(); this._hold = setTimeout(() => { this._hold = null; this.setState({ holding: false }); this.next(); }, Math.max(0, this._holdLeft)); }
+  pauseHold() { if (this._hold) { clearTimeout(this._hold); this._hold = null; this._holdLeft -= Date.now() - this._holdAt; } if (this.state.speaking && window.DWVoice) window.DWVoice.pause(); }
+  resumeHold() { if (this.state.speaking && window.DWVoice) window.DWVoice.resume(); if (this.state.holding && !this._hold) this.runHold(); }
+  clearStep(hard) {
+    clearTimeout(this._ty); clearTimeout(this._hold); this._hold = null; clearTimeout(this._spkFb);
+    this._spk++;
+    if (window.DWVoice) window.DWVoice.cancel();
+    if (!hard) this.setState({ holding: false, speaking: false, typing: false });
+  }
+
+  pick(ch) { if (this.state.phase === 'out' || this._resolving || !ch || !Array.isArray(ch.steps) || !ch.steps.length) return; this.clearStep(); this.setState({ steps: ch.steps, i: 0 }, () => this.go(0, 1)); }
+  next() { if (this.state.phase === 'out' || this._resolving) return; { const cs = this.step(); if (cs && cs.choices && cs.choices[0]) return this.pick(cs.choices[0]); } if (this.isLast()) return this.close(); this.go(this._idx + 1, 1); }
+  back() { if (this.state.phase === 'out' || this._resolving || this._idx <= 0) return; this.go(this._idx - 1, -1); }
+  close() {
+    if (this.state.phase === 'out') return;
+    this.clearStep(); this._tok++;
+    this.setState({ phase: 'out', holding: false });
+    this.later(() => this.finish(), reduced() ? 0 : 480);
+  }
+  finish() {
+    const pf = this._prevFocus; try { if (pf && pf.focus && pf.isConnected) pf.focus({ preventScroll: true }); } catch (e) {}
+    const t = this.props.tour || {};
+    if (this._askAfter && this.props.onAsk) this.props.onAsk(t.id, t.ctx || {}); else if (this.props.onClose) this.props.onClose();
+  }
+  toggleVoice() {
+    const v = !this.state.voice; try { localStorage.setItem(VKEY, v ? '1' : '0'); } catch (e) {}
+    this.setState({ voice: v });
+    if (v) {
+      clearTimeout(this._hold); this._hold = null; this.setState({ holding: false });
+      this.speak(plain(this.state.text)); this.armFallback();
+    } else {
+      this._spk++; clearTimeout(this._spkFb); if (window.DWVoice) window.DWVoice.cancel();
+      this._spoken = true; this.setState({ speaking: false });
+      if (this._typedDone && !this.state.holding && !this.isLast()) this.startHold(1500);
+    }
+  }
+
+  queueMeasure(instant) { if (this._raf) return; this._raf = requestAnimationFrame(() => { this._raf = 0; this.measure(instant); }); }
+  measure(instant) {
+    if (this.state.phase === 'out' || !this.state.steps) return;
+    const st = this.step();
+    let el = this._target;
+    if (st && st.target && (!el || !el.isConnected) && !this._missing) { el = this.findEl(st); this._target = el; if (!el) this._missing = true; }
+    let rect = null;
+    if (el && el.isConnected) { const r = el.getBoundingClientRect(); if (r.width || r.height) rect = { l: r.left, t: r.top, w: r.width, h: r.height }; }
+    const o = this.state.rect, vw = window.innerWidth, vh = window.innerHeight;
+    const same = (!o && !rect) || (o && rect && Math.abs(o.l - rect.l) < 0.5 && Math.abs(o.t - rect.t) < 0.5 && Math.abs(o.w - rect.w) < 0.5 && Math.abs(o.h - rect.h) < 0.5);
+    if (!same || vw !== this.state.vw || vh !== this.state.vh) this.setState({ rect, instant: !!instant, vw, vh });
+  }
+  reveal(el) {
+    this._quietUntil = Date.now() + 300;
+    let p = el.parentElement;
+    while (p && p !== document.body && p !== document.documentElement) {
+      const cs = getComputedStyle(p);
+      const sx = /(auto|scroll)/.test(cs.overflowX) && p.scrollWidth > p.clientWidth + 1, sy = /(auto|scroll)/.test(cs.overflowY) && p.scrollHeight > p.clientHeight + 1;
+      if (sx || sy) {
+        const pr = p.getBoundingClientRect(), r = el.getBoundingClientRect();
+        if (sx) { if (r.left < pr.left + 12) p.scrollLeft -= pr.left + 12 - r.left; else if (r.right > pr.right - 12) p.scrollLeft += Math.min(r.right - pr.right + 12, r.left - pr.left - 12); }
+        if (sy) { if (r.top < pr.top + 12) p.scrollTop -= pr.top + 12 - r.top; else if (r.bottom > pr.bottom - 12) p.scrollTop += Math.min(r.bottom - pr.bottom + 12, r.top - pr.top - 12); }
+      }
+      p = p.parentElement;
+    }
+    const vw = window.innerWidth, vh = window.innerHeight, z = this._safe || { top: 0, bottom: 0 }, VT = z.top + 8, VB = vh - z.bottom - 8;
+    const r = el.getBoundingClientRect(), need = (this.state.bh || 230) + 64, W = Math.min(360, vw - 24);
+    const inView = r.top >= VT && r.bottom <= VB, side = vw >= 640 && Math.max(vw - r.right, r.left) >= W + 90;
+    const room = side || Math.max(r.top - VT, VB - r.bottom) >= need;
+    if (!inView || !room) window.scrollTo(0, Math.max(0, window.scrollY + r.top - (VT + clamp(VB - VT - r.height - need, 8, 96))));
+  }
+
+  renderVals() {
+    const s = this.state, steps = s.steps || [], n = steps.length, i = Math.min(s.i, Math.max(0, n - 1)), st = steps[i] || {}, red = reduced(), run = s.phase === 'run';
+    const vw = s.vw, vh = s.vh, narrow = vw < 640, W = narrow ? vw - 24 : Math.min(360, vw - 24), bh = s.bh || 230, pad = st.pad != null ? st.pad : 8, isLast = n > 0 && i === n - 1;
+    let hole = null;
+    if (s.rect) { const l = clamp(s.rect.l - pad, 4, vw - 4), t = clamp(s.rect.t - pad, 4, vh - 4), r = clamp(s.rect.l + s.rect.w + pad, 4, vw - 4), b = clamp(s.rect.t + s.rect.h + pad, 4, vh - 4); if (r - l > 2 && b - t > 2) hole = { l, t, w: r - l, h: b - t }; }
+    let bl, bt, bx, by;
+    const z = s.safe || { top: 0, bottom: 0 }, VT = z.top + 8, VB = vh - z.bottom - 8, tight = VB - VT < 520;
+    const bs = hole ? (tight ? 48 : 60) : (tight ? 72 : 92);
+    if (!hole) { bl = (vw - W) / 2; bt = clamp((VT + VB - bh) / 2 + bs / 2, VT + bs - 8, Math.max(VT + bs - 8, VB - bh)); bx = vw / 2 - bs / 2; by = bt - bs + 8; }
+    else if (narrow) { const up = hole.t + hole.h / 2 > (VT + VB) / 2; bl = 12; bt = up ? VT + bs - 8 : VB - bh; bx = 24; by = bt - bs + 8; }
+    else {
+      const below = VB - (hole.t + hole.h), above = hole.t - VT, right = vw - (hole.l + hole.w), left = hole.l, need = bh + bs, side = W + bs + 30;
+      const ax = clamp(hole.l + Math.min(hole.w / 2, 110) - bs / 2, 8, vw - bs - 8);
+      const vPlace = (down) => {
+        bx = ax; bl = clamp(bx - 22, 12, vw - W - 12);
+        if (down) { by = hole.t + hole.h + 4; bt = clamp(by + bs - 10, VT, VB - bh); by = Math.min(by, bt - bs + 10); }
+        else { by = hole.t - bs - 4; bt = clamp(by + 10 - bh, VT, VB - bh); by = Math.max(by, bt + bh - 10); }
+      };
+      if (below >= need) vPlace(true);
+      else if (above >= need) vPlace(false);
+      else if (right >= side) { bx = hole.l + hole.w + 10; bl = bx + bs + 4; bt = clamp(hole.t + Math.min(hole.h / 2, 90) - 44, VT, VB - bh); by = bt + 6; }
+      else if (left >= side) { bx = hole.l - 10 - bs; bl = bx - 4 - W; bt = clamp(hole.t + Math.min(hole.h / 2, 90) - 44, VT, VB - bh); by = bt + 6; }
+      else if (hole.h < 160) vPlace(below >= above);
+      else { bt = clamp(hole.t + hole.h - bh - 20, VT + bs, VB - bh); bl = clamp(hole.l + hole.w - W - 20, 12, vw - W - 12); bx = bl + 18; by = bt - bs + 10; }
+    }
+    const moveT = s.instant || red ? '' : `left .5s ${EASE}, top .5s ${EASE}, width .5s ${EASE}, height .5s ${EASE}, border-radius .5s ${EASE}, `;
+    const H = hole || { l: vw / 2, t: vh / 2, w: 0, h: 0 }, rad = hole ? (st.radius != null ? st.radius : 12) : 999, on1 = hole && run ? 1 : 0;
+    const spotSt = { position: 'fixed', left: H.l, top: H.t, width: H.w, height: H.h, borderRadius: rad, zIndex: Z + 1, pointerEvents: 'none',
+      boxShadow: `0 0 0 2px rgba(255,95,0,${0.95 * on1}), 0 0 0 7px rgba(255,95,0,${0.18 * on1}), 0 0 0 200vmax rgba(15,23,42,${run ? 0.56 : 0})`, transition: moveT + 'box-shadow .35s ease' };
+    const ringEl = hole && run && !red ? React.createElement('div', { key: 'pt-ring-' + i, 'aria-hidden': 'true', style: { position: 'fixed', left: H.l - 4, top: H.t - 4, width: H.w + 8, height: H.h + 8, boxSizing: 'border-box', borderRadius: rad + 4, border: '2px solid rgba(255,95,0,.75)', zIndex: Z + 1, pointerEvents: 'none', opacity: 0, animation: 'pt-ring 1.3s ease-out .45s 2', transition: moveT ? moveT.replace(/, $/, '') : 'none' } }) : null;
+    const from = s.from || { x: vw - 80, y: vh - 80 }, talk = run && (s.typing || s.speaking);
+    const bp = run ? { x: bx, y: by, w: bs, o: 1 } : { x: from.x, y: from.y, w: 34, o: 0 };
+    const img = !run || isLast || (!hole && i === 0) ? BOT.happy : talk ? BOT.talk : BOT.idle;
+    const botEl = React.createElement('div', { key: 'pt-bot', 'aria-hidden': 'true', style: { position: 'fixed', left: bp.x, top: bp.y, width: bp.w, height: bp.w, zIndex: Z + 4, pointerEvents: 'none', opacity: bp.o, transition: s.instant || red ? 'opacity .3s ease' : `left .7s ${HOP}, top .7s ${HOP}, width .4s ${EASE}, height .4s ${EASE}, opacity .3s ease` } },
+      React.createElement('img', { src: img, alt: '', draggable: false, style: { display: 'block', width: '100%', height: '100%', objectFit: 'contain', filter: 'drop-shadow(0 10px 14px rgba(15,23,42,.3))', animation: red ? 'none' : talk ? 'pt-talk .5s ease-in-out infinite' : 'pt-bob 2.6s ease-in-out infinite' } }));
+    const bubbleSt = { position: 'fixed', left: bl, top: bt, width: W, zIndex: Z + 3, boxSizing: 'border-box', padding: '14px 16px', borderRadius: 16, border: '1px solid #FFE4D1', background: '#ffffff', color: 'hsl(0 0% 4%)', textAlign: 'left', outline: 'none', pointerEvents: 'auto',
+      boxShadow: '0 24px 48px -12px rgba(15,23,42,.42), 0 8px 18px -8px rgba(15,23,42,.2)', opacity: run ? 1 : 0, transform: run ? 'none' : 'translateY(8px) scale(.98)',
+      transition: (s.instant || red ? '' : `left .55s ${EASE}, top .55s ${EASE}, `) + 'opacity .3s ease, transform .3s ease' };
+    const segs = []; let left = s.typed;
+    segsOf(s.text).forEach((g) => { const base = g.b ? { fontWeight: 600, color: 'hsl(0 0% 4%)' } : {}; const vis = g.t.slice(0, Math.max(0, left)), rest = g.t.slice(vis.length); left -= g.t.length; if (vis) segs.push({ t: vis, st: base }); if (rest) segs.push({ t: rest, st: Object.assign({}, base, { opacity: 0 }) }); });
+    const paused = !s.playing || s.hover;
+    const barEl = React.createElement('div', { key: 'pt-bar-' + s.holdKey, style: { position: 'absolute', inset: 0, borderRadius: 99, background: P, transformOrigin: 'left center', transform: s.holding && !red ? undefined : 'scaleX(0)', animation: s.holding && !red ? `pt-fill ${s.holdMs}ms linear forwards` : 'none', animationPlayState: paused ? 'paused' : 'running' } });
+    return {
+      on: n > 0, spotSt, ringEl, botEl, bubbleRef: this.bubbleRef, bubbleSt,
+      hoverOn: () => { if (!this.state.hover) this.setState({ hover: true }); }, hoverOff: () => { if (this.state.hover) this.setState({ hover: false }); },
+      stepL: (st.choices && st.choices.length) ? 'Page guide' : ((i + 1) + ' of ' + n),
+      dots: steps.map((_, k) => ({ st: { flex: 'none', height: 6, width: k === i ? 18 : 6, borderRadius: 99, background: k === i ? P : k < i ? 'rgba(255,95,0,.45)' : '#FFE2CC', transition: 'width .3s ease, background-color .3s ease' } })),
+      voice: s.voice, voiceL: s.voice ? 'Stop reading aloud' : 'Read aloud', voiceIc: ICO(s.voice ? 'volume-2' : 'volume-x'),
+      voiceSt: { width: 30, height: 30, flex: 'none', display: 'grid', placeItems: 'center', border: 0, borderRadius: 8, background: s.voice ? 'rgba(255,95,0,.1)' : 'transparent', color: s.voice ? '#C2410C' : 'hsl(0 0% 36%)', cursor: 'pointer' },
+      toggleVoice: () => this.toggleVoice(),
+      playL: s.playing ? 'Pause auto-play' : 'Play automatically', playIc: ICO(s.playing ? 'pause' : 'play'), togglePlay: () => this.setState({ playing: !this.state.playing }),
+      close: () => this.close(), title: s.title, segs, liveText: s.liveText, skipTyping: () => this.skipTyping(), barEl,
+      notLast: !isLast || !!(st.choices && st.choices.length), stepNav: !isLast && !(st.choices && st.choices.length), isLast: isLast && !(st.choices && st.choices.length), isFirst: i === 0,
+      backSt: { height: 34, padding: '0 12px', border: '1px solid #FFF1E8', borderRadius: 8, background: 'hsl(0 0% 98%)', color: 'hsl(0 0% 4%)', fontSize: 13, fontWeight: 500, fontFamily: 'inherit', cursor: i === 0 ? 'default' : 'pointer', opacity: i === 0 ? 0.45 : 1, whiteSpace: 'nowrap' },
+      back: () => this.back(), next: () => this.next(), nextL: i === 0 ? 'Let\u2019s go' : 'Next', hasChoices: !!(st.choices && st.choices.length), noChoices: !(st.choices && st.choices.length),
+      ch1: () => this.pick((st.choices || [])[0]), ch1L: ((st.choices || [])[0] || {}).label || '', ch1St: { display: 'flex', width: '100%', justifyContent: 'center', alignItems: 'center', height: 40, padding: '0 14px', border: 0, borderRadius: 8, background: '#FF5F00', color: '#ffffff', fontSize: 13, fontWeight: 600, fontFamily: 'inherit', cursor: 'pointer', whiteSpace: 'nowrap' }, hasCh2: !!(st.choices && st.choices[1]), ch2: () => this.pick((st.choices || [])[1]), ch2L: ((st.choices || [])[1] || {}).label || '', ch2St: { display: 'flex', width: '100%', justifyContent: 'center', alignItems: 'center', height: 40, padding: '0 12px', border: '1px solid rgba(255,95,0,.45)', borderRadius: 8, background: '#ffffff', color: '#C2410C', fontSize: 13, fontWeight: 600, fontFamily: 'inherit', cursor: 'pointer', whiteSpace: 'nowrap' },
+      ask: () => { this._askAfter = true; this.close(); }, replay: () => this.go(0, 1),
+    };
+  }
+}
+</script>
+</body>
+</html>

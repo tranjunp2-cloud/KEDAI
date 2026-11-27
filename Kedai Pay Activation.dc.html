@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>@keyframes kpaSpin{to{transform:rotate(360deg)}}</style>
+</helmet>
+<div onClick="{{ backdrop }}" style="position:fixed;inset:0;z-index:96;background:rgba(16,24,40,.45);display:flex;align-items:center;justify-content:center;padding:24px 24px 76px;font-family:'Be Vietnam Pro',Inter,system-ui,sans-serif;font-size:14px;line-height:1.5">
+<div onClick="{{ stop }}" role="dialog" aria-modal="true" aria-labelledby="kpa-title" style="width:100%;max-width:520px;max-height:calc(100vh - 110px);overflow:auto;background:var(--surface,#FFFFFF);color:var(--text2,#334155);border-radius:18px;box-shadow:0 24px 48px -12px rgba(16,24,40,.3)">
+<div style="padding:22px 24px 0;display:flex;align-items:flex-start;gap:12px">
+<span style="width:40px;height:40px;flex:none;border-radius:11px;background:rgba(255,95,0,.12);color:var(--acc-text,#C2410C);display:flex;align-items:center;justify-content:center"><dc-import name="Icon" n="shield-check" s="20" hint-size="20px,20px"></dc-import></span>
+<div style="flex:1;min-width:0"><div id="kpa-title" style="font:700 18px/1.3 'Be Vietnam Pro',Inter,sans-serif;color:var(--text,#002D62)">Activate online payments</div><div style="margin-top:2px;font-size:13px;color:var(--muted,#64748B);text-wrap:pretty">So customers can pay by FPX, DuitNow QR, card and e-wallet. About 5 minutes.</div></div>
+<button onClick="{{ close }}" aria-label="Close" style="flex:none;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--muted,#64748B);display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:var(--surface2,#F1F5F9)"><dc-import name="Icon" n="x" s="18" hint-size="18px,18px"></dc-import></button>
+</div>
+
+<sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}">
+<ol aria-label="Steps" style="list-style:none;margin:18px 24px 0;padding:0;display:flex;align-items:center;gap:8px;font-size:12.5px">
+<sc-for list="{{ steps }}" as="p" hint-placeholder-count="3"><li style="display:flex;align-items:center;gap:8px;flex:1;min-width:0"><span style="{{ p.dotSt }}">{{ p.mark }}</span><span style="{{ p.lSt }}">{{ p.l }}</span><sc-if value="{{ p.line }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:10px;height:2px;border-radius:2px;background:var(--line,#E4E7EC)"></span></sc-if></li></sc-for>
+</ol>
+<div style="padding:20px 24px 4px">
+<sc-if value="{{ isS1 }}" hint-placeholder-val="{{ true }}">
+<div style="font-weight:600;color:var(--text,#002D62)">Who receives the money?</div>
+<div role="radiogroup" aria-label="Account type" style="margin-top:10px;display:grid;gap:10px">
+<sc-for list="{{ types }}" as="t" hint-placeholder-count="2">
+<button role="radio" aria-checked="{{ t.on }}" onClick="{{ t.pick }}" style="{{ t.st }}"><span style="{{ t.icSt }}"><dc-import name="Icon" n="{{ t.ic }}" s="18" hint-size="18px,18px"></dc-import></span><span style="flex:1;min-width:0;text-align:left"><span style="display:block;font-weight:600;color:var(--text,#002D62)">{{ t.l }}</span><span style="display:block;font-size:12.5px;color:var(--muted,#64748B);text-wrap:pretty">{{ t.d }}</span></span><span style="{{ t.radioSt }}"></span></button>
+</sc-for>
+</div>
+<sc-if value="{{ typeErr }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;font-size:12.5px;color:var(--bad,#B42318)">Choose one to continue.</div></sc-if>
+</sc-if>
+
+<sc-if value="{{ isS2 }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;gap:16px">
+<div><label for="kpa-name" style="display:block;font-size:12.5px;font-weight:500;color:var(--text2,#344054)">{{ nameL }}</label><input id="kpa-name" value="{{ name }}" onChange="{{ onName }}" autoComplete="name" style="{{ nameSt }}"><sc-if value="{{ nameErr }}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px;font-size:12px;color:var(--bad,#B42318)">{{ nameErrL }}</div></sc-if></div>
+<div><label for="kpa-id" style="display:block;font-size:12.5px;font-weight:500;color:var(--text2,#344054)">{{ idL }}</label><input id="kpa-id" value="{{ idNo }}" onChange="{{ onId }}" inputMode="numeric" placeholder="{{ idPh }}" style="{{ idSt }}"><div style="margin-top:6px;font-size:12px;color:var(--muted,#64748B)">{{ idHint }}</div><sc-if value="{{ idErr }}" hint-placeholder-val="{{ false }}"><div style="margin-top:2px;font-size:12px;color:var(--bad,#B42318)">{{ idErrL }}</div></sc-if></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isS3 }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;gap:16px">
+<div><label for="kpa-bank" style="display:block;font-size:12.5px;font-weight:500;color:var(--text2,#344054)">Bank</label><select id="kpa-bank" value="{{ bank }}" onChange="{{ onBank }}" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;height:42px;padding:0 10px;border:1px solid var(--line,#D0D5DD);border-radius:10px;background:var(--input,#FFFFFF);color:var(--text,#002D62);font:500 14px/1 'Be Vietnam Pro',Inter,sans-serif;outline:none;cursor:pointer"><sc-for list="{{ banks }}" as="b" hint-placeholder-count="6"><option value="{{ b }}">{{ b }}</option></sc-for></select></div>
+<div><label for="kpa-acc" style="display:block;font-size:12.5px;font-weight:500;color:var(--text2,#344054)">Account number</label><input id="kpa-acc" value="{{ acc }}" onChange="{{ onAcc }}" inputMode="numeric" style="{{ accSt }}"><sc-if value="{{ accErr }}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px;font-size:12px;color:var(--bad,#B42318)">Enter the account number, digits only.</div></sc-if></div>
+<div><div style="font-size:12.5px;font-weight:500;color:var(--text2,#344054)">Account holder</div><div style="margin-top:6px;min-height:42px;box-sizing:border-box;padding:10px 12px;border-radius:10px;background:var(--surface2,#F2F4F7);color:var(--text,#002D62);font-weight:500">{{ holder }}</div><div style="margin-top:6px;font-size:12px;color:var(--muted,#64748B);text-wrap:pretty">The account must be in the name on your {{ docL }}, or payouts can’t be sent.</div></div>
+<label style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line,#E4E7EC);border-radius:12px;cursor:pointer"><input type="checkbox" checked="{{ manual }}" onChange="{{ toggleManual }}" style="flex:none;width:16px;height:16px;margin:2px 0 0;accent-color:#FF5F00"><span style="min-width:0"><span style="display:block;font-weight:600;color:var(--text,#002D62)">Accept bank transfers while you wait</span><span style="display:block;font-size:12.5px;color:var(--muted,#64748B);text-wrap:pretty">Buyers pay by bank transfer or DuitNow QR to this account and upload proof; you tap “Payment received”.</span></span></label>
+</div>
+</sc-if>
+</div>
+<div style="padding:16px 24px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+<sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><button onClick="{{ back }}" style="height:40px;padding:0 16px;border:1px solid var(--line,#D0D5DD);border-radius:10px;background:var(--surface,#FFFFFF);color:var(--text2,#344054);font:600 13.5px/1 'Be Vietnam Pro',Inter,sans-serif;cursor:pointer">Back</button></sc-if>
+<sc-if value="{{ noBack }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:var(--muted,#64748B)">Your details are only used to verify you.</span></sc-if>
+<button onClick="{{ next }}" style="{{ nextSt }}"><sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span style="width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#FFFFFF;animation:kpaSpin .8s linear infinite"></span></sc-if>{{ nextL }}<sc-if value="{{ showArrow }}" hint-placeholder-val="{{ true }}"><dc-import name="Icon" n="arrow-right" s="15" hint-size="15px,15px"></dc-import></sc-if></button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="padding:20px 24px 22px">
+<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:6px 0 2px">
+<span style="width:52px;height:52px;border-radius:50%;background:#16A34A;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><dc-import name="Icon" n="check" s="26" hint-size="26px,26px"></dc-import></span>
+<div style="font:700 18px/1.3 'Be Vietnam Pro',Inter,sans-serif;color:var(--text,#002D62)">Submitted for review</div>
+<div style="max-width:380px;font-size:13.5px;color:var(--text2,#334155);text-wrap:pretty">Usually approved within 1–2 working days. We’ll email {{ email }} when online payments are live.</div>
+</div>
+<div style="margin-top:16px;display:grid;gap:8px;padding:12px 14px;border-radius:12px;background:var(--surface2,#F2F4F7);font-size:13px">
+<div style="display:flex;justify-content:space-between;gap:12px"><span style="color:var(--muted,#64748B)">Account</span><span style="font-weight:600;color:var(--text,#002D62);text-align:right">{{ holder }} · {{ typeL }}</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px"><span style="color:var(--muted,#64748B)">Payouts to</span><span style="font-weight:600;color:var(--text,#002D62);text-align:right">{{ bank }} •••• {{ last4 }}</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px"><span style="color:var(--muted,#64748B)">Until approved</span><span style="font-weight:600;color:var(--text,#002D62);text-align:right">{{ meanwhileL }}</span></div>
+</div>
+<button onClick="{{ close }}" style="margin-top:18px;width:100%;height:44px;border:0;border-radius:12px;background:var(--cta,#FF5F00);color:#FFFFFF;font:600 14.5px/1 'Be Vietnam Pro',Inter,sans-serif;cursor:pointer">Done</button>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;720px&quot;},&quot;email&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;aina@kakaina.my&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;onClose&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;},&quot;onSubmit&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(r: { type: string; name: string; bank: string; last4: string; manual: boolean }) =&gt; void&quot;}}">
+const TYPES = [['individual', 'Individual', 'You sell under your own name. Have your MyKad ready.', 'user'], ['business', 'Registered business', 'Enterprise, partnership or Sdn Bhd registered with SSM.', 'building-2']];
+const BANKS = ['Maybank', 'CIMB Bank', 'Public Bank', 'RHB Bank', 'Hong Leong Bank', 'AmBank', 'Bank Islam', 'Bank Rakyat', 'BSN', 'Affin Bank', 'Alliance Bank', 'OCBC Bank', 'UOB Malaysia', 'HSBC Bank', 'Standard Chartered', 'GXBank'];
+const DEMO = { individual: { name: 'Nur Aina binti Ahmad', id: '900101-14-5678' }, business: { name: 'Kedai Kak Aina Enterprise', id: '202301234567' } };
+const digits = (v) => String(v || '').replace(/\D/g, '');
+
+class Component extends DCLogic {
+  state = { step: 1, type: '', name: '', idNo: '', bank: 'Maybank', acc: '5123 4567 4321', manual: true, tried: {}, busy: false, done: false };
+  componentDidMount() { this._key = (e) => { if (e.key === 'Escape' && !this.state.busy) this.close(); }; window.addEventListener('keydown', this._key); }
+  componentWillUnmount() { window.removeEventListener('keydown', this._key); clearTimeout(this._t); }
+  close() { const f = this.props.onClose; if (typeof f === 'function') f(); }
+  errs(step) {
+    const s = this.state, e = {};
+    if (step === 1 && !s.type) e.type = 1;
+    if (step === 2) { if (s.name.trim().length < 3) e.name = 1; if (digits(s.idNo).length !== 12) e.id = 1; }
+    if (step === 3) { const n = digits(s.acc).length; if (n < 8 || n > 17) e.acc = 1; }
+    return e;
+  }
+  next() {
+    const s = this.state;
+    if (s.busy) return;
+    if (Object.keys(this.errs(s.step)).length) return this.setState({ tried: { ...s.tried, [s.step]: true } });
+    if (s.step < 3) return this.setState({ step: s.step + 1 });
+    this.setState({ busy: true });
+    this._t = setTimeout(() => {
+      const r = { type: s.type, name: s.name.trim(), bank: s.bank, last4: digits(s.acc).slice(-4), manual: s.manual };
+      this.setState({ busy: false, done: true });
+      const f = this.props.onSubmit;
+      if (typeof f === 'function') f(r);
+    }, 1200);
+  }
+  pickType(t) { this.setState((x) => (x.type === t ? null : { type: t, name: DEMO[t].name, idNo: DEMO[t].id, tried: {} })); }
+  renderVals() {
+    const s = this.state, e = this.errs(s.step), bad = (k) => !!(s.tried[s.step] && e[k]), biz = s.type === 'business', font = "'Be Vietnam Pro',Inter,sans-serif", valid = !Object.keys(e).length;
+    const field = (err) => ({ display: 'block', width: '100%', boxSizing: 'border-box', marginTop: 6, height: 42, padding: '0 12px', border: '1px solid ' + (err ? '#F04438' : 'var(--line,#D0D5DD)'), borderRadius: 10, background: 'var(--input,#FFFFFF)', color: 'var(--text,#002D62)', font: '500 14px/1 ' + font, outline: 'none' });
+    const steps = ['Account type', 'Your details', 'Payout bank'].map((l, i) => {
+      const n = i + 1, st = s.done || s.step > n ? 'done' : s.step === n ? 'cur' : 'todo';
+      return { l, line: i < 2, mark: st === 'done' ? '✓' : String(n),
+        dotSt: { flex: 'none', width: 22, height: 22, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11.5, fontWeight: 700, boxSizing: 'border-box', background: st === 'done' ? '#16A34A' : st === 'cur' ? '#FF5F00' : 'transparent', color: st === 'todo' ? 'var(--muted,#64748B)' : '#FFFFFF', border: st === 'todo' ? '1px solid var(--line,#D0D5DD)' : '0' },
+        lSt: { minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', fontWeight: st === 'cur' ? 600 : 500, color: st === 'todo' ? 'var(--muted,#64748B)' : 'var(--text,#002D62)' } };
+    });
+    const types = TYPES.map(([id, l, d, ic]) => {
+      const on = s.type === id;
+      return { l, d, ic, on, pick: () => this.pickType(id),
+        st: { width: '100%', display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', borderRadius: 12, border: '1px solid ' + (on ? 'rgba(255,95,0,.55)' : bad('type') ? '#F04438' : 'var(--line,#E4E7EC)'), background: on ? 'rgba(255,95,0,.06)' : 'var(--surface,#FFFFFF)', boxShadow: on ? '0 0 0 3px rgba(255,95,0,.08)' : 'none', cursor: 'pointer', font: 'inherit', color: 'inherit', transition: 'border-color .15s, background .15s, box-shadow .15s' },
+        icSt: { flex: 'none', width: 36, height: 36, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', background: on ? 'rgba(255,95,0,.12)' : 'var(--surface2,#F2F4F7)', color: on ? 'var(--acc-text,#C2410C)' : 'var(--muted,#64748B)' },
+        radioSt: { flex: 'none', width: 18, height: 18, borderRadius: '50%', boxSizing: 'border-box', border: on ? '5px solid #FF5F00' : '1.5px solid var(--track,#D0D5DD)', background: 'var(--surface,#FFFFFF)' } };
+    });
+    return {
+      close: () => this.close(), backdrop: () => { if (!this.state.busy) this.close(); }, stop: (ev) => ev.stopPropagation(),
+      isForm: !s.done, isDone: s.done, isS1: s.step === 1, isS2: s.step === 2, isS3: s.step === 3,
+      steps, types, typeErr: bad('type'),
+      nameL: biz ? 'Business name (as registered with SSM)' : 'Full name (as on MyKad)', name: s.name, onName: (ev) => this.setState({ name: ev.target.value }), nameSt: field(bad('name')), nameErr: bad('name'),
+      nameErrL: biz ? 'Enter the business name as registered with SSM.' : 'Enter your full name as on your MyKad.',
+      idL: biz ? 'SSM registration number' : 'MyKad number', idNo: s.idNo, onId: (ev) => this.setState({ idNo: ev.target.value }), idSt: field(bad('id')), idErr: bad('id'),
+      idPh: biz ? '202301234567' : '900101-14-5678', idHint: biz ? '12 digits, on your SSM certificate' : '12 digits, on the front of your MyKad',
+      idErrL: biz ? 'Enter the 12-digit SSM number, e.g. 202301234567.' : 'Enter the 12-digit MyKad number, e.g. 900101-14-5678.',
+      banks: BANKS, bank: s.bank, onBank: (ev) => this.setState({ bank: ev.target.value }), acc: s.acc, onAcc: (ev) => this.setState({ acc: ev.target.value }), accSt: field(bad('acc')), accErr: bad('acc'),
+      holder: s.name.trim() || (biz ? 'Business name' : 'Your name'), docL: biz ? 'SSM certificate' : 'MyKad',
+      manual: s.manual, toggleManual: () => this.setState((x) => ({ manual: !x.manual })),
+      canBack: s.step > 1, noBack: s.step === 1, back: () => { if (!this.state.busy) this.setState((x) => ({ step: Math.max(1, x.step - 1) })); },
+      next: () => this.next(), busy: s.busy, showArrow: !s.busy && s.step < 3, nextL: s.busy ? 'Submitting…' : s.step === 3 ? 'Submit for review' : 'Continue',
+      nextSt: { height: 40, padding: '0 18px', display: 'flex', alignItems: 'center', gap: 8, border: 0, borderRadius: 10, cursor: 'pointer', font: '600 13.5px/1 ' + font, background: valid ? 'var(--cta,#FF5F00)' : 'var(--surface2,#E4E7EC)', color: valid ? '#FFFFFF' : 'var(--muted,#64748B)', transition: 'background .2s, color .2s' },
+      email: this.props.email || 'aina@kakaina.my', typeL: biz ? 'Business' : 'Individual', last4: digits(s.acc).slice(-4),
+      meanwhileL: s.manual ? 'Bank transfer and DuitNow QR' : 'No online payments',
+    };
+  }
+}
+</script>
+</body>
+</html>

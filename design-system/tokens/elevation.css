@@ -1,0 +1,12 @@
+/* Kedai Hub DS — shadows, overlays, motion. */
+:root {
+  --shadow-xs: 0 1px 2px rgba(16,24,40,.06);
+  --shadow-popover: 0 24px 48px -12px rgba(16,24,40,.2), 0 8px 16px -8px rgba(16,24,40,.1);
+  --shadow-nudge: 0 18px 40px -12px rgba(16,24,40,.28), 0 4px 10px -4px rgba(16,24,40,.12);
+  --shadow-drawer: -24px 0 48px -24px rgba(16,24,40,.25);
+  --shadow-cta: 0 12px 28px rgba(255,95,0,.28);
+  --shadow-modal-dark: 0 24px 60px rgba(0,0,0,.5);
+  --ring-focus: 0 0 0 3px rgba(255,95,0,.25);
+  --ease-out: cubic-bezier(.32,.72,0,1); --ease-std: ease-out;
+  --dur-fast: 120ms; --dur-base: 200ms; --dur-drawer: 260ms;
+}

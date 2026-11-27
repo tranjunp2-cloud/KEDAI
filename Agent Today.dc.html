@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./daily-tasks.js"></script>
+<script src="./dw-voice.js"></script>
+<style>
+@keyframes at-talk{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2px) rotate(-3deg)}75%{transform:translateY(-1px) rotate(3deg)}}
+@keyframes at-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes at-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){[data-at] *{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div data-at="1" style="display:grid;gap:16px;min-width:0;color:var(--ech-ag-ink);font-size:13.5px;line-height:1.5">
+
+<section aria-labelledby="at-greet" style="display:grid;gap:10px;min-width:0">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="width:40px;height:40px;flex:none">{{ botEl }}</span>
+<div style="flex:1;min-width:0"><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ech-ag-indigo)">Daily briefing</div><div style="font-size:12px;color:var(--ech-ag-ink-3)">{{ dateL }}</div></div>
+<button type="button" onClick="{{ toggleListen }}" aria-pressed="{{ listening }}" aria-label="{{ listenL }}" title="{{ listenL }}" style="{{ listenSt }}" style-hover="background:var(--ech-ag-quiet);color:var(--ech-ag-ink)"><span style="display:block;width:15px;height:15px;background-color:currentColor;mask:url({{ listenIc }}) center/contain no-repeat"></span></button>
+<button type="button" onClick="{{ replay }}" aria-label="Play the briefing again" title="Play the briefing again" style="width:30px;height:30px;flex:none;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--ech-ag-ink-3);cursor:pointer" style-hover="background:var(--ech-ag-quiet);color:var(--ech-ag-ink)"><span style="display:block;width:15px;height:15px;background-color:currentColor;mask:url(assets/icons/rotate-ccw.svg) center/contain no-repeat"></span></button>
+</div>
+<h2 id="at-greet" style="margin:0;font-size:17px;font-weight:700;line-height:1.3;color:var(--ech-ag-ink)">{{ greet }}</h2>
+<div aria-hidden="true" onClick="{{ skip }}" style="display:grid;gap:8px">
+<sc-for list="{{ paras }}" as="p" hint-placeholder-count="3"><p style="margin:0;font-size:13.5px;line-height:1.6;color:var(--ech-ag-ink-2);text-wrap:pretty"><sc-for list="{{ p.segs }}" as="g" hint-placeholder-count="1"><span style="{{ g.st }}">{{ g.t }}</span></sc-for></p></sc-for>
+</div>
+<p aria-live="polite" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">{{ liveText }}</p>
+<div style="{{ kpiGridSt }}">
+<sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4"><button type="button" onClick="{{ goAnalytics }}" title="Open Analytics" style="display:grid;gap:1px;min-width:0;padding:8px 10px;border:1px solid var(--ech-ag-divider-strong);border-radius:10px;background:var(--ech-ag-surface);color:var(--ech-ag-ink);font:inherit;text-align:left;cursor:pointer" style-hover="border-color:var(--ech-ag-indigo)"><span style="font-size:11.5px;color:var(--ech-ag-ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ k.l }}</span><span style="display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px"><span style="font-size:15px;font-weight:700;font-variant-numeric:tabular-nums">{{ k.v }}</span><sc-if value="{{ k.hasD }}" hint-placeholder-val="{{ true }}"><span style="{{ k.dSt }}">{{ k.d }}</span></sc-if></span></button></sc-for>
+</div>
+<p style="margin:0;display:flex;align-items:flex-start;gap:6px;font-size:12px;line-height:1.45;color:var(--ech-ag-ink-3)"><span style="margin-top:2px;display:block;width:13px;height:13px;flex:none;background-color:#16a34a;mask:url(assets/icons/circle-check.svg) center/contain no-repeat"></span><span style="text-wrap:pretty">{{ receipt }}</span></p>
+</section>
+
+<section aria-labelledby="at-tasks" style="{{ tasksSecSt }}">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px">
+<h3 id="at-tasks" style="margin:0;flex:1 1 auto;font-size:14px;font-weight:700;color:var(--ech-ag-ink)">{{ tasksT }}</h3>
+<sc-if value="{{ canBulk }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ openBulk }}" style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:0;border-radius:8px;background:var(--ech-ag-indigo);color:var(--ech-ag-on-indigo);font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap" style-hover="filter:brightness(1.06)"><span style="display:block;width:14px;height:14px;background-color:currentColor;mask:url(assets/icons/sparkles.svg) center/contain no-repeat"></span>{{ bulkL }}</button></sc-if>
+</div>
+<sc-if value="{{ hasProgress }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ech-ag-ink-3)"><span aria-hidden="true" style="display:block;flex:1;height:5px;border-radius:99px;background:var(--ech-ag-quiet);overflow:hidden"><span style="{{ progressSt }}"></span></span><span style="font-variant-numeric:tabular-nums;white-space:nowrap">{{ progressL }}</span></div></sc-if>
+
+<sc-if value="{{ bulkOpen }}" hint-placeholder-val="{{ false }}">
+<div role="region" aria-label="Tasks Kedai AI will do" style="padding:12px;border:1px solid color-mix(in srgb, var(--ech-ag-indigo) 40%, transparent);border-radius:12px;background:color-mix(in srgb, var(--ech-ag-indigo) 6%, var(--ech-ag-surface))">
+<b style="display:block;font-size:13px;font-weight:600">{{ bulkT }}</b>
+<ol style="margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px">
+<sc-for list="{{ bulkRows }}" as="b" hint-placeholder-count="3"><li style="display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;font-size:12.5px;line-height:1.45"><span style="display:flex;height:18px;align-items:center"><span style="{{ b.icSt }}"></span></span><span style="min-width:0"><span style="display:block;font-weight:600">{{ b.t }}</span><span style="display:block;color:var(--ech-ag-ink-3);text-wrap:pretty">{{ b.d }}</span></span></li></sc-for>
+</ol>
+<sc-if value="{{ bulkIsPlan }}" hint-placeholder-val="{{ true }}"><div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px"><button type="button" onClick="{{ runBulk }}" style="height:30px;padding:0 12px;border:0;border-radius:8px;background:var(--ech-ag-indigo);color:var(--ech-ag-on-indigo);font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer" style-hover="filter:brightness(1.06)">Confirm all</button><button type="button" onClick="{{ closeBulk }}" style="height:30px;padding:0 10px;border:1px solid var(--ech-ag-divider-strong);border-radius:8px;background:var(--ech-ag-surface);color:var(--ech-ag-ink);font-size:12.5px;font-weight:500;font-family:inherit;cursor:pointer" style-hover="background:var(--ech-ag-quiet)">Not now</button></div></sc-if>
+</div>
+</sc-if>
+
+<div style="display:grid;gap:8px">
+<sc-for list="{{ tasks }}" as="t" hint-placeholder-count="4">
+<article key="{{ t.key }}" data-task="{{ t.key }}" aria-labelledby="{{ t.hid }}" style="{{ t.cardSt }}">
+<div style="display:flex;gap:10px;padding:12px">
+<span style="{{ t.icSt }}"><span style="display:block;width:16px;height:16px;background-color:currentColor;mask:url({{ t.ic }}) center/contain no-repeat"></span></span>
+<div style="flex:1;min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px"><span style="{{ t.kindSt }}"><span style="display:block;width:11px;height:11px;background-color:currentColor;mask:url({{ t.kindIc }}) center/contain no-repeat"></span>{{ t.kindL }}</span><sc-if value="{{ t.hasDue }}" hint-placeholder-val="{{ false }}"><span style="{{ t.dueSt }}">{{ t.due }}</span></sc-if></div>
+<h4 id="{{ t.hid }}" style="margin:5px 0 0;font-size:13.5px;font-weight:600;line-height:1.35;color:var(--ech-ag-ink)">{{ t.title }}</h4>
+<p style="margin:2px 0 0;font-size:12.5px;line-height:1.45;color:var(--ech-ag-ink-3);text-wrap:pretty">{{ t.why }}</p>
+<sc-if value="{{ t.showActions }}" hint-placeholder-val="{{ true }}"><div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">
+<sc-if value="{{ t.hasPri }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ t.pri }}" disabled="{{ t.priOff }}" style="{{ t.priSt }}" style-hover="filter:brightness(1.06)"><span style="{{ t.priIcSt }}"></span>{{ t.priL }}</button></sc-if>
+<sc-for list="{{ t.secs }}" as="b" hint-placeholder-count="1"><button type="button" onClick="{{ b.go }}" style="display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border:1px solid var(--ech-ag-divider-strong);border-radius:8px;background:var(--ech-ag-surface);color:var(--ech-ag-ink);font-size:12.5px;font-weight:500;font-family:inherit;cursor:pointer;white-space:nowrap" style-hover="background:var(--ech-ag-quiet)"><span style="{{ b.icSt }}"></span>{{ b.l }}</button></sc-for>
+<sc-if value="{{ t.hasPill }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:99px;background:rgba(245,158,11,.14);color:#b45309;font-size:12px;font-weight:600">{{ t.pillL }}</span></sc-if>
+</div></sc-if>
+</div>
+</div>
+<sc-if value="{{ t.showPanel }}" hint-placeholder-val="{{ false }}">
+<div style="{{ t.panelSt }}">
+<b style="display:block;font-size:13px;font-weight:600;color:var(--ech-ag-ink)">{{ t.panelT }}</b>
+<ul style="margin:6px 0 0;padding:0;list-style:none;display:grid;gap:5px">
+<sc-for list="{{ t.steps }}" as="x" hint-placeholder-count="2"><li style="display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;font-size:12.5px;line-height:1.45"><span style="display:flex;height:18px;align-items:center"><span style="{{ x.icSt }}"></span></span><span style="{{ x.tSt }}">{{ x.t }}</span></li></sc-for>
+</ul>
+<sc-if value="{{ t.hasNote }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0 0;font-size:12px;color:var(--ech-ag-ink-3);text-wrap:pretty">{{ t.note }}</p></sc-if>
+<sc-if value="{{ t.isPlan }}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px"><button type="button" onClick="{{ t.approve }}" style="height:30px;padding:0 12px;border:0;border-radius:8px;background:var(--ech-ag-indigo);color:var(--ech-ag-on-indigo);font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap" style-hover="filter:brightness(1.06)">{{ t.approveL }}</button><button type="button" onClick="{{ t.cancel }}" style="height:30px;padding:0 10px;border:1px solid var(--ech-ag-divider-strong);border-radius:8px;background:var(--ech-ag-surface);color:var(--ech-ag-ink);font-size:12.5px;font-weight:500;font-family:inherit;cursor:pointer" style-hover="background:var(--ech-ag-quiet)">Not now</button></div></sc-if>
+<sc-if value="{{ t.isDone }}" hint-placeholder-val="{{ false }}"><div role="status" style="margin-top:8px;display:grid;gap:8px"><span style="display:flex;align-items:flex-start;gap:6px;font-size:12.5px;font-weight:600;color:var(--ech-ag-ink)"><span style="margin-top:2px;display:block;width:14px;height:14px;flex:none;background-color:#16a34a;mask:url(assets/icons/circle-check.svg) center/contain no-repeat"></span><span style="text-wrap:pretty">{{ t.result }}</span></span><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-if value="{{ t.hasView }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ t.view }}" style="height:28px;padding:0 10px;border:1px solid var(--ech-ag-divider-strong);border-radius:8px;background:var(--ech-ag-surface);color:var(--ech-ag-ink);font-size:12px;font-weight:500;font-family:inherit;cursor:pointer" style-hover="background:var(--ech-ag-quiet)">{{ t.viewL }}</button></sc-if><sc-if value="{{ t.canUndo }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ t.undo }}" style="height:28px;padding:0 10px;border:1px solid var(--ech-ag-divider-strong);border-radius:8px;background:var(--ech-ag-surface);color:var(--ech-ag-ink);font-size:12px;font-weight:500;font-family:inherit;cursor:pointer" style-hover="background:var(--ech-ag-quiet)">Undo</button></sc-if></div></div></sc-if>
+</div>
+</sc-if>
+</article>
+</sc-for>
+</div>
+
+<sc-if value="{{ noTasks }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:14px;border:1px dashed var(--ech-ag-divider-strong);border-radius:12px;font-size:13px;color:var(--ech-ag-ink-3);text-align:center">You’re all caught up. I’ll add new tasks here when something comes up.</p></sc-if>
+
+<sc-if value="{{ hasDone }}" hint-placeholder-val="{{ false }}">
+<div style="border:1px solid var(--ech-ag-divider-strong);border-radius:12px;overflow:hidden">
+<button type="button" onClick="{{ toggleDone }}" aria-expanded="{{ doneOpen }}" style="width:100%;display:flex;align-items:center;gap:8px;padding:10px 12px;border:0;background:transparent;color:var(--ech-ag-ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left" style-hover="background:var(--ech-ag-quiet)"><span style="display:block;width:14px;height:14px;flex:none;background-color:#16a34a;mask:url(assets/icons/circle-check.svg) center/contain no-repeat"></span><span style="flex:1;min-width:0">{{ doneL }}</span><span style="{{ doneChevSt }}"></span></button>
+<sc-if value="{{ doneOpen }}" hint-placeholder-val="{{ false }}"><div style="border-top:1px solid var(--ech-ag-divider)"><sc-for list="{{ doneRows }}" as="d" hint-placeholder-count="2"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:9px 12px;border-bottom:1px solid var(--ech-ag-divider)"><span style="flex:1 1 200px;min-width:0"><span style="display:block;font-size:13px;font-weight:500">{{ d.title }}</span><span style="display:block;font-size:12px;color:var(--ech-ag-ink-3);text-wrap:pretty">{{ d.by }}</span></span><sc-if value="{{ d.canUndo }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ d.undo }}" style="height:28px;padding:0 10px;border:1px solid var(--ech-ag-divider-strong);border-radius:8px;background:var(--ech-ag-surface);color:var(--ech-ag-ink);font-size:12px;font-weight:500;font-family:inherit;cursor:pointer" style-hover="background:var(--ech-ag-quiet)">Undo</button></sc-if></div></sc-for></div></sc-if>
+</div>
+</sc-if>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:900},&quot;cfg&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;object&quot;}}">
+const ICO = (n) => 'assets/icons/' + n + '.svg';
+const BOT = 'assets/dan-bot-full-v2.png', GREEN = '#16a34a', AMBER = '#b45309', RED = 'var(--ech-ag-red)', ACC = 'var(--ech-ag-indigo)';
+const reduced = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+const plain = (t) => String(t || '').replace(/\*\*/g, '');
+const segsOf = (t) => String(t || '').split(/(\*\*[^*]+\*\*)/).filter(Boolean).map((x) => (x.indexOf('**') === 0 ? { t: x.slice(2, -2), b: true } : { t: x, b: false }));
+const tint = (c, p) => 'color-mix(in srgb, ' + c + ' ' + (p || 12) + '%, transparent)';
+const TONE = { bad: RED, warn: AMBER, acc: ACC, info: '#2563eb', ok: GREEN };
+const mask = (n, c, size, spin) => ({ display: 'block', flex: 'none', width: size || 14, height: size || 14, backgroundColor: c, WebkitMask: 'url(' + ICO(n) + ') center/contain no-repeat', mask: 'url(' + ICO(n) + ') center/contain no-repeat', animation: spin ? 'at-spin 1s linear infinite' : 'none' });
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.key = 'dw-hb-' + new Date().toISOString().slice(0, 10);
+    let done = []; try { done = JSON.parse(sessionStorage.getItem(this.key + '-done') || '[]'); } catch (e) {}
+    this.timers = []; this.undos = {}; this.snap = {};
+    this.api = { go: (t) => this.go(t), setTk: (id, pt) => this.setTk(id, pt), writeCos: (cos) => this.writeCos(cos) };
+    this.state = { ready: !!window.DWDaily, cos: window.DWDaily ? window.DWDaily.readCos().cos : [], typed: 0, typing: false, listening: false, tk: {}, done, doneOpen: false, bulk: 'closed', bulkIds: [], bulkI: 0 };
+  }
+  P() { return this.props.cfg || this.props; }
+  later(fn, ms) { const t = setTimeout(fn, ms); this.timers.push(t); return t; }
+  componentDidMount() {
+    this.later(() => this.setState({ shown: true }), 80);
+    const start = () => { this.setState({ ready: true, cos: window.DWDaily.readCos().cos }); if (reduced()) this.setState({ typed: 1e9 }); else this.later(() => this.startTyping(), 250); };
+    if (window.DWDaily) start(); else this._iv = setInterval(() => { if (window.DWDaily) { clearInterval(this._iv); start(); } }, 100);
+  }
+  componentWillUnmount() { clearInterval(this._iv); this.timers.forEach(clearTimeout); clearInterval(this._ty); clearTimeout(this._tyEnd); if (this.state.listening && window.DWVoice) window.DWVoice.cancel(); }
+  componentDidUpdate() {
+    const tt = this.P().tiktok || {}, st = this.state.tk.tiktok || {};
+    if (st.phase === 'busy' && tt.on && !tt.busy && !tt.err) this.finish('tiktok', 'tiktok', { title: 'Signed in to TikTok Shop again', result: 'New orders are syncing again', by: 'You' });
+  }
+  go(t) { const P = this.P(); if (t && P.onGo) P.onGo(t); }
+  toast(m) { const P = this.P(); if (m && P.onToast) P.onToast(m); }
+  writeCos(cos) { const n = window.DWDaily.saveCos(cos); this.setState({ cos }); const P = this.P(); if (P.onCarts) P.onCarts({ remind: n }); }
+  saveDone(done) { try { sessionStorage.setItem(this.key + '-done', JSON.stringify(done)); } catch (e) {} }
+  setTk(id, pt) { this.setState((s) => ({ tk: { ...s.tk, [id]: { ...(s.tk[id] || {}), ...pt } } })); }
+  startTyping() {
+    clearInterval(this._ty); clearTimeout(this._tyEnd); this._t0 = Date.now();
+    this.setState({ typed: 0, typing: true });
+    const stop = () => { clearInterval(this._ty); clearTimeout(this._tyEnd); this.setState({ typed: 1e9, typing: false }); };
+    this._ty = setInterval(() => { const n = Math.floor((Date.now() - this._t0) / 12); if (n >= (this._len || 0)) stop(); else this.setState({ typed: n }); }, 30);
+    this._tyEnd = setTimeout(stop, 7000);
+  }
+  toggleListen() {
+    const V = window.DWVoice;
+    if (!V || !V.ok) return this.toast('Read aloud isn’t available in this browser');
+    if (this.state.listening) { V.cancel(); this.setState({ listening: false }); return; }
+    this.setState({ listening: true });
+    V.speak(this._speech || '', { onend: () => this.setState({ listening: false }) });
+  }
+  run(id, done, quiet) {
+    const t0 = (this._tasks || []).find((x) => x.id === id); if (!t0 || !t0.ai) { if (done) done(); return; }
+    const plan = t0.ai.plan, sig = t0.sig;
+    this.snap[id] = t0;
+    this.setTk(id, { phase: 'run', step: 0, plan, sig });
+    let k = 0;
+    const tick = () => {
+      k++;
+      if (k < plan.length) { this.setTk(id, { step: k }); this.later(tick, 600); return; }
+      const t = (this._tasks || []).find((x) => x.id === id) || t0;
+      let r; try { r = t.ai.exec(); } catch (e) { r = { title: t.title, result: 'Something went wrong. Nothing was changed.' }; }
+      if (r.undo) this.undos[id] = r.undo;
+      this.setTk(id, { phase: 'done', step: plan.length, result: r.result, title: r.title, sig, view: t0.view });
+      if (!quiet) { this.toast(r.title); if (t0.view) this.go(t0.view); }
+      this.later(() => { this.finish(id, sig, { title: r.title, result: r.result, by: 'Kedai AI' }); if (done) done(); }, quiet ? 800 : 3200);
+    };
+    this.later(tick, 600);
+  }
+  finish(id, sig, e) {
+    delete this.snap[id];
+    const at = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    this.setState((s) => { const done = [{ id, at, ...e }].concat(s.done.filter((d) => d.id !== id)); this.saveDone(done); return { done, tk: { ...s.tk, [id]: { phase: 'gone', sig } } }; });
+  }
+  undo(id) {
+    const f = this.undos[id]; if (!f) return; delete this.undos[id]; delete this.snap[id];
+    try { f(); } catch (e) {}
+    this.setState((s) => { const done = s.done.filter((d) => d.id !== id); this.saveDone(done); const tk = { ...s.tk }; delete tk[id]; return { done, tk }; });
+    this.toast('Change undone');
+  }
+
+  renderVals() {
+    const P = this.P(), s = this.state, D = window.DWDaily, red = reduced(), T = P.today || {};
+    const all = D && s.ready ? D.build(P, s.cos, this.api) : []; this._tasks = all;
+    const tkOf = (t) => { const st = s.tk[t.id]; return st && st.sig && st.sig !== t.sig && (st.phase === 'gone' || st.phase === 'done') ? { phase: 'idle' } : st || { phase: 'idle' }; };
+    const held = Object.keys(s.tk).filter((id) => (s.tk[id].phase === 'run' || s.tk[id].phase === 'done') && this.snap[id]);
+    const active = all.filter((t) => !held.includes(t.id)).concat(held.map((id) => this.snap[id])).sort((a, b) => a.urg - b.urg).filter((t) => tkOf(t).phase !== 'gone');
+    const b = D ? D.briefing(P, active.filter((t) => !held.includes(t.id))) : { greet: '', paras: [], aiN: 0, mins: 0 };
+    let left = s.typed;
+    this._len = b.paras.reduce((a, p) => a + plain(p).length, 0);
+    const paras = b.paras.map((p) => { const segs = []; segsOf(p).forEach((g) => { const base = g.b ? { fontWeight: 600, color: 'var(--ech-ag-ink)' } : {}; const vis = g.t.slice(0, Math.max(0, left)), rest = g.t.slice(vis.length); left -= g.t.length; if (vis) segs.push({ t: vis, st: base }); if (rest) segs.push({ t: rest, st: Object.assign({}, base, { opacity: 0 }) }); }); return { segs }; });
+    this._speech = b.greet + '. ' + b.paras.map(plain).join(' ');
+    const reveal = !!s.shown;
+    const talk = s.typing || s.listening;
+    const kp = (l, v, d, unit) => ({ l, v: T.empty ? '—' : v, hasD: !T.empty && d != null, d: d == null ? '' : (d >= 0 ? '+' : '−') + Math.abs(d) + unit, dSt: { fontSize: 11.5, fontWeight: 600, color: d >= 0 ? GREEN : RED } });
+    const src = (P.sources || ['Website']).map((x) => (x === 'TikTok Shop' && (P.tiktok || {}).err ? 'TikTok Shop (not syncing)' : x));
+    const liveIds = active.map((t) => t.id), doneList = s.done.filter((x) => !liveIds.includes(x.id) || (s.tk[x.id] && s.tk[x.id].phase === 'gone'));
+    const aiT = active.filter((t) => t.kind === 'ai' && tkOf(t).phase === 'idle'), doneN = doneList.length, totalN = doneN + active.length;
+    const btn = (off) => ({ display: 'inline-flex', alignItems: 'center', gap: 5, height: 30, padding: '0 11px', border: 0, borderRadius: 8, background: ACC, color: 'var(--ech-ag-on-indigo)', fontSize: 12.5, fontWeight: 600, fontFamily: 'inherit', cursor: off ? 'default' : 'pointer', whiteSpace: 'nowrap', opacity: off ? 0.6 : 1 });
+    const tasks = active.map((t, i) => {
+      const st = tkOf(t), ph = st.phase, isAi = t.kind === 'ai', c = TONE[t.tone] || ACC, d = reveal ? i * 60 : 0, panel = ph === 'plan' || ph === 'run' || ph === 'done';
+      const openPlan = () => { if (this.state.bulk === 'run') return; this.setTk(t.id, { phase: 'plan', plan: t.ai.plan, sig: t.sig }); };
+      const guide = () => P.onGuide && P.onGuide(t.guide, t.guideCtx || {});
+      let pri = null; const secs = [];
+      if (isAi) { pri = { l: 'Do it', ic: 'sparkles', go: openPlan }; if (t.open) secs.push({ l: t.open.l, ic: 'arrow-up-right', go: t.open.go }); }
+      else {
+        if (t.guide) pri = { l: 'Show me how', ic: 'navigation', go: guide };
+        if (t.act) { if (pri) secs.push({ l: t.act.l, ic: 'zap', go: () => !t.act.off && t.act.run() }); else pri = { l: t.act.l, ic: 'arrow-right', go: () => !t.act.off && t.act.run(), off: !!t.act.off }; }
+        if (t.ai) secs.push({ l: t.ai.secL || 'Let AI do it', ic: 'sparkles', go: openPlan });
+      }
+      const plan = st.plan || (t.ai ? t.ai.plan : []);
+      const steps = panel ? plan.map((x, k) => { const ok = ph === 'done' || (ph === 'run' && k < st.step), cur = ph === 'run' && k === st.step; return { t: x, icSt: mask(ok ? 'circle-check' : cur ? 'loader-circle' : 'circle', ok ? GREEN : cur ? ACC : 'var(--ech-ag-ink-3)', 13, cur), tSt: { minWidth: 0, color: 'var(--ech-ag-ink-2)', textWrap: 'pretty' } }; }) : [];
+      return {
+        key: 'at-' + t.id, hid: 'at-t-' + t.id, title: t.title, why: t.why, ic: ICO(t.ic),
+        icSt: { width: 32, height: 32, flex: 'none', borderRadius: 9, display: 'grid', placeItems: 'center', color: c, background: tint(c, 13) },
+        kindL: isAi ? 'AI can do it' : 'Needs you', kindIc: ICO(isAi ? 'sparkles' : 'user-round'),
+        kindSt: { display: 'inline-flex', alignItems: 'center', gap: 4, height: 19, padding: '0 6px', borderRadius: 6, fontSize: 11, fontWeight: 600, whiteSpace: 'nowrap', color: isAi ? ACC : 'var(--ech-ag-ink-2)', background: isAi ? tint(ACC, 12) : 'var(--ech-ag-quiet)' },
+        hasDue: !!t.due, due: t.due || '', dueSt: { display: 'inline-flex', alignItems: 'center', height: 19, padding: '0 6px', borderRadius: 6, fontSize: 11, fontWeight: 600, whiteSpace: 'nowrap', color: TONE[t.dueTone] || 'var(--ech-ag-ink-3)', background: tint(TONE[t.dueTone] || 'var(--ech-ag-ink-3)', 11) },
+        showActions: ph === 'idle' || ph === 'busy', hasPri: !!pri, priL: pri ? (ph === 'busy' && !isAi && t.act ? t.act.l : pri.l) : '', pri: pri ? pri.go : null, priOff: !!(pri && pri.off), priSt: btn(!!(pri && pri.off)), priIcSt: mask(pri ? pri.ic : 'sparkles', 'currentColor', 13),
+        secs: secs.map((x) => ({ l: x.l, go: x.go, icSt: mask(x.ic, x.ic === 'sparkles' ? ACC : 'currentColor', 13) })),
+        hasPill: !!t.pill, pillL: t.pill || '',
+        showPanel: panel, panelT: ph === 'plan' ? (t.ai && t.ai.ask) || 'Go ahead?' : ph === 'run' ? 'Working on it…' : st.title || 'Done',
+        panelSt: { margin: '0 12px 12px', padding: '10px 12px', borderRadius: 10, border: '1px solid ' + (ph === 'done' ? tint(GREEN, 30) : tint(ACC, 30)), background: ph === 'done' ? 'color-mix(in srgb, ' + GREEN + ' 7%, var(--ech-ag-surface))' : 'color-mix(in srgb, var(--ech-ag-indigo) 5%, var(--ech-ag-surface))' },
+        steps, hasNote: ph === 'plan' && !!(t.ai && t.ai.note), note: t.ai ? t.ai.note : '',
+        isPlan: ph === 'plan', approveL: t.ai ? t.ai.approveL || 'Confirm' : '', approve: () => this.run(t.id), cancel: () => this.setTk(t.id, { phase: 'idle' }),
+        isDone: ph === 'done', result: st.result || '', canUndo: ph === 'done' && !!this.undos[t.id], undo: () => this.undo(t.id), hasView: ph === 'done' && !!st.view, viewL: 'Show me', view: () => this.go(st.view),
+        cardSt: { minWidth: 0, background: 'var(--ech-ag-surface)', border: '1px solid ' + (panel && ph !== 'done' ? tint(ACC, 45) : 'var(--ech-ag-divider-strong)'), borderRadius: 12, opacity: reveal ? 1 : 0, transform: reveal ? 'none' : 'translateY(6px)', transition: 'opacity .3s ease ' + d + 'ms, transform .3s ease ' + d + 'ms, border-color .2s ease' },
+      };
+    });
+    const bulkList = s.bulk === 'closed' ? [] : s.bulk === 'plan' ? aiT.map((t) => t.id) : s.bulkIds;
+    const bulkRows = bulkList.map((id) => { const t = all.find((x) => x.id === id) || this.snap[id] || { title: (s.tk[id] || {}).title || 'Task', ai: { plan: [] } }, tk = s.tk[id] || {}, ok = tk.phase === 'done' || tk.phase === 'gone', cur = tk.phase === 'run', pp = t.ai ? t.ai.plan : [];
+      return { t: ok ? tk.title || t.title : t.title, d: ok ? tk.result || '' : (pp[0] || '') + (pp.length > 1 ? ' + ' + (pp.length - 1) + ' more' : ''), icSt: mask(ok ? 'circle-check' : cur ? 'loader-circle' : 'circle', ok ? GREEN : cur ? ACC : 'var(--ech-ag-ink-3)', 13, cur) }; });
+    return {
+      botEl: React.createElement('img', { key: 'at-bot', src: BOT, alt: '', draggable: false, style: { display: 'block', width: '100%', height: '100%', objectFit: 'contain', animation: red ? 'none' : talk ? 'at-talk .5s ease-in-out infinite' : 'at-bob 3s ease-in-out infinite' } }),
+      dateL: (P.dateL || '') + ' · ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), greet: b.greet, paras,
+      skip: () => { if (this.state.typing) { clearInterval(this._ty); clearTimeout(this._tyEnd); this.setState({ typed: 1e9, typing: false }); } }, liveText: b.greet + '. ' + b.paras.map(plain).join(' '),
+      listening: s.listening, listenL: s.listening ? 'Stop reading' : 'Read the briefing aloud', listenIc: ICO(s.listening ? 'volume-x' : 'volume-2'), toggleListen: () => this.toggleListen(),
+      listenSt: { width: 30, height: 30, flex: 'none', display: 'grid', placeItems: 'center', border: 0, borderRadius: 8, background: s.listening ? tint(ACC, 12) : 'transparent', color: s.listening ? ACC : 'var(--ech-ag-ink-3)', cursor: 'pointer' },
+      replay: () => this.startTyping(),
+      kpiGridSt: { display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 6, opacity: reveal ? 1 : 0, transition: 'opacity .3s ease' },
+      kpis: [kp('Sales today', D ? D.rm(T.sales) : '', T.dSales, '%'), kp('Orders', String(T.orders || 0), T.dOrders, '%'), kp('Website visitors', Number(T.vis || 0).toLocaleString('en-MY'), T.dVis, '%'), kp('Conversion', ((T.conv || 0) * 100).toFixed(1) + '%', T.dConv, ' pts')],
+      goAnalytics: () => this.go('analytics'),
+      receipt: 'Checked ' + (D ? D.listOf(src) : src.join(', ')) + ' · ' + (P.orders || []).length + ' orders · ' + (P.products || []).length + ' products. Compared with this time yesterday.',
+      tasksSecSt: { display: 'grid', gap: 10, minWidth: 0, paddingTop: 14, borderTop: '1px solid var(--ech-ag-divider)' },
+      tasksT: active.length ? 'Today’s tasks · ' + active.length : 'Today’s tasks',
+      hasProgress: doneN > 0, progressL: doneN + ' of ' + totalN + ' done', progressSt: { display: 'block', height: '100%', width: (totalN ? Math.round((doneN / totalN) * 100) : 0) + '%', borderRadius: 99, background: GREEN, transition: 'width .4s ease' },
+      canBulk: aiT.length > 1 && s.bulk === 'closed', bulkL: 'Let AI do ' + aiT.length,
+      openBulk: () => this.setState({ bulk: 'plan' }), closeBulk: () => this.setState({ bulk: 'closed' }),
+      bulkOpen: s.bulk !== 'closed', bulkIsPlan: s.bulk === 'plan', bulkRows,
+      bulkT: s.bulk === 'plan' ? 'Do these ' + bulkList.length + ' tasks for you?' : 'Working on ' + Math.min(s.bulkI + 1, bulkList.length) + ' of ' + bulkList.length + '…',
+      runBulk: () => {
+        const ids = aiT.map((t) => t.id); if (!ids.length) return;
+        this.setState({ bulk: 'run', bulkIds: ids, bulkI: 0 });
+        const step = (k) => { if (k >= ids.length) { this.later(() => this.setState({ bulk: 'closed' }), 1200); this.toast('Kedai AI finished ' + ids.length + ' tasks · undo any of them in Done today'); return; } this.setState({ bulkI: k }); this.run(ids[k], () => step(k + 1), true); };
+        step(0);
+      },
+      tasks, noTasks: s.ready && active.length === 0,
+      hasDone: doneN > 0, doneOpen: s.doneOpen, toggleDone: () => this.setState({ doneOpen: !this.state.doneOpen }), doneL: 'Done today · ' + doneN,
+      doneChevSt: Object.assign(mask('chevron-down', 'var(--ech-ag-ink-3)', 15), { transform: s.doneOpen ? 'rotate(180deg)' : 'none', transition: 'transform .2s ease' }),
+      doneRows: doneList.map((x) => ({ title: x.title, by: (x.result ? x.result + ' · ' : '') + x.by + ' · ' + x.at, canUndo: !!this.undos[x.id], undo: () => this.undo(x.id) })),
+    };
+  }
+}
+</script>
+</body>
+</html>

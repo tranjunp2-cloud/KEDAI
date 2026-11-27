@@ -1,0 +1,854 @@
+# Dis+Web — entire project
+
+This project’s pages, files, and uploads as this browser tab had them at export.
+Anything left out is listed below.
+
+## Contents
+
+- `Agent Today.dc.html`
+- `Builder.dc.html`
+- `CLAUDE.md`
+- `Design System.dc.html`
+- `DisWeb Prototype.dc.html`
+- `Discounts.dc.html`
+- `Home Briefing.dc.html`
+- `Icon.dc.html`
+- `Kedai Agent.dc.html`
+- `Kedai Builder.dc.html`
+- `Kedai Editor.dc.html`
+- `Kedai Landing.dc.html`
+- `Kedai Pay Activation.dc.html`
+- `Kedai Setup.dc.html`
+- `NotificationBell.dc.html`
+- `Order Flows.dc.html`
+- `Page Tour.dc.html`
+- `PrimeOS Screens.dc.html`
+- `README.md`
+- `SKILL.md`
+- `Workspaces.dc.html`
+- `agent-brain.js`
+- `assets/blog-thumb-1.jpg`
+- `assets/blog-thumb-2.jpg`
+- `assets/blog-thumb-3.jpg`
+- `assets/channels/facebook.svg`
+- `assets/channels/instagram.png`
+- `assets/channels/lazada.png`
+- `assets/channels/lelong.png`
+- `assets/channels/pgmall.png`
+- `assets/channels/shopee.svg`
+- `assets/channels/tiktok.svg`
+- `assets/channels/whatsapp.svg`
+- `assets/channels/zalora.png`
+- `assets/dan-bot-avatar-v2.png`
+- `assets/dan-bot-avatar.png`
+- `assets/dan-bot-flat-v2.png`
+- `assets/dan-bot-flat.png`
+- `assets/dan-bot-full-v2.png`
+- `assets/dan-bot-orange-full.png`
+- `assets/dan-bot-orange.png`
+- `assets/dan-bot.png`
+- `assets/demo-site.html`
+- `assets/demo-site/font-01.ttf`
+- `assets/demo-site/font-02.ttf`
+- `assets/demo-site/img-01.png`
+- `assets/demo-site/img-02.jpg`
+- `assets/demo-site/img-03.jpg`
+- `assets/demo-site/img-04.jpg`
+- `assets/demo-site/img-05.jpg`
+- `assets/demo-site/img-06.jpg`
+- `assets/demo-site/img-07.jpg`
+- `assets/demo-site/img-08.jpg`
+- `assets/demo-site/img-09.jpg`
+- `assets/demo-site/img-10.jpg`
+- `assets/demo-site/img-11.jpg`
+- `assets/demo-site/img-12.jpg`
+- `assets/demo-site/img-13.jpg`
+- `assets/demo-site/img-14.jpg`
+- `assets/flag-gb.svg`
+- `assets/flag-my.svg`
+- `assets/flags/gb.svg`
+- `assets/flags/my.svg`
+- `assets/help/blog-1-create.jpg`
+- `assets/help/builder-1-info-v2.jpg`
+- `assets/help/builder-2-processing-v4.jpg`
+- `assets/help/builder-3-preview-v2.jpg`
+- `assets/help/builder-4-ai-chat-v2.jpg`
+- `assets/help/builder-5-templates.jpg`
+- `assets/help/builder-6-components-v2.jpg`
+- `assets/help/dashboard-1-overview.jpg`
+- `assets/help/settings-1-domains.jpg`
+- `assets/icons/activity.svg`
+- `assets/icons/align-center.svg`
+- `assets/icons/align-justify.svg`
+- `assets/icons/align-left.svg`
+- `assets/icons/align-right.svg`
+- `assets/icons/archive.svg`
+- `assets/icons/arrow-down.svg`
+- `assets/icons/arrow-left-right.svg`
+- `assets/icons/arrow-left.svg`
+- `assets/icons/arrow-right-left.svg`
+- `assets/icons/arrow-right.svg`
+- `assets/icons/arrow-up-down.svg`
+- `assets/icons/arrow-up-right.svg`
+- `assets/icons/arrow-up.svg`
+- `assets/icons/award.svg`
+- `assets/icons/badge-check.svg`
+- `assets/icons/badge-percent.svg`
+- `assets/icons/badge.svg`
+- `assets/icons/banknote.svg`
+- `assets/icons/barcode.svg`
+- `assets/icons/baseline.svg`
+- `assets/icons/bell-off.svg`
+- `assets/icons/bell-ring.svg`
+- `assets/icons/bell.svg`
+- `assets/icons/bike.svg`
+- `assets/icons/bold.svg`
+- `assets/icons/book-open.svg`
+- `assets/icons/bot.svg`
+- `assets/icons/box.svg`
+- `assets/icons/boxes.svg`
+- `assets/icons/briefcase.svg`
+- `assets/icons/building-2.svg`
+- `assets/icons/cake-slice.svg`
+- `assets/icons/calendar-clock.svg`
+- `assets/icons/calendar-days.svg`
+- `assets/icons/calendar.svg`
+- `assets/icons/cat.svg`
+- `assets/icons/chart-column.svg`
+- `assets/icons/check.svg`
+- `assets/icons/chevron-down.svg`
+- `assets/icons/chevron-left.svg`
+- `assets/icons/chevron-right.svg`
+- `assets/icons/chevron-up.svg`
+- `assets/icons/circle-alert.svg`
+- `assets/icons/circle-check.svg`
+- `assets/icons/circle-dollar-sign.svg`
+- `assets/icons/circle-dot.svg`
+- `assets/icons/circle-help.svg`
+- `assets/icons/circle-x.svg`
+- `assets/icons/circle.svg`
+- `assets/icons/clapperboard.svg`
+- `assets/icons/clipboard-check.svg`
+- `assets/icons/clipboard-list.svg`
+- `assets/icons/clock-3.svg`
+- `assets/icons/clock.svg`
+- `assets/icons/code.svg`
+- `assets/icons/columns-3.svg`
+- `assets/icons/compass.svg`
+- `assets/icons/contact.svg`
+- `assets/icons/cookie.svg`
+- `assets/icons/copy.svg`
+- `assets/icons/copyright.svg`
+- `assets/icons/credit-card.svg`
+- `assets/icons/croissant.svg`
+- `assets/icons/crown.svg`
+- `assets/icons/currency.svg`
+- `assets/icons/delete.svg`
+- `assets/icons/disc.svg`
+- `assets/icons/dollar-sign.svg`
+- `assets/icons/download.svg`
+- `assets/icons/dumbbell.svg`
+- `assets/icons/earth.svg`
+- `assets/icons/ellipsis.svg`
+- `assets/icons/external-link.svg`
+- `assets/icons/eye-off.svg`
+- `assets/icons/eye.svg`
+- `assets/icons/facebook.svg`
+- `assets/icons/file-pen-line.svg`
+- `assets/icons/file-plus-2.svg`
+- `assets/icons/file-spreadsheet.svg`
+- `assets/icons/file-text.svg`
+- `assets/icons/file.svg`
+- `assets/icons/filter.svg`
+- `assets/icons/flag.svg`
+- `assets/icons/flame.svg`
+- `assets/icons/flower-2.svg`
+- `assets/icons/folder-open.svg`
+- `assets/icons/folder-tree.svg`
+- `assets/icons/folder.svg`
+- `assets/icons/fullscreen.svg`
+- `assets/icons/gallery-horizontal.svg`
+- `assets/icons/ghost.svg`
+- `assets/icons/gift.svg`
+- `assets/icons/globe.svg`
+- `assets/icons/grab.svg`
+- `assets/icons/graduation-cap.svg`
+- `assets/icons/grip-vertical.svg`
+- `assets/icons/group.svg`
+- `assets/icons/hand.svg`
+- `assets/icons/hash.svg`
+- `assets/icons/headphones.svg`
+- `assets/icons/history.svg`
+- `assets/icons/hop.svg`
+- `assets/icons/house.svg`
+- `assets/icons/image-plus.svg`
+- `assets/icons/image-up.svg`
+- `assets/icons/image.svg`
+- `assets/icons/images.svg`
+- `assets/icons/inbox.svg`
+- `assets/icons/info.svg`
+- `assets/icons/instagram.svg`
+- `assets/icons/italic.svg`
+- `assets/icons/key.svg`
+- `assets/icons/landmark.svg`
+- `assets/icons/languages.svg`
+- `assets/icons/laptop.svg`
+- `assets/icons/layers-3.svg`
+- `assets/icons/layers.svg`
+- `assets/icons/layout-dashboard.svg`
+- `assets/icons/layout-grid.svg`
+- `assets/icons/layout-template.svg`
+- `assets/icons/lightbulb.svg`
+- `assets/icons/link-2.svg`
+- `assets/icons/link.svg`
+- `assets/icons/list-checks.svg`
+- `assets/icons/list-ordered.svg`
+- `assets/icons/list-plus.svg`
+- `assets/icons/list-tree.svg`
+- `assets/icons/list.svg`
+- `assets/icons/loader-circle.svg`
+- `assets/icons/loader.svg`
+- `assets/icons/locate-fixed.svg`
+- `assets/icons/lock-keyhole.svg`
+- `assets/icons/lock.svg`
+- `assets/icons/log-out.svg`
+- `assets/icons/logs.svg`
+- `assets/icons/mail.svg`
+- `assets/icons/map-pin.svg`
+- `assets/icons/map.svg`
+- `assets/icons/medal.svg`
+- `assets/icons/megaphone.svg`
+- `assets/icons/menu.svg`
+- `assets/icons/message-circle-question.svg`
+- `assets/icons/message-circle.svg`
+- `assets/icons/message-square-quote.svg`
+- `assets/icons/message-square-text.svg`
+- `assets/icons/message-square.svg`
+- `assets/icons/minus.svg`
+- `assets/icons/monitor.svg`
+- `assets/icons/moon.svg`
+- `assets/icons/mouse-pointer-click.svg`
+- `assets/icons/move-vertical.svg`
+- `assets/icons/move.svg`
+- `assets/icons/navigation.svg`
+- `assets/icons/newspaper.svg`
+- `assets/icons/option.svg`
+- `assets/icons/package-check.svg`
+- `assets/icons/package-minus.svg`
+- `assets/icons/package-open.svg`
+- `assets/icons/package-plus.svg`
+- `assets/icons/package-x.svg`
+- `assets/icons/package.svg`
+- `assets/icons/palette.svg`
+- `assets/icons/panel-bottom.svg`
+- `assets/icons/panel-left-close.svg`
+- `assets/icons/panel-left-open.svg`
+- `assets/icons/panel-left.svg`
+- `assets/icons/panel-right.svg`
+- `assets/icons/panel-top.svg`
+- `assets/icons/paperclip.svg`
+- `assets/icons/party-popper.svg`
+- `assets/icons/pause.svg`
+- `assets/icons/pen-line.svg`
+- `assets/icons/pencil-line.svg`
+- `assets/icons/pencil.svg`
+- `assets/icons/percent.svg`
+- `assets/icons/phone.svg`
+- `assets/icons/plane.svg`
+- `assets/icons/play.svg`
+- `assets/icons/plug-zap.svg`
+- `assets/icons/plus.svg`
+- `assets/icons/pointer.svg`
+- `assets/icons/printer.svg`
+- `assets/icons/puzzle.svg`
+- `assets/icons/qr-code.svg`
+- `assets/icons/quote.svg`
+- `assets/icons/radio.svg`
+- `assets/icons/receipt.svg`
+- `assets/icons/redo-2.svg`
+- `assets/icons/redo.svg`
+- `assets/icons/refresh-cw.svg`
+- `assets/icons/remove-formatting.svg`
+- `assets/icons/repeat.svg`
+- `assets/icons/rocket.svg`
+- `assets/icons/rotate-ccw.svg`
+- `assets/icons/rotate-cw.svg`
+- `assets/icons/save.svg`
+- `assets/icons/scan-line.svg`
+- `assets/icons/scroll.svg`
+- `assets/icons/search-check.svg`
+- `assets/icons/search-x.svg`
+- `assets/icons/search.svg`
+- `assets/icons/section.svg`
+- `assets/icons/send.svg`
+- `assets/icons/settings-2.svg`
+- `assets/icons/settings.svg`
+- `assets/icons/share-2.svg`
+- `assets/icons/share.svg`
+- `assets/icons/shield-check.svg`
+- `assets/icons/ship.svg`
+- `assets/icons/shirt.svg`
+- `assets/icons/shopping-bag.svg`
+- `assets/icons/shopping-cart.svg`
+- `assets/icons/sliders-horizontal.svg`
+- `assets/icons/smartphone.svg`
+- `assets/icons/snowflake.svg`
+- `assets/icons/sparkles.svg`
+- `assets/icons/split.svg`
+- `assets/icons/square-check.svg`
+- `assets/icons/square-pen.svg`
+- `assets/icons/square.svg`
+- `assets/icons/star.svg`
+- `assets/icons/stethoscope.svg`
+- `assets/icons/store.svg`
+- `assets/icons/strikethrough.svg`
+- `assets/icons/sun.svg`
+- `assets/icons/table.svg`
+- `assets/icons/tablet.svg`
+- `assets/icons/tag.svg`
+- `assets/icons/tags.svg`
+- `assets/icons/target.svg`
+- `assets/icons/text-cursor-input.svg`
+- `assets/icons/text.svg`
+- `assets/icons/ticket-percent.svg`
+- `assets/icons/timer.svg`
+- `assets/icons/trash-2.svg`
+- `assets/icons/trash.svg`
+- `assets/icons/trending-down.svg`
+- `assets/icons/trending-up.svg`
+- `assets/icons/triangle-alert.svg`
+- `assets/icons/truck.svg`
+- `assets/icons/twitter.svg`
+- `assets/icons/type.svg`
+- `assets/icons/underline.svg`
+- `assets/icons/undo-2.svg`
+- `assets/icons/undo-dot.svg`
+- `assets/icons/undo.svg`
+- `assets/icons/unplug.svg`
+- `assets/icons/upload.svg`
+- `assets/icons/user-plus.svg`
+- `assets/icons/user-round.svg`
+- `assets/icons/user.svg`
+- `assets/icons/users-round.svg`
+- `assets/icons/users.svg`
+- `assets/icons/utensils-crossed.svg`
+- `assets/icons/utensils.svg`
+- `assets/icons/video.svg`
+- `assets/icons/volume-2.svg`
+- `assets/icons/volume-x.svg`
+- `assets/icons/wallet-cards.svg`
+- `assets/icons/wallet.svg`
+- `assets/icons/wand-sparkles.svg`
+- `assets/icons/warehouse.svg`
+- `assets/icons/weight.svg`
+- `assets/icons/wrench.svg`
+- `assets/icons/x.svg`
+- `assets/icons/zap.svg`
+- `assets/kedai-intro-poster.jpg`
+- `assets/kedai-logo-dark.png`
+- `assets/kedai-logo.png`
+- `assets/logo-webstore.webp`
+- `assets/maintenance.html`
+- `assets/mascot/error.png`
+- `assets/mascot/happy.png`
+- `assets/mascot/idle.png`
+- `assets/mascot/listening.png`
+- `assets/mascot/love.png`
+- `assets/mascot/sleeping.png`
+- `assets/mascot/speaking.png`
+- `assets/mascot/thinking.png`
+- `assets/mascot/typing.png`
+- `assets/mascot/wow.png`
+- `assets/otp-shield.svg`
+- `assets/p-barrier.jpg`
+- `assets/p-hydraglow.jpg`
+- `assets/p-mask.jpg`
+- `assets/p-vitc.jpg`
+- `assets/pos/brands/amazon.svg`
+- `assets/pos/brands/lazada.svg`
+- `assets/pos/brands/primepos.svg`
+- `assets/pos/brands/primeweb.svg`
+- `assets/pos/brands/rakuten.svg`
+- `assets/pos/brands/shopee.svg`
+- `assets/pos/brands/woocommerce.svg`
+- `assets/pos/sample-desk.svg`
+- `assets/pos/sample-notebook.svg`
+- `assets/products/B0FH1K4CMN.jpg`
+- `assets/products/B0FH6LHSXD.jpg`
+- `assets/products/B0FQHTSM8B.jpg`
+- `assets/products/B0G432Z31H.jpg`
+- `assets/products/B0G5Y7YCDD.jpg`
+- `assets/products/art-detail.svg`
+- `assets/products/art-package.svg`
+- `assets/products/bag-front.svg`
+- `assets/products/book-front.svg`
+- `assets/products/headphones-front.svg`
+- `assets/products/ka-p1.png`
+- `assets/products/ka-p10.png`
+- `assets/products/ka-p2.png`
+- `assets/products/ka-p3.png`
+- `assets/products/ka-p4.png`
+- `assets/products/ka-p5.png`
+- `assets/products/ka-p6.png`
+- `assets/products/ka-p7.png`
+- `assets/products/ka-p8.png`
+- `assets/products/ka-p9.png`
+- `assets/products/palette-detail.svg`
+- `assets/products/palette-front.svg`
+- `assets/site-favicon.png`
+- `assets/site-logo.png`
+- `assets/store.html`
+- `assets/v2-intro-poster.jpg`
+- `assets/v2-intro.mp4`
+- `assets/webstore-logo.png`
+- `code/signup/SignUpPage.tsx`
+- `daily-tasks.js`
+- `design-system/AUDIT.md`
+- `design-system/components/_preview.js`
+- `design-system/components/actions/Button.d.ts`
+- `design-system/components/actions/Button.jsx`
+- `design-system/components/actions/Button.prompt.md`
+- `design-system/components/actions/IconButton.d.ts`
+- `design-system/components/actions/IconButton.jsx`
+- `design-system/components/actions/IconButton.prompt.md`
+- `design-system/components/actions/SegmentedControl.d.ts`
+- `design-system/components/actions/SegmentedControl.jsx`
+- `design-system/components/actions/SegmentedControl.prompt.md`
+- `design-system/components/actions/Tabs.d.ts`
+- `design-system/components/actions/Tabs.jsx`
+- `design-system/components/actions/Tabs.prompt.md`
+- `design-system/components/actions/actions.card.html`
+- `design-system/components/agent/AgentButton.d.ts`
+- `design-system/components/agent/AgentButton.jsx`
+- `design-system/components/agent/AgentButton.prompt.md`
+- `design-system/components/agent/AgentNudge.d.ts`
+- `design-system/components/agent/AgentNudge.jsx`
+- `design-system/components/agent/AgentNudge.prompt.md`
+- `design-system/components/agent/ApprovalCard.d.ts`
+- `design-system/components/agent/ApprovalCard.jsx`
+- `design-system/components/agent/ApprovalCard.prompt.md`
+- `design-system/components/agent/TaskRow.d.ts`
+- `design-system/components/agent/TaskRow.jsx`
+- `design-system/components/agent/TaskRow.prompt.md`
+- `design-system/components/agent/agent.card.html`
+- `design-system/components/display/Badge.d.ts`
+- `design-system/components/display/Badge.jsx`
+- `design-system/components/display/Badge.prompt.md`
+- `design-system/components/display/Card.d.ts`
+- `design-system/components/display/Card.jsx`
+- `design-system/components/display/Card.prompt.md`
+- `design-system/components/display/ChannelBar.d.ts`
+- `design-system/components/display/ChannelBar.jsx`
+- `design-system/components/display/ChannelBar.prompt.md`
+- `design-system/components/display/ChannelDot.d.ts`
+- `design-system/components/display/ChannelDot.jsx`
+- `design-system/components/display/ChannelDot.prompt.md`
+- `design-system/components/display/DeltaChip.d.ts`
+- `design-system/components/display/DeltaChip.jsx`
+- `design-system/components/display/DeltaChip.prompt.md`
+- `design-system/components/display/Icon.d.ts`
+- `design-system/components/display/Icon.jsx`
+- `design-system/components/display/Icon.prompt.md`
+- `design-system/components/display/StatCard.d.ts`
+- `design-system/components/display/StatCard.jsx`
+- `design-system/components/display/StatCard.prompt.md`
+- `design-system/components/display/display.card.html`
+- `design-system/components/feedback/Drawer.d.ts`
+- `design-system/components/feedback/Drawer.jsx`
+- `design-system/components/feedback/Drawer.prompt.md`
+- `design-system/components/feedback/Modal.d.ts`
+- `design-system/components/feedback/Modal.jsx`
+- `design-system/components/feedback/Modal.prompt.md`
+- `design-system/components/feedback/Toast.d.ts`
+- `design-system/components/feedback/Toast.jsx`
+- `design-system/components/feedback/Toast.prompt.md`
+- `design-system/components/feedback/feedback.card.html`
+- `design-system/components/forms/Checkbox.d.ts`
+- `design-system/components/forms/Checkbox.jsx`
+- `design-system/components/forms/Checkbox.prompt.md`
+- `design-system/components/forms/Select.d.ts`
+- `design-system/components/forms/Select.jsx`
+- `design-system/components/forms/Select.prompt.md`
+- `design-system/components/forms/Switch.d.ts`
+- `design-system/components/forms/Switch.jsx`
+- `design-system/components/forms/Switch.prompt.md`
+- `design-system/components/forms/TextField.d.ts`
+- `design-system/components/forms/TextField.jsx`
+- `design-system/components/forms/TextField.prompt.md`
+- `design-system/components/forms/forms.card.html`
+- `design-system/fonts/BeVietnamPro-400-latin-ext.woff2`
+- `design-system/fonts/BeVietnamPro-400-latin.woff2`
+- `design-system/fonts/BeVietnamPro-400-vietnamese.woff2`
+- `design-system/fonts/BeVietnamPro-500-latin-ext.woff2`
+- `design-system/fonts/BeVietnamPro-500-latin.woff2`
+- `design-system/fonts/BeVietnamPro-500-vietnamese.woff2`
+- `design-system/fonts/BeVietnamPro-600-latin-ext.woff2`
+- `design-system/fonts/BeVietnamPro-600-latin.woff2`
+- `design-system/fonts/BeVietnamPro-600-vietnamese.woff2`
+- `design-system/fonts/BeVietnamPro-700-latin-ext.woff2`
+- `design-system/fonts/BeVietnamPro-700-latin.woff2`
+- `design-system/fonts/BeVietnamPro-700-vietnamese.woff2`
+- `design-system/fonts/BeVietnamPro-800-latin-ext.woff2`
+- `design-system/fonts/BeVietnamPro-800-latin.woff2`
+- `design-system/fonts/BeVietnamPro-800-vietnamese.woff2`
+- `design-system/fonts/JetBrainsMono-400-latin-ext.woff2`
+- `design-system/fonts/JetBrainsMono-400-latin.woff2`
+- `design-system/fonts/JetBrainsMono-400-vietnamese.woff2`
+- `design-system/fonts/JetBrainsMono-500-latin-ext.woff2`
+- `design-system/fonts/JetBrainsMono-500-latin.woff2`
+- `design-system/fonts/JetBrainsMono-500-vietnamese.woff2`
+- `design-system/fonts/JetBrainsMono-600-latin-ext.woff2`
+- `design-system/fonts/JetBrainsMono-600-latin.woff2`
+- `design-system/fonts/JetBrainsMono-600-vietnamese.woff2`
+- `design-system/guidelines/brand-channels.html`
+- `design-system/guidelines/brand-logo.html`
+- `design-system/guidelines/brand-mascot.html`
+- `design-system/guidelines/colors-brand.html`
+- `design-system/guidelines/colors-channels.html`
+- `design-system/guidelines/colors-dark.html`
+- `design-system/guidelines/colors-neutrals.html`
+- `design-system/guidelines/colors-status.html`
+- `design-system/guidelines/colors-text.html`
+- `design-system/guidelines/elevation.html`
+- `design-system/guidelines/radius.html`
+- `design-system/guidelines/spacing-controls.html`
+- `design-system/guidelines/spacing-layout.html`
+- `design-system/guidelines/spacing-scale.html`
+- `design-system/guidelines/type-body.html`
+- `design-system/guidelines/type-display.html`
+- `design-system/guidelines/type-mono.html`
+- `design-system/legacy/commerce-hub-tokens.css`
+- `design-system/tailwind.config.js`
+- `design-system/tokens/base.css`
+- `design-system/tokens/colors.css`
+- `design-system/tokens/elevation.css`
+- `design-system/tokens/fonts.css`
+- `design-system/tokens/spacing.css`
+- `design-system/tokens/typography.css`
+- `design-system/ui_kits/back-office/AgentPanel.jsx`
+- `design-system/ui_kits/back-office/HomeScreen.jsx`
+- `design-system/ui_kits/back-office/OrdersScreen.jsx`
+- `design-system/ui_kits/back-office/README.md`
+- `design-system/ui_kits/back-office/Shell.jsx`
+- `design-system/ui_kits/back-office/index.html`
+- `dw-voice.js`
+- `editor-blocks.js`
+- `generate-blocks.js`
+- `github.md`
+- `i18n-bm.js`
+- `icons.js`
+- `index.html`
+- `landing-v2/kedai-landing-v1.html`
+- `landing-v2/kedai-landing.html`
+- `landing-v2/webstore-landing-v2.html`
+- `screen-guides.js`
+- `screenshots/01-ds-kit.jpg`
+- `screenshots/02-ds-kit.jpg`
+- `screenshots/danbot-sheet.png`
+- `screenshots/ds-agent-card.jpg`
+- `screenshots/ds-kit-err.jpg`
+- `styles.css`
+- `support.js`
+- `template-catalog.js`
+- `template-preview.js`
+- `template-thumbs.js`
+- `ui-select.js`
+- `uploads/20261026-114708-compressed-under-20mb-ea959b15.mp4`
+- `uploads/20261026-114708-compressed-under-20mb.mp4`
+- `uploads/AGENTS.md`
+- `uploads/ARCHITECTURE.md`
+- `uploads/CLAUDE.md`
+- `uploads/FireShot Capture 035 - Prime Influencer - Data-Poetic Prototype_ - [prime-influencer.primecommerce.asia].png`
+- `uploads/FireShot Capture 036 - Prime Influencer - Data-Poetic Prototype_ - [prime-influencer.primecommerce.asia].png`
+- `uploads/FireShot Capture 037 - Prime Influencer - Data-Poetic Prototype_ - [prime-influencer.primecommerce.asia].png`
+- `uploads/FireShot Capture 038 - Prime Influencer - Data-Poetic Prototype_ - [prime-influencer.primecommerce.asia].png`
+- `uploads/README.md`
+- `uploads/Screenshot 2026-10-21 at 16.32.40.png`
+- `uploads/Screenshot 2026-10-21 at 22.35.27.png`
+- `uploads/Screenshot 2026-10-21 at 22.55.28.png`
+- `uploads/Screenshot 2026-10-21 at 23.07.24.png`
+- `uploads/Screenshot 2026-10-22 at 09.41.14.png`
+- `uploads/Screenshot 2026-10-22 at 09.43.12.png`
+- `uploads/Screenshot 2026-10-22 at 09.50.25.png`
+- `uploads/Screenshot 2026-10-22 at 09.55.04.png`
+- `uploads/Screenshot 2026-10-22 at 10.20.35.png`
+- `uploads/Screenshot 2026-10-22 at 10.21.56.png`
+- `uploads/Screenshot 2026-10-22 at 10.22.20.png`
+- `uploads/Screenshot 2026-10-22 at 10.23.47.png`
+- `uploads/Screenshot 2026-10-22 at 10.26.36.png`
+- `uploads/Screenshot 2026-10-22 at 10.26.55.png`
+- `uploads/Screenshot 2026-10-22 at 10.36.19.png`
+- `uploads/Screenshot 2026-10-22 at 10.41.30.png`
+- `uploads/Screenshot 2026-10-22 at 10.43.42.png`
+- `uploads/Screenshot 2026-10-22 at 10.51.30.png`
+- `uploads/Screenshot 2026-10-22 at 11.05.22.png`
+- `uploads/Screenshot 2026-10-22 at 11.07.31.png`
+- `uploads/Screenshot 2026-10-22 at 11.12.05.png`
+- `uploads/Screenshot 2026-10-22 at 11.19.01.png`
+- `uploads/Screenshot 2026-10-22 at 11.27.16.png`
+- `uploads/Screenshot 2026-10-22 at 11.33.45.png`
+- `uploads/Screenshot 2026-10-22 at 11.35.53.png`
+- `uploads/Screenshot 2026-10-22 at 11.39.05.png`
+- `uploads/Screenshot 2026-10-22 at 11.46.40.png`
+- `uploads/Screenshot 2026-10-22 at 12.07.35.png`
+- `uploads/Screenshot 2026-10-22 at 12.14.24.png`
+- `uploads/Screenshot 2026-10-22 at 12.20.41.png`
+- `uploads/Screenshot 2026-10-22 at 13.19.33.png`
+- `uploads/Screenshot 2026-10-22 at 13.30.21.png`
+- `uploads/Screenshot 2026-10-22 at 13.34.36.png`
+- `uploads/Screenshot 2026-10-22 at 13.59.52.png`
+- `uploads/Screenshot 2026-10-22 at 14.00.56.png`
+- `uploads/Screenshot 2026-10-22 at 14.02.05.png`
+- `uploads/Screenshot 2026-10-22 at 14.02.17.png`
+- `uploads/Screenshot 2026-10-22 at 14.03.18.png`
+- `uploads/Screenshot 2026-10-22 at 14.03.34.png`
+- `uploads/Screenshot 2026-10-22 at 14.08.06.png`
+- `uploads/Screenshot 2026-10-22 at 14.30.17.png`
+- `uploads/Screenshot 2026-10-22 at 14.31.53.png`
+- `uploads/Screenshot 2026-10-22 at 14.42.07.png`
+- `uploads/Screenshot 2026-10-22 at 15.25.53.png`
+- `uploads/Screenshot 2026-10-22 at 15.30.12.png`
+- `uploads/Screenshot 2026-10-22 at 15.31.50.png`
+- `uploads/Screenshot 2026-10-22 at 15.41.14.png`
+- `uploads/Screenshot 2026-10-22 at 15.41.59.png`
+- `uploads/Screenshot 2026-10-22 at 15.42.28.png`
+- `uploads/Screenshot 2026-10-22 at 15.43.22.png`
+- `uploads/Screenshot 2026-10-22 at 15.43.58.png`
+- `uploads/Screenshot 2026-10-22 at 16.15.48.png`
+- `uploads/Screenshot 2026-10-22 at 16.16.08.png`
+- `uploads/Screenshot 2026-10-22 at 16.29.16.png`
+- `uploads/Screenshot 2026-10-22 at 16.29.30.png`
+- `uploads/Screenshot 2026-10-22 at 16.38.36.png`
+- `uploads/Screenshot 2026-10-22 at 16.44.18.png`
+- `uploads/Screenshot 2026-10-22 at 17.19.26.png`
+- `uploads/Screenshot 2026-10-22 at 17.20.34.png`
+- `uploads/Screenshot 2026-10-22 at 17.52.31.png`
+- `uploads/Screenshot 2026-10-22 at 18.07.55.png`
+- `uploads/Screenshot 2026-10-22 at 18.42.23.png`
+- `uploads/Screenshot 2026-10-22 at 18.56.27.png`
+- `uploads/Screenshot 2026-10-22 at 22.41.08.png`
+- `uploads/Screenshot 2026-10-22 at 22.42.11.png`
+- `uploads/Screenshot 2026-10-23 at 22.31.37.png`
+- `uploads/Screenshot 2026-10-26 at 10.54.25.png`
+- `uploads/Screenshot 2026-10-26 at 15.16.57.png`
+- `uploads/Screenshot 2026-10-26 at 15.21.52.png`
+- `uploads/Screenshot 2026-10-26 at 15.54.01.png`
+- `uploads/Screenshot 2026-10-26 at 15.55.41.png`
+- `uploads/Screenshot 2026-10-26 at 17.54.44.png`
+- `uploads/Screenshot 2026-10-26 at 17.56.12.png`
+- `uploads/Screenshot 2026-10-26 at 18.04.16.png`
+- `uploads/Screenshot 2026-10-26 at 18.11.15.png`
+- `uploads/Screenshot 2026-10-26 at 18.12.59.png`
+- `uploads/Screenshot 2026-10-26 at 19.35.44.png`
+- `uploads/Screenshot 2026-10-26 at 19.36.11.png`
+- `uploads/Screenshot 2026-10-26 at 21.01.37.png`
+- `uploads/Screenshot 2026-10-26 at 21.16.56.png`
+- `uploads/Screenshot 2026-10-26 at 21.36.53.png`
+- `uploads/Screenshot 2026-10-26 at 21.54.38.png`
+- `uploads/Screenshot 2026-10-26 at 22.03.31.png`
+- `uploads/Screenshot 2026-10-26 at 22.05.32.png`
+- `uploads/Screenshot 2026-10-26 at 22.28.45.png`
+- `uploads/Screenshot 2026-10-27 at 08.52.50.png`
+- `uploads/Screenshot 2026-10-27 at 09.06.47.png`
+- `uploads/Screenshot 2026-10-27 at 09.12.04.png`
+- `uploads/Screenshot 2026-10-27 at 09.33.02.png`
+- `uploads/Screenshot 2026-10-27 at 09.36.26.png`
+- `uploads/Screenshot 2026-10-27 at 09.46.52.png`
+- `uploads/Screenshot 2026-10-27 at 10.14.27.png`
+- `uploads/Screenshot 2026-10-27 at 10.24.45.png`
+- `uploads/Screenshot 2026-10-27 at 10.25.33.png`
+- `uploads/Screenshot 2026-10-27 at 11.06.20.png`
+- `uploads/Screenshot 2026-10-27 at 11.09.13.png`
+- `uploads/Screenshot 2026-10-27 at 11.32.25.png`
+- `uploads/Screenshot 2026-10-27 at 11.38.14.png`
+- `uploads/Screenshot 2026-10-27 at 11.40.06.png`
+- `uploads/Screenshot 2026-10-27 at 11.42.27.png`
+- `uploads/Screenshot 2026-10-27 at 11.46.23.png`
+- `uploads/Screenshot 2026-10-27 at 11.59.14.png`
+- `uploads/Screenshot 2026-10-27 at 11.59.46.png`
+- `uploads/Screenshot 2026-10-27 at 12.07.04.png`
+- `uploads/Screenshot 2026-10-27 at 12.11.00.png`
+- `uploads/Screenshot 2026-10-27 at 13.48.41.png`
+- `uploads/Screenshot 2026-10-27 at 14.28.06.png`
+- `uploads/Screenshot 2026-10-27 at 15.00.38.png`
+- `uploads/Screenshot 2026-10-27 at 15.00.55.png`
+- `uploads/Screenshot 2026-10-27 at 17.08.00.png`
+- `uploads/Screenshot 2026-10-27 at 17.08.10.png`
+- `uploads/Screenshot 2026-10-27 at 17.55.49.png`
+- `uploads/Screenshot 2026-10-27 at 17.55.58.png`
+- `uploads/Screenshot 2026-10-27 at 19.52.49.png`
+- `uploads/Screenshot 2026-10-27 at 19.53.46.png`
+- `uploads/Screenshot 2026-10-27 at 21.34.18.png`
+- `uploads/Screenshot 2026-10-28 at 10.46.41.png`
+- `uploads/Screenshot 2026-10-28 at 11.13.28.png`
+- `uploads/Screenshot 2026-10-28 at 11.45.05.png`
+- `uploads/Screenshot 2026-10-28 at 11.45.14.png`
+- `uploads/Screenshot 2026-10-28 at 11.45.25.png`
+- `uploads/Screenshot 2026-10-28 at 13.35.32.png`
+- `uploads/Screenshot 2026-10-28 at 14.00.33.png`
+- `uploads/Screenshot 2026-10-28 at 14.16.55.png`
+- `uploads/Screenshot 2026-10-28 at 14.31.20.png`
+- `uploads/Screenshot 2026-10-28 at 15.09.49.png`
+- `uploads/Screenshot 2026-10-28 at 15.11.23.png`
+- `uploads/Screenshot 2026-10-28 at 15.16.09.png`
+- `uploads/Screenshot 2026-10-28 at 15.16.41.png`
+- `uploads/Screenshot 2026-10-28 at 15.17.32.png`
+- `uploads/Screenshot 2026-10-28 at 15.18.51.png`
+- `uploads/Screenshot 2026-10-28 at 15.23.07.png`
+- `uploads/Screenshot 2026-10-28 at 15.36.10.png`
+- `uploads/Screenshot 2026-10-28 at 15.44.44.png`
+- `uploads/Screenshot 2026-10-28 at 15.46.55.png`
+- `uploads/Screenshot 2026-10-28 at 15.47.06.png`
+- `uploads/Screenshot 2026-10-29 at 09.49.31.png`
+- `uploads/Screenshot 2026-10-29 at 09.50.22.png`
+- `uploads/Screenshot 2026-10-29 at 10.26.01.png`
+- `uploads/Screenshot 2026-10-29 at 10.28.58.png`
+- `uploads/Screenshot 2026-10-29 at 10.34.54.png`
+- `uploads/Screenshot 2026-10-29 at 10.39.46.png`
+- `uploads/Screenshot 2026-10-29 at 10.48.22.png`
+- `uploads/Screenshot 2026-10-29 at 10.48.54.png`
+- `uploads/Screenshot 2026-10-29 at 10.49.01.png`
+- `uploads/Screenshot 2026-10-29 at 11.00.33.png`
+- `uploads/Screenshot 2026-10-30 at 17.29.57.png`
+- `uploads/Screenshot 2026-11-09 at 16.40.14.png`
+- `uploads/Screenshot 2026-11-09 at 16.40.21.png`
+- `uploads/Screenshot 2026-11-09 at 16.44.11.png`
+- `uploads/Screenshot 2026-11-09 at 17.16.11.png`
+- `uploads/Screenshot 2026-11-09 at 17.17.46.png`
+- `uploads/Screenshot 2026-11-09 at 17.20.25.png`
+- `uploads/Screenshot 2026-11-09 at 17.26.13.png`
+- `uploads/Screenshot 2026-11-09 at 17.28.59.png`
+- `uploads/Screenshot 2026-11-09 at 17.42.29.png`
+- `uploads/Screenshot 2026-11-09 at 17.43.07.png`
+- `uploads/Screenshot 2026-11-10 at 09.28.45.png`
+- `uploads/Screenshot 2026-11-10 at 09.37.54.png`
+- `uploads/Screenshot 2026-11-10 at 09.53.32.png`
+- `uploads/Screenshot 2026-11-10 at 10.01.19.png`
+- `uploads/Screenshot 2026-11-10 at 10.15.10.png`
+- `uploads/Screenshot 2026-11-10 at 10.19.53.png`
+- `uploads/Screenshot 2026-11-10 at 10.22.46.png`
+- `uploads/Screenshot 2026-11-10 at 10.38.25.png`
+- `uploads/Screenshot 2026-11-10 at 10.38.37.png`
+- `uploads/Screenshot 2026-11-10 at 11.02.16.png`
+- `uploads/Screenshot 2026-11-10 at 13.29.48.png`
+- `uploads/Screenshot 2026-11-10 at 13.40.13.png`
+- `uploads/Screenshot 2026-11-10 at 13.40.58.png`
+- `uploads/Screenshot 2026-11-10 at 14.10.17.png`
+- `uploads/Screenshot 2026-11-10 at 14.16.47.png`
+- `uploads/Screenshot 2026-11-10 at 14.36.09.png`
+- `uploads/Screenshot 2026-11-10 at 14.37.26.png`
+- `uploads/Screenshot 2026-11-10 at 14.57.53.png`
+- `uploads/Screenshot 2026-11-10 at 15.03.53.png`
+- `uploads/Screenshot 2026-11-10 at 15.16.02.png`
+- `uploads/Screenshot 2026-11-10 at 15.16.42.png`
+- `uploads/Screenshot 2026-11-10 at 15.30.23.png`
+- `uploads/Screenshot 2026-11-10 at 15.36.29.png`
+- `uploads/Screenshot 2026-11-10 at 15.37.59.png`
+- `uploads/Screenshot 2026-11-10 at 15.38.29.png`
+- `uploads/Screenshot 2026-11-10 at 15.45.55.png`
+- `uploads/Screenshot 2026-11-10 at 15.49.34.png`
+- `uploads/Screenshot 2026-11-10 at 15.54.17.png`
+- `uploads/Screenshot 2026-11-10 at 15.55.22.png`
+- `uploads/Screenshot 2026-11-10 at 16.11.06.png`
+- `uploads/Screenshot 2026-11-10 at 16.36.02.png`
+- `uploads/Screenshot 2026-11-10 at 16.41.44.png`
+- `uploads/Screenshot 2026-11-10 at 16.46.00.png`
+- `uploads/Screenshot 2026-11-10 at 16.52.38.png`
+- `uploads/Screenshot 2026-11-10 at 16.59.57.png`
+- `uploads/Screenshot 2026-11-10 at 17.10.05.png`
+- `uploads/Screenshot 2026-11-10 at 17.10.39.png`
+- `uploads/Screenshot 2026-11-10 at 17.18.57.png`
+- `uploads/Screenshot 2026-11-10 at 17.32.38.png`
+- `uploads/Screenshot 2026-11-10 at 17.33.41.png`
+- `uploads/Screenshot 2026-11-10 at 19.36.58.png`
+- `uploads/Screenshot 2026-11-10 at 20.06.00.png`
+- `uploads/Screenshot 2026-11-10 at 20.28.24.png`
+- `uploads/Screenshot 2026-11-11 at 11.30.27.png`
+- `uploads/Screenshot 2026-11-11 at 11.34.18.png`
+- `uploads/Screenshot 2026-11-11 at 12.19.58.png`
+- `uploads/Screenshot 2026-11-11 at 13.46.32.png`
+- `uploads/Screenshot 2026-11-11 at 13.54.03.png`
+- `uploads/Screenshot 2026-11-11 at 14.44.14.png`
+- `uploads/Screenshot 2026-11-11 at 15.08.57.png`
+- `uploads/Screenshot 2026-11-11 at 15.40.57.png`
+- `uploads/Screenshot 2026-11-11 at 15.42.31.png`
+- `uploads/Screenshot 2026-11-11 at 15.57.51.png`
+- `uploads/Screenshot 2026-11-11 at 17.10.34.png`
+- `uploads/Screenshot 2026-11-11 at 21.37.55.png`
+- `uploads/Screenshot 2026-11-11 at 22.13.27.png`
+- `uploads/Screenshot 2026-11-11 at 22.33.47.png`
+- `uploads/Screenshot 2026-11-11 at 22.39.12.png`
+- `uploads/Screenshot 2026-11-11 at 22.42.58.png`
+- `uploads/Screenshot 2026-11-11 at 22.45.23.png`
+- `uploads/Screenshot 2026-11-11 at 22.47.41.png`
+- `uploads/Screenshot 2026-11-11 at 22.50.22.png`
+- `uploads/Screenshot 2026-11-11 at 22.54.48.png`
+- `uploads/Screenshot 2026-11-11 at 22.59.35.png`
+- `uploads/Screenshot 2026-11-11 at 23.00.18.png`
+- `uploads/Screenshot 2026-11-11 at 23.04.16.png`
+- `uploads/Screenshot 2026-11-11 at 23.09.48.png`
+- `uploads/Screenshot 2026-11-11 at 23.10.12.png`
+- `uploads/Screenshot 2026-11-11 at 23.11.08.png`
+- `uploads/Screenshot 2026-11-11 at 23.12.50.png`
+- `uploads/Screenshot 2026-11-11 at 23.19.09.png`
+- `uploads/Screenshot 2026-11-12 at 09.40.22.png`
+- `uploads/Screenshot 2026-11-12 at 09.55.06.png`
+- `uploads/Screenshot 2026-11-12 at 09.55.20.png`
+- `uploads/Screenshot 2026-11-12 at 11.22.17.png`
+- `uploads/Screenshot 2026-11-12 at 11.23.49.png`
+- `uploads/Screenshot 2026-11-12 at 14.16.22.png`
+- `uploads/Screenshot 2026-11-12 at 14.21.56.png`
+- `uploads/Screenshot 2026-11-12 at 14.36.10.png`
+- `uploads/Screenshot 2026-11-12 at 15.27.24.png`
+- `uploads/Screenshot 2026-11-12 at 15.30.24.png`
+- `uploads/Screenshot 2026-11-12 at 15.38.07.png`
+- `uploads/Screenshot 2026-11-12 at 15.38.42.png`
+- `uploads/Screenshot 2026-11-12 at 15.43.06.png`
+- `uploads/Screenshot 2026-11-12 at 15.46.25.png`
+- `uploads/Screenshot 2026-11-12 at 15.47.06.png`
+- `uploads/Screenshot 2026-11-12 at 15.48.43.png`
+- `uploads/Screenshot 2026-11-12 at 16.20.18.png`
+- `uploads/Screenshot 2026-11-12 at 16.29.45.png`
+- `uploads/Screenshot 2026-11-12 at 16.31.06.png`
+- `uploads/Screenshot 2026-11-12 at 16.35.51.png`
+- `uploads/Screenshot 2026-11-12 at 16.37.08.png`
+- `uploads/Screenshot 2026-11-12 at 17.30.57.png`
+- `uploads/Screenshot 2026-11-12 at 17.33.59.png`
+- `uploads/Screenshot 2026-11-12 at 17.39.42.png`
+- `uploads/Screenshot 2026-11-12 at 18.10.04.png`
+- `uploads/Screenshot 2026-11-12 at 18.22.10.png`
+- `uploads/Screenshot 2026-11-12 at 18.25.04.png`
+- `uploads/Screenshot 2026-11-12 at 19.24.32.png`
+- `uploads/Screenshot 2026-11-12 at 21.07.21.png`
+- `uploads/Screenshot 2026-11-12 at 23.11.56.png`
+- `uploads/Screenshot 2026-11-13 at 09.45.18.png`
+- `uploads/Screenshot 2026-11-13 at 09.51.48.png`
+- `uploads/Screenshot 2026-11-13 at 10.22.41.png`
+- `uploads/TOM-TAT-TINH-NANG.md`
+- `uploads/biome.json`
+- `uploads/commitlint.config.mjs`
+- `uploads/img_v3_0216n_5af20fb4-9cb6-4b10-a79e-68660bb9aehu.png`
+- `uploads/logo-primeweb (1).webp`
+- `uploads/package.json`
+- `uploads/pasted-1793178692272-0.png`
+- `uploads/pasted-1793179940734-0.png`
+- `uploads/pasted-1794217171465-0.png`
+- `uploads/turbo.json`
+- `uploads/v2-intro-669ed4fe.mp4`
+- `uploads/vercel.json`
+
+## Viewing
+
+To view a page, start a local web server in this folder (for example `python3 -m http.server`), then open a page through it. These are the project’s own files, so a page that relies on the editor may not run from a folder.
+
+## Left out of this export
+
+This export leaves out files the editor keeps for its own use. It also leaves out hidden files
+(files whose names start with a dot), except the ones a page saves for itself.
+
+- `uploads/fn103-standalone-full.html` — the download failed
+- `uploads/file-1793180120006-wzjy.html` — the download failed
+- `uploads/file-1793180181757-j9tk.html` — the download failed
+- `uploads/f102-standalone-full.html` — the download failed
+- `uploads/v2-intro.mp4` — the download failed
+- `uploads/seo_source-1794383844842-c9j7.zip` — the download failed

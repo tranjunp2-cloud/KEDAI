@@ -1,0 +1,9 @@
+/* Kedai Hub DS — spacing, sizes, radius. */
+:root {
+  --space-2: 2px; --space-4: 4px; --space-6: 6px; --space-8: 8px; --space-10: 10px; --space-12: 12px; --space-14: 14px; --space-16: 16px; --space-20: 20px; --space-24: 24px; --space-32: 32px;
+  --gap-inline: 6px; --gap-control: 8px; --gap-grid: 12px; --gap-cards: 16px; --gap-section: 20px;
+  --pad-card: 18px 20px; --pad-card-head: 14px 20px; --pad-row: 10px 12px; --pad-button: 0 12px; --pad-badge: 1px 8px;
+  --h-xs: 28px; --h-sm: 30px; --h-md: 32px; --h-lg: 40px; --h-xl: 48px; --h-badge: 18px; --h-avatar: 22px;
+  --radius-xs: 4px; --radius-sm: 6px; --radius-md: 8px; --radius-tile: 10px; --radius-lg: 12px; --radius-card: 14px; --radius-section: 16px; --radius-pill: 99px; --radius-round: 50%;
+  --w-drawer: 420px; --w-sidebar: 200px; --w-sidebar-min: 60px; --h-header: 52px; --w-content: 1240px;
+}

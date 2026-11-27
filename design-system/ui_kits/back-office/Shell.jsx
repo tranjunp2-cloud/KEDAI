@@ -1,0 +1,31 @@
+import React from 'react';
+const NAV = [['home', 'Home', 'house'], ['analytics', 'Analytics', 'chart-column'], ['websites', 'My websites', 'globe'], ['orders', 'Orders', 'shopping-bag', 7], ['products', 'Products', 'package', 3], ['stock', 'Warehouses', 'archive'], ['channels', 'Sales channels', 'store'], ['customers', 'Customers', 'users']];
+const BOTTOM = [['settings', 'Settings', 'settings'], ['help', 'Help center', 'circle-help']];
+function NavItem({ it, on, onGo }) {
+  const [id, l, ic, badge] = it, [h, setH] = React.useState(false);
+  return <button type="button" onClick={() => onGo(id)} aria-current={on ? 'page' : undefined} onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)} style={{ display: 'flex', alignItems: 'center', gap: 10, height: 36, padding: '0 10px', border: 0, borderRadius: 8, background: on ? 'var(--acc-tint)' : h ? 'var(--surface2)' : 'transparent', color: on ? 'var(--text)' : 'var(--text2)', fontFamily: 'inherit', fontSize: 13.5, fontWeight: on ? 600 : 500, cursor: 'pointer' }}>
+    <span style={{ color: on ? 'var(--acc)' : 'var(--muted)', display: 'flex' }}><Icon name={ic} size={16} /></span><span style={{ flex: 1, textAlign: 'left' }}>{l}</span>
+    {badge ? <span style={{ minWidth: 18, height: 18, padding: '0 5px', boxSizing: 'border-box', borderRadius: 99, background: 'rgba(255,95,0,.16)', color: 'var(--acc-text)', fontSize: 11, fontWeight: 600, lineHeight: '18px', textAlign: 'center' }}>{badge}</span> : null}</button>;
+}
+/** App frame like DisWeb: full-width 52px blurred header (200px logo box, workspace switcher, then credits pill, notifications, ECH Agent last), 200px sidebar below it. */
+export function Shell({ page, onGo, agent, children }) {
+  return <div style={{ display: 'flex', flexWrap: 'wrap', minHeight: '100vh', background: 'var(--bg)' }}>
+    <header style={{ position: 'sticky', top: 0, zIndex: 60, flex: '0 0 100%', width: '100%', boxSizing: 'border-box', height: 52, display: 'flex', alignItems: 'center', gap: 10, padding: '0 16px 0 0', background: 'var(--header)', backdropFilter: 'blur(12px)', borderBottom: '1px solid var(--line2)' }}>
+      <div style={{ width: 200, flex: 'none', boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 10px 0 16px' }}><img src="../../../assets/kedai-logo.png" alt="Kedai E-Commerce Hub" style={{ height: 28, width: 'auto', display: 'block' }} /><IconButton icon="panel-left-close" label="Collapse sidebar" size={30} /></div>
+      <div style={{ flex: '0 1 auto', minWidth: 0, display: 'flex' }}><button type="button" aria-haspopup="dialog" title="Switch workspace" style={{ minWidth: 0, flexShrink: 1, height: 32, maxWidth: 190, display: 'inline-flex', alignItems: 'center', gap: 8, padding: '0 8px 0 5px', border: '1px solid var(--line)', borderRadius: 10, background: 'var(--surface)', color: 'var(--text)', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 600, cursor: 'pointer' }}><span style={{ width: 22, height: 22, flex: 'none', borderRadius: 7, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--acc)', background: 'rgba(255,95,0,.12)' }}><Icon name="store" size={14} /></span><span style={{ minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Kak Aina Kitchen</span><span style={{ display: 'flex', color: 'var(--muted)' }}><Icon name="chevron-down" size={16} /></span></button></div>
+      <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 8, flex: 'none', whiteSpace: 'nowrap' }}>
+        <button type="button" title="Credit balance" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 32, padding: '0 11px 0 5px', borderRadius: 99, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--text)', fontFamily: 'inherit', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontVariantNumeric: 'tabular-nums' }}><span style={{ width: 22, height: 22, borderRadius: 99, background: 'linear-gradient(135deg,#FFB020,#FF5F00)', color: '#FFFFFF', display: 'grid', placeItems: 'center' }}><Icon name="wallet" size={13} /></span>1,240</button>
+        <IconButton icon="bell" label="Notifications" />
+        <div style={{ position: 'relative', display: 'flex' }}>{agent}</div>
+      </div>
+    </header>
+    <aside style={{ width: 200, flex: 'none', display: 'flex', flexDirection: 'column', position: 'sticky', top: 52, height: 'calc(100vh - 52px)', background: 'var(--side)', borderRight: '1px solid var(--line2)', boxSizing: 'border-box' }}>
+      <nav aria-label="Main" style={{ padding: 10, display: 'grid', gap: 2 }}>{NAV.map((it) => <NavItem key={it[0]} it={it} on={page === it[0]} onGo={onGo} />)}</nav>
+      <nav aria-label="More" style={{ flex: 'none', marginTop: 'auto', padding: '8px 10px', display: 'grid', gap: 2 }}>{BOTTOM.map((it) => <NavItem key={it[0]} it={it} on={page === it[0]} onGo={onGo} />)}</nav>
+      <div style={{ flex: 'none', padding: '8px 10px', borderTop: '1px solid var(--line2)', display: 'grid', gap: 2 }}><div style={{ display: 'flex', minHeight: 40, alignItems: 'center', gap: 4 }}>
+        <button type="button" title="Aina Kamal" style={{ display: 'flex', minHeight: 40, minWidth: 0, flex: 1, alignItems: 'center', gap: 9, border: 0, background: 'transparent', borderRadius: 8, padding: '0 6px', cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', color: 'var(--text)' }}><span aria-hidden="true" style={{ width: 28, height: 28, flex: 'none', borderRadius: 99, border: '1px solid var(--line2)', background: 'rgba(255,95,0,.1)', color: 'var(--acc-text)', display: 'grid', placeItems: 'center', fontSize: 11.5, fontWeight: 700 }}>A</span><span style={{ minWidth: 0, flex: 1, fontSize: 12.5 }}><span style={{ display: 'block', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>Aina Kamal</span><span style={{ display: 'block', fontSize: 11, color: 'var(--muted)' }}>Owner</span></span></button>
+        <IconButton icon="ellipsis" label="More user options" /></div></div>
+    </aside>
+    <main style={{ flex: 1, minWidth: 0, padding: 24, boxSizing: 'border-box' }}><div style={{ maxWidth: 1240 }}>{children}</div></main>
+  </div>;
+}
